@@ -1,26 +1,25 @@
 {
   "schema_version": 1,
   "updated_on": "2026-12-18",
-  "interpretation": "Dependency readiness only; external rights, native and scientific acceptance remain separate. Optional research is never a dependency of deterministic production cutover.",
+  "interpretation": "Only milestone prerequisite readiness. Plans own tasks; metadata and track table are derived views. Core release excludes optional research unless a feature is explicitly included. External evidence, source rights, publication and runtime commissioning are separately accepted.",
   "milestones": [
     {
       "id": "A00",
-      "status": "planned",
+      "status": "in_progress",
       "requires": [],
       "scope": "bootstrap-and-estate-admission"
     },
     {
       "id": "A01",
       "status": "planned",
-      "requires": [
-        "A00"
-      ],
+      "requires": [],
       "scope": "reuse-rights-and-baselines"
     },
     {
       "id": "A02",
       "status": "planned",
       "requires": [
+        "A00",
         "A01"
       ],
       "scope": "contracts-and-incremental-bridge"
@@ -64,9 +63,9 @@
       "id": "A07",
       "status": "planned",
       "requires": [
-        "A04",
-        "A05",
-        "A06"
+        "A02",
+        "A03",
+        "A04"
       ],
       "scope": "migration-and-parity"
     },
@@ -74,11 +73,12 @@
       "id": "A08",
       "status": "planned",
       "requires": [
-        "A00",
-        "A03",
-        "A04",
-        "A06",
-        "A07"
+        "A07",
+        "A16",
+        "A17",
+        "A19",
+        "A20",
+        "A21"
       ],
       "scope": "production-engineering-and-release"
     },
@@ -87,7 +87,6 @@
       "status": "planned",
       "requires": [
         "A03",
-        "A05",
         "A07"
       ],
       "scope": "independent-evaluation"
@@ -115,8 +114,8 @@
       "id": "A12",
       "status": "planned",
       "requires": [
+        "A03",
         "A04",
-        "A06",
         "A07"
       ],
       "scope": "edition-lineage-and-incremental-recomputation"
@@ -126,8 +125,7 @@
       "status": "planned",
       "requires": [
         "A07",
-        "A08",
-        "A09"
+        "A08"
       ],
       "scope": "downstream-and-upstream-cutover"
     },
@@ -145,9 +143,80 @@
       "id": "A15",
       "status": "planned",
       "requires": [
-        "A13"
+        "A13",
+        "A18",
+        "A22"
       ],
       "scope": "completion-and-maintenance"
+    },
+    {
+      "id": "A16",
+      "status": "planned",
+      "requires": [
+        "A00",
+        "A02",
+        "A03"
+      ],
+      "scope": "deterministic-assurance"
+    },
+    {
+      "id": "A17",
+      "status": "planned",
+      "requires": [
+        "A00",
+        "A02",
+        "A03"
+      ],
+      "scope": "security-privacy-and-supply-chain"
+    },
+    {
+      "id": "A18",
+      "status": "planned",
+      "requires": [
+        "A00",
+        "A16",
+        "A17"
+      ],
+      "scope": "cumulative-maintenance-commissioning"
+    },
+    {
+      "id": "A19",
+      "status": "planned",
+      "requires": [
+        "A02",
+        "A07"
+      ],
+      "scope": "api-compatibility-and-distribution"
+    },
+    {
+      "id": "A20",
+      "status": "planned",
+      "requires": [
+        "A03",
+        "A04",
+        "A07"
+      ],
+      "scope": "performance-portability-and-reliability"
+    },
+    {
+      "id": "A21",
+      "status": "planned",
+      "requires": [
+        "A00",
+        "A02",
+        "A07"
+      ],
+      "scope": "documentation-community-and-research-metadata"
+    },
+    {
+      "id": "A22",
+      "status": "planned",
+      "requires": [
+        "A08",
+        "A13",
+        "A18"
+      ],
+      "scope": "operations-recovery-and-observation"
     }
   ]
 }

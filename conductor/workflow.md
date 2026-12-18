@@ -1,5 +1,36 @@
-# Workflow
+# Delivery and maintenance workflow
 
-Use central immutable tooling, not a new agent orchestrator. Follow [Conductor cycle](https://github.com/edithatogo/repository-standards/blob/main/docs/conductor-cycle.md), [work packages](https://github.com/edithatogo/repository-standards/blob/main/docs/work-package-standard.md), [conformance](https://github.com/edithatogo/repository-standards/blob/main/docs/continuous-conformance-standard.md), [research evidence](https://github.com/edithatogo/repository-standards/blob/main/docs/research-experiment-evidence-standard.md). Verify shared tool and skill identity before execution. Start with A00; select actual ready phase from DAG, write failing acceptance tests before behavior; native tests, read-only fresh review, bounded repair, exact-head hosted checks, receive then verify main. Archive only after every applicable acceptance item, evidence and requirement is resolved. Conditional experiments can be deferred explicitly; unfulfilled Must remains open. Track failure, skipped tests and external gates separately. No changes to private historical oracles; use separately versioned analysis for genuine method changes or defects.
+Use the revision in [standards-lock.json](standards-lock.json), its [work-package resolver](https://github.com/edithatogo/repository-standards/blob/1fea75cea56f0a71a789c62422e32418aff5bcdb/docs/work-package-standard.md), [Conductor cycle](https://github.com/edithatogo/repository-standards/blob/1fea75cea56f0a71a789c62422e32418aff5bcdb/docs/conductor-cycle.md) and [cumulative maintenance](https://github.com/edithatogo/repository-standards/blob/1fea75cea56f0a71a789c62422e32418aff5bcdb/docs/cumulative-maintenance.md). No parallel orchestrator, account-wide writer, evidence store or update bot.
 
-`make verify` runs the starter format/lint/test gate. Plans specify future commands/fixtures to implement, not evidence of current execution. Use central work-package resolver validate/ready/context and cycle plan in authorised isolated checkout, with exact schema and tool revision. `cycle.json` disabled until runner, provider, package, check names, writer scope and native execution are admitted. Agents never obtain independent account-wide write credentials; no scheduled execution of untrusted issues/PRs, arbitrary commands from model output, model-authorised merges, new spend or release. Existing central maintenance owner governs branch updates, dependencies, issue observations, CI recovery, security alerts and bounded write lanes. One-command receipt, drift, mutation, fuzz, coverage, performance and cross-platform acceptance added by A00/A08 based on actual commands, not empty checks. 
+## Select a coherent unit
+
+1. Observe main, open candidates, checks and ownership. Reuse a compatible candidate with one integrator and one writer per overlapping path.
+2. Read the selected track, requirements, recipes and applicable standard. Select ready milestones from dependencies.json and add conditional gates for features actually included.
+3. Narrow the real package reservation for the next phase. Only the bootstrap package is predeclared. Future tracks acquire actual paths/branch/PR when work starts; the roadmap is not 23 competing writers or mandatory PRs.
+4. Separate local implementation from external enrollment/settings/commissioning, independent review and reception. A model does not own every action in a mixed external phase.
+
+## Implement and verify
+
+Implement the smallest slice using retained code and qualified libraries. Material behavior needs meaningful contract/negative checks; low-impact prose needs coherent plan/link checks, not artificial tests. Preserve failures and missing capabilities.
+
+Run `make verify STANDARDS_ROOT=/absolute/path/to/repository-standards`. The plan check verifies pinned producer bytes and invokes the existing resolver. Native checks use the exact Rust toolchain/lock. A16 extends this foundation into canonical verification receipts, useful coverage and deep assurance. An empty suite does not qualify a mapping engine.
+
+Schemas/shared fixtures/dependencies/CI/native/packaging/ambiguous impacts require full affected acceptance. Quarantine, retries and skips cannot conceal failed required checks. Keep research attempts and datasets in their existing rights/native/archive workflow.
+
+## Review, receive and close
+
+Obtain fresh independent read-only review for material changes and repair the same compatible candidate. Re-observe exact head/base before integration. Use ordinary protection and stable checks, with zero mandatory human approvals for this sole-maintainer profile. Scientific independent labeling is separate.
+
+Verify receiving main, then reconcile task evidence and DAG status. The controller/integrator owns markers. Archive fulfilled scope only; retain external holds, failed research and explicit deferrals. Release publication and protected-authority changes remain actual decisions, not implications of review prose.
+
+## Controller commissioning
+
+cycle.json remains disabled. Plan mode runs no model. Before execution, qualify the canonical Python/runtime/Conductor identities, actual package branch, inputs, checks, isolated checkout and private durable state. Cargo target output, caches and runtime state must be outside the source checkout. Supply private locations via trusted runner configuration; never publish machine paths or weaken mutation detection.
+
+The budget is three repair rounds and 2700 seconds. Test success, independent rejection, exhaustion, timeout, interruption/resume and stale-head refusal. Existing user authority persists; ordinary authorised work does not require repeated permission. No self-approval, bypass, new spend/credentials or autonomous release.
+
+## Maintenance and maturity
+
+Begin the A00 handoff and finish A18 adoption via [standards issue 565](https://github.com/edithatogo/repository-standards/issues/565). Generate callers from a received producer and verify byte drift. Reuse the existing owner for Renovate, issue/alert/PR/conflict handling, health and recovery. Retain startup retry's separate qualification and switch; never retry ordinary failed tests automatically.
+
+A22 observes schedules, accepted update cycles, failure/recovery and cost; A15 evaluates dated maturity. Recurring maintenance stays open. Return reusable improvements upstream and reassess applicability when source, optional surfaces or standards change.

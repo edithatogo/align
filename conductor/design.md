@@ -3,7 +3,7 @@
 ## Architecture and ownership
 
 ```mermaid
-flowchart LR
+flowchart TD
   S[Rights-cleared source or local private reference] --> X[Existing extraction adapter]
   D[Searchright discovery] --> X
   V[Sourceright source verification] --> E[Evidence contract]
@@ -66,3 +66,46 @@ erDiagram
 ```
 
 Use a single crate and versioned JSON contracts initially. Select one optional backend per capability. Preserve scope, typed direction, many-to-many premises, effective and known-at time, source rights, alternatives, missingness, uncertainty, model/runtime and review provenance. Never treat graph path, citation, model score or checksum as equivalence or authority. Full deterministic recompute is reference; selective incremental execution only after profiling and exact retraction parity.
+
+## Delivery and maturity dependencies
+
+```mermaid
+flowchart TD
+  F[Foundation and reuse] --> C[Deterministic core and parity]
+  C --> H[Assurance and security]
+  C --> P[Packaging and portability]
+  C --> D[Docs and compatibility]
+  H --> R[Release candidate]
+  P --> R
+  D --> R
+  R --> U[Two consumer domains]
+  F --> A[Canonical maintenance adoption]
+  A --> O[Commissioning and recovery]
+  U --> S[Sustained observation]
+  O --> S
+  S --> M[Dated maturity acceptance]
+  C --> E[Optional independent research]
+  E --> Q{Useful and qualified?}
+  Q -->|Selected feature| H
+  Q -->|No| B[Retained findings and deferral]
+```
+
+The DAG defines exact prerequisites. Optional research is not a core-release prerequisite; every shipped optional feature returns through applicable engineering gates. Observation and support remain real work after release.
+
+## Failure and recovery states
+
+```mermaid
+stateDiagram-v2
+  [*] --> Proposed
+  Proposed --> Validated: Input and evidence checks
+  Proposed --> Held: Invalid or unknown
+  Validated --> Reviewed: Independent scoped decision
+  Validated --> Held: Conflict or uncertainty
+  Reviewed --> Superseded: New version accepted
+  Reviewed --> Withdrawn: Evidence invalidated
+  Held --> Proposed: New evidence or repaired input
+  Superseded --> [*]
+  Withdrawn --> [*]
+```
+
+Previous records remain immutable. Recovery creates a new run or restores a known version; incomplete work never silently becomes accepted output. Automation uses bounded attempts and retained failures, with authority held by its existing canonical owner.

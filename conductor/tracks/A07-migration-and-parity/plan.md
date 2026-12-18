@@ -1,20 +1,51 @@
-# A07 — migration and parity
+# A07 — Incremental migration and analytical parity
 
-Status: planned; no completed tasks asserted. Prerequisites: A04, A05, A06. Requirements: M06, M07, M12, M13. Work package: WP-A07. Each task has an observable artifact/test; implement named checks before marking complete. Preserve prior evidence and hold missing external approvals.
+Gate: Core. Prerequisites: A02, A03, A04. Requirements: M06, M07, M12, M13, M26.
 
-## Phase 1: implementation and qualification
+Read [acceptance recipes](../../acceptance-recipes.md), [maturity criteria](../../maturity.md) and [standards applicability](../../standards-applicability.md). The plan is the task authority; dependency readiness is in `conductor/dependencies.json`. New targets below must be implemented before their commands can pass. All acceptance tasks remain open until their own evidence is received.
 
-- [ ] A07.01 Freeze parity protocol before running; exact equality of discrete records/counts/labels, canonical order and exclusions; predeclare floating tolerance and tie handling by statistic.
-- [ ] A07.02 Run reference adapter and Rust candidate on public synthetic and authorised local private fixtures; retain source and runtime identities separately; public artifacts contain no restricted data.
-- [ ] A07.03 Diff each result row, graph projection, denominator, missingness, numerical outcome and claim; classify parity, intentional method change or potential historical defect.
-- [ ] A07.04 Write versioned private sensitivity report for discrepancies; preserve earlier outputs; no silent correction or revised inference.
-- [ ] A07.05 Port incremental slices only if parity and maintainability/latency improve; reuse tested oracle for unported portions; no blanket dependency update in historical environments.
-- [ ] A07.06 Shadow downstream consumer; verify feature flag and rollback to exact reference revision, then remove temporary bridge only when equivalent functionality and consumer receipt exist.
+Conditional dependencies: Add A05/A06/A10/A11/A12 acceptance only for capabilities included in this migration slice, with explicit per-feature receipts.
 
-## Phase 2: review and reception
+Owner: the selected work-package integrator; implementation has one writer, independent review is read-only, and external commissioning/reception belongs to the existing authorised owner. Select only a bounded implementation phase for an agent cycle. Protected plan markers are controller-owned; live settings and acceptance decisions are not model actions.
 
-- [ ] A07.07 Run affected native checks, review exact candidate independently, repair findings, verify receiving-main evidence, reconcile acceptance markers and archive only if all applicable criteria pass.
+## Phase 1: Migration contract
 
-## Completion evidence
+- [ ] **A07.01 — Register each migration slice.**
+  Deliver: List exact function/caller/fixture boundary, retained implementation, proposed Rust replacement and rollback path in docs/migration.md.
+  Verify: R11: migrate one independently receivable component; keep approved legacy adapters until replacement adds demonstrable value.
 
-Record exact candidate and receiving SHA, command argv/status/runtime, fixture/method hashes, applicable rights, independent review findings and disposition. A blocked task stays unchecked; no generated receipt or plan constitutes native/scientific evidence.
+- [ ] **A07.02 — Predeclare parity criteria.**
+  Deliver: Require exact IDs/counts/predicates/missingness/order where contractual; justify numeric tolerances before seeing candidate differences.
+  Verify: R03: criteria and input/method/configuration identities are frozen; tolerance widening requires a reviewed new protocol.
+
+## Phase 2: Differential qualification
+
+- [ ] **A07.03 — Dual-run synthetic and private references.**
+  Deliver: Run Rust and retained implementations on the same qualified inputs; keep restricted runs and receipts in the existing authorised environment.
+  Verify: R03: pairwise per-result comparison includes all denominators, failures and absent outputs; public CI uses only cleared fixtures.
+
+- [ ] **A07.04 — Classify every material discrepancy.**
+  Deliver: Produce a versioned impact report identifying implementation defect, intentional method change, unsupported scope or unresolved difference.
+  Verify: R03/R12: a corrected historical defect creates a new analytical version and sensitivity report; it never silently rewrites the original analysis.
+
+- [ ] **A07.05 — Cut over one slice in shadow mode.**
+  Deliver: Pin the accepted implementation and qualify fallback/rollback in the actual consumer before switching callers.
+  Verify: R02(consumer_contracts)/R10: old and new consumers agree on supported contracts; rollback restores the previous version and outputs.
+
+- [ ] **A07.06 — Retire adapters only after caller verification.**
+  Deliver: Prove no required caller still uses the temporary path; preserve reference oracles and release-specific source snapshots.
+  Verify: R11: deleted code has migration evidence and an accessible supported predecessor; freezing an oracle is not maintaining a duplicate engine.
+
+## Phase 3: Independent review and reception
+
+- [ ] **A07.07 — Review and repair the exact candidate.**
+  Deliver: Run applicable recipes, preserve failures, obtain a fresh independent read-only review and fix material findings on the same compatible candidate.
+  Verify: R10: actual command/test/fixture identities and review findings bind to the candidate; remaining holds are named, never converted to pass.
+
+- [ ] **A07.08 — Receive and reconcile the owned scope.**
+  Deliver: Verify ordinary protected checks and receiving-main evidence, reconcile affected requirements/DAG and linked issue, then archive only fulfilled acceptance under Conductor.
+  Verify: R00/R10: record exact receiving commit and receipts; future recurring maintenance remains open and optional deferrals are explicit.
+
+## Evidence and stop conditions
+
+Every task uses the receipt contract in R10: exact source/candidate/receiving identities, actual argv or bounded observation procedure, timestamps, toolchain, inputs/configuration/seed, raw-output digests, pass/fail/skip/unknown and reviewer disposition. Keep private evidence in its authorised store with public-safe references. Unmet required criteria stay unchecked. Conditional research can be explicitly deferred; an unavailable required capability cannot be marked complete.

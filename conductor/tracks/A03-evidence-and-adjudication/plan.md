@@ -1,20 +1,51 @@
-# A03 — evidence and adjudication
+# A03 — Evidence integrity and bounded dispositions
 
-Status: planned; no completed tasks asserted. Prerequisites: A02. Requirements: M09, M10, M11. Work package: WP-A03. Each task has an observable artifact/test; implement named checks before marking complete. Preserve prior evidence and hold missing external approvals.
+Gate: Core. Prerequisites: A02. Requirements: M09, M10, M11, M13, M25.
 
-## Phase 1: implementation and qualification
+Read [acceptance recipes](../../acceptance-recipes.md), [maturity criteria](../../maturity.md) and [standards applicability](../../standards-applicability.md). The plan is the task authority; dependency readiness is in `conductor/dependencies.json`. New targets below must be implemented before their commands can pass. All acceptance tasks remain open until their own evidence is received.
 
-- [ ] A03.01 Inspect and pin existing shared evidence-gate provider; compare semantics of all 256 flag combinations and reason precedence using provider tests; adapt only trusted checked observations.
-- [ ] A03.02 Implement immutable provenance for source edition, bytes, locator, transformation, model/method identity and review state; one fact may have multiple alternative evidence sets.
-- [ ] A03.03 Implement review proposal/acceptance separation, vetoes, conflict escalation and independent adjudication workflow; never automatically certify equivalence or compliance.
-- [ ] A03.04 Reject missing/invalid evidence, stale revisions, unsupported relations, model-supplied authority, tampered receipts and cross-scope identity; negative/property tests.
-- [ ] A03.05 Verify source withdrawal/revision invalidates only the relevant assertions; preserve historic decision and missing-vs-negative states.
-- [ ] A03.06 Run deterministic replay and exhaustive gate parity; upstream a shared-gate fix in its canonical repo only if actual contract mismatch is demonstrated.
+Conditional dependencies: None.
 
-## Phase 2: review and reception
+Owner: the selected work-package integrator; implementation has one writer, independent review is read-only, and external commissioning/reception belongs to the existing authorised owner. Select only a bounded implementation phase for an agent cycle. Protected plan markers are controller-owned; live settings and acceptance decisions are not model actions.
 
-- [ ] A03.07 Run affected native checks, review exact candidate independently, repair findings, verify receiving-main evidence, reconcile acceptance markers and archive only if all applicable criteria pass.
+## Phase 1: Evidence semantics
 
-## Completion evidence
+- [ ] **A03.01 — Specify evidence before gate flags.**
+  Deliver: Define source/span integrity, applicable edition, claim scope, trusted reviewer identity, uncertainty and calibration applicability. Inspect shared evidence-gate semantics first.
+  Verify: R02(evidence_contracts): unverifiable evidence cannot be turned into trusted gate flags; a digest alone establishes no claim truth.
 
-Record exact candidate and receiving SHA, command argv/status/runtime, fixture/method hashes, applicable rights, independent review findings and disposition. A blocked task stays unchecked; no generated receipt or plan constitutes native/scientific evidence.
+- [ ] **A03.02 — Specify state transitions and review ownership.**
+  Deliver: Separate proposal, needs-review, abstention, reviewed documentary assertion, withdrawal and supersession; record who/what supplied each decision.
+  Verify: R02(disposition_contracts): a model, retrieval score or imported graph path cannot authorize scientific, institutional, publication or repository actions.
+
+## Phase 2: Reuse and implementation
+
+- [ ] **A03.03 — Integrate the shared disposition kernel.**
+  Deliver: Use a pinned existing evidence-gate adapter where meanings match; retain its exhaustive truth table and explanations. Resolve its unpublished distribution boundary in A19.
+  Verify: R02(disposition_contracts): compare all 256 input combinations and ordered reason semantics with the pinned provider; Align-specific validation has independent negatives.
+
+- [ ] **A03.04 — Bind assertions to their actual premises.**
+  Deliver: Store alternative evidence sets, contradiction/ambiguity and assertion-to-span links; expose why a mapping is partial or unresolved.
+  Verify: R02(evidence_contracts): swapped actors, wrong editions, unsupported premises and misleading citations remain unresolved or rejected.
+
+- [ ] **A03.05 — Implement invalidation and replay.**
+  Deliver: Invalidate affected decisions after source, method, configuration or model changes; retain previous immutable decisions and require new review.
+  Verify: R02(evidence_retraction): deletion, stale evidence, reordered alternatives and repeated replay have the declared deterministic outcome.
+
+- [ ] **A03.06 — Qualify explanation and failure behavior.**
+  Deliver: Exercise multi-cause failures, veto precedence, unknown state and bounded errors with redacted diagnostics.
+  Verify: R04/R05: critical veto paths have positive/negative controls and mutation sensitivity; diagnostic output contains no raw restricted source.
+
+## Phase 3: Independent review and reception
+
+- [ ] **A03.07 — Review and repair the exact candidate.**
+  Deliver: Run applicable recipes, preserve failures, obtain a fresh independent read-only review and fix material findings on the same compatible candidate.
+  Verify: R10: actual command/test/fixture identities and review findings bind to the candidate; remaining holds are named, never converted to pass.
+
+- [ ] **A03.08 — Receive and reconcile the owned scope.**
+  Deliver: Verify ordinary protected checks and receiving-main evidence, reconcile affected requirements/DAG and linked issue, then archive only fulfilled acceptance under Conductor.
+  Verify: R00/R10: record exact receiving commit and receipts; future recurring maintenance remains open and optional deferrals are explicit.
+
+## Evidence and stop conditions
+
+Every task uses the receipt contract in R10: exact source/candidate/receiving identities, actual argv or bounded observation procedure, timestamps, toolchain, inputs/configuration/seed, raw-output digests, pass/fail/skip/unknown and reviewer disposition. Keep private evidence in its authorised store with public-safe references. Unmet required criteria stay unchecked. Conditional research can be explicitly deferred; an unavailable required capability cannot be marked complete.

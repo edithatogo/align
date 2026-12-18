@@ -1,0 +1,55 @@
+# A16 — Deterministic verification and test effectiveness
+
+Gate: Hardening. Prerequisites: A00, A02, A03. Requirements: M02, M10, M17, M24, M28.
+
+Read [acceptance recipes](../../acceptance-recipes.md), [maturity criteria](../../maturity.md) and [standards applicability](../../standards-applicability.md). The plan is the task authority; dependency readiness is in `conductor/dependencies.json`. New targets below must be implemented before their commands can pass. All acceptance tasks remain open until their own evidence is received.
+
+Conditional dependencies: None.
+
+Owner: the selected work-package integrator; implementation has one writer, independent review is read-only, and external commissioning/reception belongs to the existing authorised owner. Select only a bounded implementation phase for an agent cycle. Protected plan markers are controller-owned; live settings and acceptance decisions are not model actions.
+
+## Phase 1: Harness and evidence contract
+
+- [ ] **A16.01 — Complete the one-command harness.**
+  Deliver: Extend make verify with scoped contracts, generated-file drift, privacy/dependency checks, deterministic seed capture and the existing verification-receipt schema; build outputs live outside a cycle checkout.
+  Verify: R01/R04/R10: every required check has actual argv/exit/duration/source evidence; missing tools or required suites fail or remain partial, never silently pass.
+
+- [ ] **A16.02 — Create independent correctness fixtures.**
+  Deliver: Add tests for source integrity, directions, conflict/unknown states, coverage denominators and preserved legacy parity; distinguish independent oracles from implementation snapshots.
+  Verify: R02/R03: known wrong outputs fail and each named suite collects a nonzero test set.
+
+- [ ] **A16.03 — Define PR and scheduled assurance lanes.**
+  Deliver: Run fast deterministic checks per PR, deeper selected checks on schedule/release; measure runtime and record justified test selection with full-suite fallback.
+  Verify: R04: shared fixture, schema, dependency, native, packaging or ambiguous changes run full affected acceptance; no empty-selection pass.
+
+## Phase 2: Assurance effectiveness
+
+- [ ] **A16.04 — Add property and metamorphic tests where meaningful.**
+  Deliver: Use proptest and native tests for bounded valid structures, documented transformations and error invariants; preserve seeds/shrunk cases.
+  Verify: R04: positive and invalid-relation controls demonstrate sensitivity; not every algorithm is assumed monotone or order independent.
+
+- [ ] **A16.05 — Qualify focused mutation and fuzzing.**
+  Deliver: Use cargo-mutants and cargo-fuzz only for high-value evidence/parsing/serialization boundaries; bound targets, workers, time and corpus growth.
+  Verify: R04: report real killed/surviving/equivalent/error/timeout denominators, crashes and minimized regressions; no fabricated audit attestations or score gaming.
+
+- [ ] **A16.06 — Measure useful coverage.**
+  Deliver: Retain locked LLVM report, exact source inventory and artifact hashes; separate measurement from Codecov OIDC upload and provider processing.
+  Verify: R06: uncovered critical branches are reviewed; no universal 100-percent target, coverage relabeling, or config-only qualification.
+
+- [ ] **A16.07 — Qualify failure retention and determinism.**
+  Deliver: Repeat representative deterministic cases, capture flaky/timeout/skip outcomes and retain redacted failure artifacts with bounded storage.
+  Verify: R04/R14: zero retries by default; quarantine has owner/expiry and never replaces a required proof.
+
+## Phase 3: Independent review and reception
+
+- [ ] **A16.08 — Review and repair the exact candidate.**
+  Deliver: Run applicable recipes, preserve failures, obtain a fresh independent read-only review and fix material findings on the same compatible candidate.
+  Verify: R10: actual command/test/fixture identities and review findings bind to the candidate; remaining holds are named, never converted to pass.
+
+- [ ] **A16.09 — Receive and reconcile the owned scope.**
+  Deliver: Verify ordinary protected checks and receiving-main evidence, reconcile affected requirements/DAG and linked issue, then archive only fulfilled acceptance under Conductor.
+  Verify: R00/R10: record exact receiving commit and receipts; future recurring maintenance remains open and optional deferrals are explicit.
+
+## Evidence and stop conditions
+
+Every task uses the receipt contract in R10: exact source/candidate/receiving identities, actual argv or bounded observation procedure, timestamps, toolchain, inputs/configuration/seed, raw-output digests, pass/fail/skip/unknown and reviewer disposition. Keep private evidence in its authorised store with public-safe references. Unmet required criteria stay unchecked. Conditional research can be explicitly deferred; an unavailable required capability cannot be marked complete.

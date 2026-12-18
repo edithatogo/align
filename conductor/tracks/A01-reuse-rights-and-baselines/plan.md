@@ -1,20 +1,51 @@
-# A01 — reuse rights and baselines
+# A01 — Reuse, rights and immutable baselines
 
-Status: planned; no completed tasks asserted. Prerequisites: A00. Requirements: M05, M06, M07. Work package: WP-A01. Each task has an observable artifact/test; implement named checks before marking complete. Preserve prior evidence and hold missing external approvals.
+Gate: Core. Prerequisites: none. Requirements: M05, M06, M07, M26.
 
-## Phase 1: implementation and qualification
+Read [acceptance recipes](../../acceptance-recipes.md), [maturity criteria](../../maturity.md) and [standards applicability](../../standards-applicability.md). The plan is the task authority; dependency readiness is in `conductor/dependencies.json`. New targets below must be implemented before their commands can pass. All acceptance tasks remain open until their own evidence is received.
 
-- [ ] A01.01 Enumerate existing private and public donor functions, callers, contracts, fixture rights, dependencies and acceptance tests locally; record private inventory outside this repository.
-- [ ] A01.02 Compare each capability with estate APIs and upstream alternatives; disposition reuse API, wrap existing executable, port once, retain oracle, upstream improvement, retire or defer with rationale.
-- [ ] A01.03 Audit rights at file level before transfer; record only cleared code and synthetic fixtures in public tree; negative test denies restricted input and derived output export.
-- [ ] A01.04 Capture exact reference interpreter, dependencies, input/result hashes and actual execution settings locally; replay retained deterministic runs and distinguish frozen-response recount from fresh inference.
-- [ ] A01.05 Define golden fixture suite for directionality, source identity, repeated evidence, null/negative, coverage, order and graph semantics; independently authored public examples only.
-- [ ] A01.06 Open focused upstream improvement issue only where duplicate implementation or missing contract is evidenced; link public receipts, keep donor information private; no forced cross-repo refactor.
+Conditional dependencies: None.
 
-## Phase 2: review and reception
+Owner: the selected work-package integrator; implementation has one writer, independent review is read-only, and external commissioning/reception belongs to the existing authorised owner. Select only a bounded implementation phase for an agent cycle. Protected plan markers are controller-owned; live settings and acceptance decisions are not model actions.
 
-- [ ] A01.07 Run affected native checks, review exact candidate independently, repair findings, verify receiving-main evidence, reconcile acceptance markers and archive only if all applicable criteria pass.
+## Phase 1: Inventory and reference contract
 
-## Completion evidence
+- [ ] **A01.01 — Inventory functions and their real callers.**
+  Deliver: Create docs/reuse-ledger.md for public-neutral interfaces and a private companion for restricted source identities. Record owner, code revision, tests, licences and retain/wrap/extract/port/defer decisions.
+  Verify: R11: trace every proposed extraction to a caller and useful behavior; frozen release copies remain historical oracles, not deletion candidates.
 
-Record exact candidate and receiving SHA, command argv/status/runtime, fixture/method hashes, applicable rights, independent review findings and disposition. A blocked task stays unchecked; no generated receipt or plan constitutes native/scientific evidence.
+- [ ] **A01.02 — Resolve rights for each reused unit.**
+  Deliver: Separate code, documents, taxonomies, labels, model assets and outputs; record permission and publication scope. Use synthetic substitutes where rights do not permit transfer.
+  Verify: R05/R11: no private identity or text in public fixtures, logs, plans or source; unresolved rights block that asset only.
+
+- [ ] **A01.03 — Freeze the original analysis and environment.**
+  Deliver: Retain original inputs, lockfiles, methods, outputs and result manifests in their existing authorised location; build a hash inventory and capture runnable reference commands.
+  Verify: R03: repeat the historical replay without changing its environment or bytes; missing runtime remains an explicit hold.
+
+## Phase 2: Reusable baseline and upstream handoff
+
+- [ ] **A01.04 — Construct small public reference fixtures.**
+  Deliver: Add tests/fixtures/reference covering direction, partial matches, no match, unknown, conflict, zero denominators, multiple premises and source editions; document which expectations are independent.
+  Verify: R02(reference_contracts): known-positive and known-negative cases pass; no synthetic or agent-only labels are described as an independent gold standard.
+
+- [ ] **A01.05 — Choose the cheapest reusable boundary.**
+  Deliver: Retain a qualified executable or library adapter initially; compare extraction against duplication by caller count, feature cost and compatibility. Record why each Rust port is necessary.
+  Verify: R11: every new generic helper has an existing-code/library comparison and owner; no unsupported production claim for a preview provider.
+
+- [ ] **A01.06 — Route reusable defects upstream.**
+  Deliver: Attach a minimal reproducible fixture and acceptance to the existing owning repo/track; pin its received revision only after its own tests and Align receiving checks.
+  Verify: R10/R11: no second integrator or new parallel issue when an existing compatible candidate owns the change.
+
+## Phase 3: Independent review and reception
+
+- [ ] **A01.07 — Review and repair the exact candidate.**
+  Deliver: Run applicable recipes, preserve failures, obtain a fresh independent read-only review and fix material findings on the same compatible candidate.
+  Verify: R10: actual command/test/fixture identities and review findings bind to the candidate; remaining holds are named, never converted to pass.
+
+- [ ] **A01.08 — Receive and reconcile the owned scope.**
+  Deliver: Verify ordinary protected checks and receiving-main evidence, reconcile affected requirements/DAG and linked issue, then archive only fulfilled acceptance under Conductor.
+  Verify: R00/R10: record exact receiving commit and receipts; future recurring maintenance remains open and optional deferrals are explicit.
+
+## Evidence and stop conditions
+
+Every task uses the receipt contract in R10: exact source/candidate/receiving identities, actual argv or bounded observation procedure, timestamps, toolchain, inputs/configuration/seed, raw-output digests, pass/fail/skip/unknown and reviewer disposition. Keep private evidence in its authorised store with public-safe references. Unmet required criteria stay unchecked. Conditional research can be explicitly deferred; an unavailable required capability cannot be marked complete.

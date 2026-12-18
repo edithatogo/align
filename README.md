@@ -1,9 +1,28 @@
 # Align
 
-Rust-first, evidence-grounded framework alignment and crosswalk analysis.
+Align is a planned Rust library for evidence-grounded alignment between requirements, competency frameworks and other structured standards. It will preserve provenance, distinguish proposed and reviewed correspondences, and explain coverage, gaps and changes.
 
-**Status: planning and starter bootstrap; no qualified mapping engine or scientific validation.** Align owns contextual, directional, evidence-grounded mapping and coverage; it reuses existing source, extraction, verification and reasoning libraries. It does not infer accreditation, compliance or authority from semantic similarity.
+**Current status: planning and engineering foundation.** This repository contains a Rust package shell and an executable Conductor planning contract. It does not yet implement a mapping engine or demonstrate production, scientific or operational maturity. The package is unpublished; licence and distribution decisions remain open.
 
-Start with [Conductor](conductor/index.md), [MoSCoW requirements](conductor/requirements.md), [design](conductor/design.md), [dependency decisions](conductor/dependencies-review.md) and [track plans](conductor/tracks.md). The public repository uses independently authored synthetic or rights-cleared material only. Do not import institutional sources, private research, reviewer submissions or private repository details. Package publication is disabled.
+## Delivery plan
 
-Local starter checks: `make verify`. Hosted, provider, ruleset and model-runtime qualification are separate gates; no successful execution is asserted from configuration alone.
+The [Conductor system](conductor/index.md) contains:
+
+- [43 MoSCoW requirements](conductor/requirements.md) and [Mermaid designs](conductor/design.md).
+- [23 tracks with 196 acceptance tasks](conductor/tracks.md), through retained-code reuse, incremental Rust migration, hardening, release and sustained operation.
+- [Standards applicability](conductor/standards-applicability.md), [acceptance recipes](conductor/acceptance-recipes.md) and [maturity criteria](conductor/maturity.md).
+- [Dependency comparisons](conductor/dependencies-review.md) and independently gated optional model/semantic/frontier studies.
+
+Start with qualified existing implementations and small Rust boundaries. Preserve analyses and migrate one component at a time with differential checks and rollback. Reuse shared extraction/evidence/search/maintenance code where contracts fit. Public source and fixtures are synthetic or explicitly rights-cleared.
+
+## Verify the foundation
+
+Use the reviewed repository-standards checkout in [the lock](conductor/standards-lock.json), Python 3.15.3 for canonical tooling, and rust-toolchain.toml:
+
+```sh
+make verify STANDARDS_ROOT=/absolute/path/to/repository-standards
+```
+
+`make verify-plan` checks source/traceability and invokes the central resolver. `make verify-native` runs locked format/Clippy/tests/docs. The empty Rust shell is guarded as coverage-inapplicable; the first executable slice must replace the guard with measured coverage. No fake function/test inflates coverage.
+
+Full assurance receipts, supported platforms, central enrollment, hosted provider acceptance and bounded agentic commissioning are separate tasks. The cycle is disabled. [Enrollment issue 565](https://github.com/edithatogo/repository-standards/issues/565) is the central boundary; [workflow](conductor/workflow.md) explains ownership and verification.

@@ -1,19 +1,51 @@
-# A15 — completion and maintenance
+# A15 — Maturity acceptance and continuing maintenance
 
-Status: planned; no completed tasks asserted. Prerequisites: A13. Requirements: M01, M02, M03, M04, M13, M14, M15. Work package: WP-A15. Each task has an observable artifact/test; implement named checks before marking complete. Preserve prior evidence and hold missing external approvals.
+Gate: Mature supported release. Prerequisites: A13, A18, A22. Requirements: M01, M02, M03, M04, M13, M14, M16, M21, M23, M24, M27, M28.
 
-## Phase 1: implementation and qualification
+Read [acceptance recipes](../../acceptance-recipes.md), [maturity criteria](../../maturity.md) and [standards applicability](../../standards-applicability.md). The plan is the task authority; dependency readiness is in `conductor/dependencies.json`. New targets below must be implemented before their commands can pass. All acceptance tasks remain open until their own evidence is received.
 
-- [ ] A15.01 Reconcile every Must and approved Should to executable acceptance receipt, exact source revision, independent review and downstream evidence; no unchecked Must silently waived.
-- [ ] A15.02 Verify canonical central enrollment, drift, dependency updates, CI recovery and read-only issue observation; enable bounded agentic cycle only on admitted trusted runtime with explicit scope; record actual receipt.
-- [ ] A15.03 Verify required checks, receiving main, package version and rollback; publication remains separate authority; perform install smoke test on clean environment.
-- [ ] A15.04 Close only completed track tasks, archive by Conductor protocol, retain failures and open external/optional gates; no fabricated independent review.
-- [ ] A15.05 Record maintenance budget, known limitations, version policy, user-facing docs and public benchmark rights; monitor via existing central automation rather than another scheduler.
+Conditional dependencies: None.
 
-## Phase 2: review and reception
+Owner: the selected work-package integrator; implementation has one writer, independent review is read-only, and external commissioning/reception belongs to the existing authorised owner. Select only a bounded implementation phase for an agent cycle. Protected plan markers are controller-owned; live settings and acceptance decisions are not model actions.
 
-- [ ] A15.06 Run affected native checks, review exact candidate independently, repair findings, verify receiving-main evidence, reconcile acceptance markers and archive only if all applicable criteria pass.
+## Phase 1: Closure audit
 
-## Completion evidence
+- [ ] **A15.01 — Reconcile requirements and applicability.**
+  Deliver: Map every applicable Must and selected Should to actual artifact, test/observation and exact revision; record optional deferrals with owner/revisit trigger.
+  Verify: R00/R10: no unchecked applicable Must is silently waived; research success and inapplicable platform controls are not maturity prerequisites.
 
-Record exact candidate and receiving SHA, command argv/status/runtime, fixture/method hashes, applicable rights, independent review findings and disposition. A blocked task stays unchecked; no generated receipt or plan constitutes native/scientific evidence.
+- [ ] **A15.02 — Verify current operating capability.**
+  Deliver: Re-observe canonical enrollment, stable checks/rulesets, dependency handling, issue/alert intake, provider receipts, bounded controller and backup/rollback from A18/A22.
+  Verify: R09/R14: installed/configured/executed/verified/operational are distinct; missing native/scoped runtime evidence leaves automation maturity open.
+
+- [ ] **A15.03 — Verify supported releases and consumers.**
+  Deliver: Check package identifiers, supported versions/MSRV/platforms, documentation, security/support owner and two-domain upgrades.
+  Verify: R13/R14: artifacts remain installable, known defects are disclosed, and deprecated bridges have a supported migration.
+
+## Phase 2: Maturity decision and recurring work
+
+- [ ] **A15.04 — Accept a dated maturity assessment.**
+  Deliver: Independently review the complete evidence dossier against the preregistered A22 observation window, resource budgets and known limitations.
+  Verify: R10/R14: a passed plan, badge, receipt schema or one green run cannot establish sustained maturity.
+
+- [ ] **A15.05 — Archive delivered work without closing ongoing obligations.**
+  Deliver: Archive only fulfilled tracks under Conductor; retain unresolved gates and create or reuse the next bounded maintenance work package when observations require work.
+  Verify: R00/R10: DAG status changes cite receiving evidence; recurring maintenance is scheduled/observed work, never permanently complete.
+
+- [ ] **A15.06 — Reassess standards and lifecycle periodically.**
+  Deliver: Use canonical conformance/profile updates, dependency/model surveillance and the support schedule; review quarterly applicability and before each release or new surface.
+  Verify: R09/R14: obsolete exceptions expire, accumulated improvements return upstream, and end-of-life decisions preserve migration and immutable analyses.
+
+## Phase 3: Independent review and reception
+
+- [ ] **A15.07 — Review and repair the exact candidate.**
+  Deliver: Run applicable recipes, preserve failures, obtain a fresh independent read-only review and fix material findings on the same compatible candidate.
+  Verify: R10: actual command/test/fixture identities and review findings bind to the candidate; remaining holds are named, never converted to pass.
+
+- [ ] **A15.08 — Receive and reconcile the owned scope.**
+  Deliver: Verify ordinary protected checks and receiving-main evidence, reconcile affected requirements/DAG and linked issue, then archive only fulfilled acceptance under Conductor.
+  Verify: R00/R10: record exact receiving commit and receipts; future recurring maintenance remains open and optional deferrals are explicit.
+
+## Evidence and stop conditions
+
+Every task uses the receipt contract in R10: exact source/candidate/receiving identities, actual argv or bounded observation procedure, timestamps, toolchain, inputs/configuration/seed, raw-output digests, pass/fail/skip/unknown and reviewer disposition. Keep private evidence in its authorised store with public-safe references. Unmet required criteria stay unchecked. Conditional research can be explicitly deferred; an unavailable required capability cannot be marked complete.

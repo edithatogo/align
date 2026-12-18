@@ -6,3 +6,5 @@
 /private/
 /local-data/
 /verification-private/
+__pycache__/
+.repo-tools/

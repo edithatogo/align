@@ -1,20 +1,51 @@
-# A06 — semantic and storage interoperability
+# A06 — Optional semantic and storage interoperability
 
-Status: planned; no completed tasks asserted. Prerequisites: A02, A03. Requirements: M08, M10, S03, S04. Work package: WP-A06. Each task has an observable artifact/test; implement named checks before marking complete. Preserve prior evidence and hold missing external approvals.
+Gate: Optional capability. Prerequisites: A02, A03. Requirements: M08, M10, M19, S03, S04.
 
-## Phase 1: implementation and qualification
+Read [acceptance recipes](../../acceptance-recipes.md), [maturity criteria](../../maturity.md) and [standards applicability](../../standards-applicability.md). The plan is the task authority; dependency readiness is in `conductor/dependencies.json`. New targets below must be implemented before their commands can pass. All acceptance tasks remain open until their own evidence is received.
 
-- [ ] A06.01 Use native JSON as first canonical store; freeze schemas and test lossless record round-trip and deterministic hashing.
-- [ ] A06.02 Compare PurRDF SSSOM+SHACL+RDF with existing RDFLib/pySHACL oracle and Oxigraph+separate SHACL path; check upstream licences, features, W3C fixtures and unsupported cases.
-- [ ] A06.03 Select one qualified adapter; implement SSSOM/SKOS and PROV exports with explicit sidecar for context and N:M groups, mapping loss report; no invented interchange standard.
-- [ ] A06.04 Test exact typed round-trips and deliberate malformed shapes, duplicate identity, missing source and dangling edge cases; real native execution required.
-- [ ] A06.05 Use CSV/JSON by default; compare Arrow/Parquet via existing tooling only if a consumer needs columnar exchange; verify nullable fields and full reconstruction.
-- [ ] A06.06 Use CASE/OSCAL adapters only on real named consumer; reject unsupported predicates and authority inflation; do not ship database, lakehouse or parallel RDF engine.
+Conditional dependencies: Required only for each exported/imported format actually shipped; no whole-track prerequisite for core parity or the first release.
 
-## Phase 2: review and reception
+Owner: the selected work-package integrator; implementation has one writer, independent review is read-only, and external commissioning/reception belongs to the existing authorised owner. Select only a bounded implementation phase for an agent cycle. Protected plan markers are controller-owned; live settings and acceptance decisions are not model actions.
 
-- [ ] A06.07 Run affected native checks, review exact candidate independently, repair findings, verify receiving-main evidence, reconcile acceptance markers and archive only if all applicable criteria pass.
+## Phase 1: Interchange scope
 
-## Completion evidence
+- [ ] **A06.01 — Keep canonical JSON authoritative initially.**
+  Deliver: Specify information-preserving import/export fields, schema versioning, blank/unknown handling and loss diagnostics in docs/interchange.md.
+  Verify: R02(interchange_contracts): round-trip equality holds for supported information; unsupported semantics produce explicit loss reports.
 
-Record exact candidate and receiving SHA, command argv/status/runtime, fixture/method hashes, applicable rights, independent review findings and disposition. A blocked task stays unchecked; no generated receipt or plan constitutes native/scientific evidence.
+- [ ] **A06.02 — Compare qualified upstream semantic stacks.**
+  Deliver: Compare existing RDFLib/pySHACL with required PurRDF or Oxigraph surfaces; verify registry/source version, SHACL features, licence and native execution.
+  Verify: R11: choose one necessary backend; an RDF store is not automatically a complete SHACL validator.
+
+## Phase 2: Optional format qualification
+
+- [ ] **A06.03 — Implement selected SSSOM/SKOS/PROV mapping.**
+  Deliver: Preserve predicates, mapping direction, provenance and review status; refuse forced exact-match assertions.
+  Verify: R02(interchange_contracts): selected upstream format/schema validators and loss-aware round trips pass actual examples.
+
+- [ ] **A06.04 — Qualify RDF/SHACL behavior natively.**
+  Deliver: Add relevant positive and negative shape fixtures, typed literals, missing fields and provenance associations.
+  Verify: R02(semantic_validation): actual native engine tests pass; serialization or import success alone does not prove validation.
+
+- [ ] **A06.05 — Add columnar or domain interchange only for a consumer.**
+  Deliver: Compare Arrow/Parquet/CASE/OSCAL adapters when a named consumer demonstrates a need; qualify ABI/null/order/units and retained metadata.
+  Verify: R02(interchange_contracts)/R07: no mandatory lakehouse or duplicate storage backend; unsupported combinations remain excluded.
+
+- [ ] **A06.06 — Publish optional adapter support boundaries.**
+  Deliver: Document tested versions and loss cases; use stable JSON export for recovery and preserve historic exports.
+  Verify: R10/R08: consumer can remove an adapter without making stored core results uninterpretable.
+
+## Phase 3: Independent review and reception
+
+- [ ] **A06.07 — Review and repair the exact candidate.**
+  Deliver: Run applicable recipes, preserve failures, obtain a fresh independent read-only review and fix material findings on the same compatible candidate.
+  Verify: R10: actual command/test/fixture identities and review findings bind to the candidate; remaining holds are named, never converted to pass.
+
+- [ ] **A06.08 — Receive and reconcile the owned scope.**
+  Deliver: Verify ordinary protected checks and receiving-main evidence, reconcile affected requirements/DAG and linked issue, then archive only fulfilled acceptance under Conductor.
+  Verify: R00/R10: record exact receiving commit and receipts; future recurring maintenance remains open and optional deferrals are explicit.
+
+## Evidence and stop conditions
+
+Every task uses the receipt contract in R10: exact source/candidate/receiving identities, actual argv or bounded observation procedure, timestamps, toolchain, inputs/configuration/seed, raw-output digests, pass/fail/skip/unknown and reviewer disposition. Keep private evidence in its authorised store with public-safe references. Unmet required criteria stay unchecked. Conditional research can be explicitly deferred; an unavailable required capability cannot be marked complete.
