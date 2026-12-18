@@ -1,0 +1,8 @@
+/target/
+/lcov.info
+.env
+.env.*
+!.env.example
+/private/
+/local-data/
+/verification-private/
