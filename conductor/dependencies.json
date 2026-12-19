@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "updated_on": "2026-12-18",
+  "interpretation": "Only milestone prerequisite readiness. Plans own tasks; metadata and track table are derived views. Core release excludes optional research unless a feature is explicitly included. External evidence, source rights, publication and runtime commissioning are separately accepted.",
+  "milestones": [
+    {
+      "id": "A00",
+      "status": "in_progress",
+      "requires": [],
+      "scope": "bootstrap-and-estate-admission"
+    },
+    {
+      "id": "A01",
+      "status": "planned",
+      "requires": [],
+      "scope": "reuse-rights-and-baselines"
+    },
+    {
+      "id": "A02",
+      "status": "planned",
+      "requires": [
+        "A00",
+        "A01"
+      ],
+      "scope": "contracts-and-incremental-bridge"
+    },
+    {
+      "id": "A03",
+      "status": "planned",
+      "requires": [
+        "A02"
+      ],
+      "scope": "evidence-and-adjudication"
+    },
+    {
+      "id": "A04",
+      "status": "planned",
+      "requires": [
+        "A02",
+        "A03"
+      ],
+      "scope": "graph-and-deterministic-analytics"
+    },
+    {
+      "id": "A05",
+      "status": "planned",
+      "requires": [
+        "A02",
+        "A03"
+      ],
+      "scope": "retrieval-and-structural-ingestion"
+    },
+    {
+      "id": "A06",
+      "status": "planned",
+      "requires": [
+        "A02",
+        "A03"
+      ],
+      "scope": "semantic-and-storage-interoperability"
+    },
+    {
+      "id": "A07",
+      "status": "planned",
+      "requires": [
+        "A02",
+        "A03",
+        "A04"
+      ],
+      "scope": "migration-and-parity"
+    },
+    {
+      "id": "A08",
+      "status": "planned",
+      "requires": [
+        "A07",
+        "A16",
+        "A17",
+        "A19",
+        "A20",
+        "A21"
+      ],
+      "scope": "production-engineering-and-release"
+    },
+    {
+      "id": "A09",
+      "status": "planned",
+      "requires": [
+        "A03",
+        "A07"
+      ],
+      "scope": "independent-evaluation"
+    },
+    {
+      "id": "A10",
+      "status": "planned",
+      "requires": [
+        "A05",
+        "A09"
+      ],
+      "scope": "model-challengers-and-selective-prediction"
+    },
+    {
+      "id": "A11",
+      "status": "planned",
+      "requires": [
+        "A03",
+        "A04",
+        "A09"
+      ],
+      "scope": "compositional-and-formal-alignment"
+    },
+    {
+      "id": "A12",
+      "status": "planned",
+      "requires": [
+        "A03",
+        "A04",
+        "A07"
+      ],
+      "scope": "edition-lineage-and-incremental-recomputation"
+    },
+    {
+      "id": "A13",
+      "status": "planned",
+      "requires": [
+        "A07",
+        "A08"
+      ],
+      "scope": "downstream-and-upstream-cutover"
+    },
+    {
+      "id": "A14",
+      "status": "planned",
+      "requires": [
+        "A09",
+        "A11",
+        "A12"
+      ],
+      "scope": "frontier-and-beyond-frontier-evaluation"
+    },
+    {
+      "id": "A15",
+      "status": "planned",
+      "requires": [
+        "A13",
+        "A18",
+        "A22"
+      ],
+      "scope": "completion-and-maintenance"
+    },
+    {
+      "id": "A16",
+      "status": "planned",
+      "requires": [
+        "A00",
+        "A02",
+        "A03"
+      ],
+      "scope": "deterministic-assurance"
+    },
+    {
+      "id": "A17",
+      "status": "planned",
+      "requires": [
+        "A00",
+        "A02",
+        "A03"
+      ],
+      "scope": "security-privacy-and-supply-chain"
+    },
+    {
+      "id": "A18",
+      "status": "planned",
+      "requires": [
+        "A00",
+        "A16",
+        "A17"
+      ],
+      "scope": "cumulative-maintenance-commissioning"
+    },
+    {
+      "id": "A19",
+      "status": "planned",
+      "requires": [
+        "A02",
+        "A07"
+      ],
+      "scope": "api-compatibility-and-distribution"
+    },
+    {
+      "id": "A20",
+      "status": "planned",
+      "requires": [
+        "A03",
+        "A04",
+        "A07"
+      ],
+      "scope": "performance-portability-and-reliability"
+    },
+    {
+      "id": "A21",
+      "status": "planned",
+      "requires": [
+        "A00",
+        "A02",
+        "A07"
+      ],
+      "scope": "documentation-community-and-research-metadata"
+    },
+    {
+      "id": "A22",
+      "status": "planned",
+      "requires": [
+        "A08",
+        "A13",
+        "A18"
+      ],
+      "scope": "operations-recovery-and-observation"
+    }
+  ]
+}

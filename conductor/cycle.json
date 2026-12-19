@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "enabled": false,
+  "repository": "edithatogo/align",
+  "track_id": "A00-bootstrap-and-estate-admission",
+  "unit": "phase",
+  "phase": null,
+  "package_manifest": "conductor/work-packages.json",
+  "dependency_graph": "conductor/dependencies.json",
+  "package_id": "WP-A00",
+  "checks": [
+    {
+      "id": "format",
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--check"
+      ],
+      "timeout_seconds": 120
+    },
+    {
+      "id": "clippy",
+      "argv": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--workspace",
+        "--all-targets",
+        "--all-features",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "id": "tests",
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--all-features"
+      ],
+      "timeout_seconds": 300
+    }
+  ],
+  "limits": {
+    "max_repair_rounds": 3,
+    "max_seconds": 2700
+  },
+  "skills": {
+    "mode": "pinned_conductor"
+  },
+  "runtime": {
+    "command": [
+      "codex"
+    ]
+  }
+}

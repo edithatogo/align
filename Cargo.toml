@@ -1,0 +1,8 @@
+[package]
+name = "align"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Evidence-grounded framework alignment (planning-stage starter)"
+
+[dependencies]

@@ -1,0 +1,8 @@
+{
+  "track_id": "A05-retrieval-and-structural-ingestion",
+  "type": "feature",
+  "status": "new",
+  "created_at": "2026-12-18T00:00:00Z",
+  "updated_at": "2026-12-18T00:00:00Z",
+  "description": "Optional structural ingestion and candidate retrieval"
+}

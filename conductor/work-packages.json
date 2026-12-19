@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "repository": "edithatogo/align",
+  "packages": [
+    {
+      "id": "WP-A00",
+      "objective": "Receive the public Align planning/foundation candidate, with executable Conductor context and standards-complete delivery through maturity. This package does not implement the future library.",
+      "status": "active",
+      "milestones": [
+        "A00"
+      ],
+      "integrator": "maintainer",
+      "branch": "conductor/bootstrap-production",
+      "pull_request": 1,
+      "acceptance": [
+        "The authoritative A00 plan and scoped bootstrap changes have exact-source verification and independent review.",
+        "All tracks link requirements, output/check recipes and explicit maturity gates; optional science does not block core engineering.",
+        "Receiving-main and external gates remain unclaimed until actually observed; subsequent implementation uses narrowed packages."
+      ],
+      "context": [
+        "AGENTS.md",
+        "conductor/index.md",
+        "conductor/product.md",
+        "conductor/product-guidelines.md",
+        "conductor/tech-stack.md",
+        "conductor/requirements.md",
+        "conductor/design.md",
+        "conductor/dependencies-review.md",
+        "conductor/standards-applicability.md",
+        "conductor/acceptance-recipes.md",
+        "conductor/maturity.md",
+        "conductor/workflow.md",
+        "conductor/standards-lock.json",
+        "conductor/tracks/A00-bootstrap-and-estate-admission/plan.md"
+      ],
+      "writers": [
+        {
+          "owner": "integrator",
+          "paths": [
+            "conductor/",
+            "AGENTS.md",
+            "README.md",
+            "Makefile",
+            "scripts/check_plan.py",
+            "tests/test_plan_contract.py",
+            ".github/workflows/",
+            ".github/bootstrap-source.sha256",
+            ".github/community-bootstrap.json",
+            "deny.toml",
+            ".gitignore"
+          ]
+        }
+      ],
+      "evidence": [],
+      "exclusions": [
+        "private source identities, records, historical analyses and restricted receipts",
+        "future src/ implementation and model/assets/downloads",
+        "release publication, secrets, new paid services, visibility and branch deletion",
+        "controller-protected acceptance markers and external settings during an implementation cycle",
+        "other repositories: handoff through their existing owning work package"
+      ]
+    }
+  ]
+}
