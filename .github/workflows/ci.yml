@@ -96,7 +96,17 @@ jobs:
         run: |
           unset LD_LIBRARY_PATH
           bash "$ALIGN_STANDARDS_ROOT/privacy/install.sh" "$PRIVACY_PYTHON" "$RUNNER_TEMP/align-privacy"
-      - name: Prove both private interpreters under the restricted environment
+      - name: Provision hash-locked semantic reference outside source
+        env:
+          SEMANTIC_BASE_PYTHON: ${{ steps.privacy-python.outputs.python-path }}
+        run: |
+          unset LD_LIBRARY_PATH
+          "$SEMANTIC_BASE_PYTHON" -m venv --copies "$RUNNER_TEMP/align-semantic-python"
+          "$RUNNER_TEMP/align-semantic-python/bin/python" -m pip install \
+            --disable-pip-version-check --only-binary=:all: --require-hashes \
+            --report "$RUNNER_TEMP/align-semantic-install.json" \
+            -r tests/requirements-semantic-reference.lock
+      - name: Prove all private interpreters under the restricted environment
         run: |
           unset LD_LIBRARY_PATH
           "$RUNNER_TEMP/align-assurance-python/bin/python" -I -B - <<'PY'
@@ -116,7 +126,7 @@ jobs:
               "    raise SystemExit('private interpreter isolation mismatch')",
               "print('isolated Python ' + actual + ': compiled stdlib imports passed')",
           ))
-          for relative, version in (("align-assurance-python", "3.15.3"), ("align-privacy/venv", "3.15.1")):
+          for relative, version in (("align-assurance-python", "3.15.3"), ("align-privacy/venv", "3.15.1"), ("align-semantic-python", "3.15.1")):
               prefix = root / relative
               subprocess.run([str(prefix / "bin/python"), "-I", "-B", "-c", probe, version, str(prefix)], env=clean, check=True, timeout=30)
           PY
@@ -179,6 +189,7 @@ jobs:
       - name: Run complete implemented assurance surface
         env:
           ALIGN_PRIVACY_PYTHON: ${{ runner.temp }}/align-privacy/venv/bin/python
+          ALIGN_SEMANTIC_PYTHON: ${{ runner.temp }}/align-semantic-python/bin/python
           ALIGN_GITLEAKS: ${{ runner.temp }}/align-privacy/bin/gitleaks
           ASSURANCE_LANE: deep
         run: |
@@ -232,6 +243,7 @@ jobs:
             ${{ runner.temp }}/align-assurance/*.json
             ${{ runner.temp }}/align-assurance/*.log
             ${{ runner.temp }}/align-assurance/*.info
+            ${{ runner.temp }}/align-semantic-install.json
             ${{ runner.temp }}/align-assurance/effectiveness-*/result.json
             ${{ runner.temp }}/align-assurance/effectiveness-*/*.log
             ${{ runner.temp }}/align-assurance/effectiveness-*/selected.json

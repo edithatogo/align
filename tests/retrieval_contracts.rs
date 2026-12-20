@@ -39,6 +39,96 @@ fn exact_retrieval_returns_evidence_bound_proposals_without_changing_assertions(
 }
 
 #[test]
+fn source_bytes_and_revision_are_verified_before_retrieval() {
+    let (document, texts) = support::fixture();
+    let result = retrieve(
+        &document,
+        &support::context(&texts),
+        &request(),
+        RetrievalLimits::default(),
+        &stop(),
+    )
+    .unwrap();
+    assert_eq!(result.candidates.len(), 1);
+
+    let mut altered_texts = texts.clone();
+    altered_texts
+        .get_mut("source-b")
+        .unwrap()
+        .replace_range(..1, "e");
+    assert_eq!(altered_texts["source-b"].len(), texts["source-b"].len());
+    assert_ne!(altered_texts["source-b"], texts["source-b"]);
+    assert_eq!(
+        retrieve(
+            &document,
+            &support::context(&altered_texts),
+            &request(),
+            RetrievalLimits::default(),
+            &stop()
+        )
+        .unwrap_err()
+        .code(),
+        "retrieval_source_mismatch"
+    );
+
+    let mut altered_revision = support::context(&texts);
+    altered_revision
+        .sources
+        .get_mut("source-b")
+        .unwrap()
+        .revision = "source.v2";
+    assert_eq!(
+        retrieve(
+            &document,
+            &altered_revision,
+            &request(),
+            RetrievalLimits::default(),
+            &stop()
+        )
+        .unwrap_err()
+        .code(),
+        "retrieval_source_mismatch"
+    );
+}
+
+#[test]
+fn exact_evidence_span_digest_is_verified_before_retrieval() {
+    let (mut document, texts) = support::fixture();
+    let context = support::context(&texts);
+    let result = retrieve(
+        &document,
+        &context,
+        &request(),
+        RetrievalLimits::default(),
+        &stop(),
+    )
+    .unwrap();
+    assert_eq!(result.candidates.len(), 1);
+
+    let span = document
+        .evidence
+        .iter_mut()
+        .find(|span| span.id == "evidence-b")
+        .unwrap();
+    let altered_digest = align::contracts::source_digest(b"Different evidence.");
+    assert_ne!(span.span_sha256, altered_digest);
+    span.span_sha256 = altered_digest;
+    document.validate().unwrap();
+    assert_eq!(
+        retrieve(
+            &document,
+            &context,
+            &request(),
+            RetrievalLimits::default(),
+            &stop()
+        )
+        .unwrap_err()
+        .code(),
+        "retrieval_span_mismatch"
+    );
+}
+
+#[test]
 fn ties_and_input_permutations_have_stable_order_and_identity() {
     let (mut document, texts) = support::fixture();
     let mut requirement = document.requirements[1].clone();

@@ -173,7 +173,7 @@
       ],
       "integrator": "maintainer",
       "branch": "feat/align-capabilities-20261220",
-      "pull_request": null,
+      "pull_request": 8,
       "acceptance": [
         "The existing foundation is reconciled with current GitHub observations; one integrator and exact-source native/plan/privacy/dependency evidence are retained.",
         "Versioned bounded contracts, source-linked review, deterministic graph and coverage, and an explicitly selected retained-process bridge have independent tests.",
@@ -224,6 +224,7 @@
             "CHANGELOG.md",
             "Cargo.lock",
             "Cargo.toml",
+            "LICENSE",
             "Makefile",
             "README.md",
             "benches/",

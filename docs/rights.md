@@ -64,9 +64,11 @@ as implementation defect, intentional method change, unsupported scope or
 unresolved difference. A corrected historical defect creates a new result
 version and impact assessment; the original result remains identifiable.
 
-The current package remains unpublished. Selecting a dependency's license does
-not select Align's eventual release license. Package naming, project licensing
-and any actual distribution transaction retain their own A19/A08 decisions.
+The owner selected `align-frame` and Apache-2.0 for Align's authored code on
+20 December 2026; see the repository [LICENSE](../LICENSE). Third-party code
+keeps its own licences and notices. Source documents, datasets, models and
+historical analyses retain their separate rights. The package remains
+unpublished, and actual distribution retains its A19/A08 acceptance gates.
 
 ## Review boundary
 

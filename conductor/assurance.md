@@ -35,6 +35,7 @@ subject to the unchanged canonical exact-finding review process.
 |---|---|---|
 | Main Python | 3.15.3 | Hosted assurance and coverage |
 | Privacy Python | 3.15.1, isolated | Canonical scanner qualification |
+| Semantic reference Python | 3.15.1, separate isolated environment | RDFLib 7.6.0 / pySHACL 0.40.2 and their eight-package hash-locked closure |
 | Rust | 1.100.1 | Native core and its contract suites |
 | cargo-llvm-cov | 0.8.7 | Actual native source coverage |
 | cargo-deny | 0.22.2, SHA-bound official release binary | Advisories, licences, bans and sources for both root and fuzz locks |
@@ -51,7 +52,7 @@ migration belongs with A18 and must preserve receiving consumer tests.
 
 The assurance interpreter remains exactly Python 3.15.3. The canonical privacy guard and Conductor runtime are separately qualified on Python 3.15.1. The privacy wheel builder belongs to the mandatory source inventory. The controller remains disabled.
 
-CI provisions both Python versions without changing the ambient environment, uses their absolute executable paths, and clears inherited shared-library overrides for Python invocations. It checks compiled standard-library imports, exact versions and private prefixes before running the assurance command.
+CI provisions both Python versions without changing the ambient environment, uses their absolute executable paths, and clears inherited shared-library overrides for Python invocations. The assurance, privacy and semantic reference environments have separate prefixes. CI checks their compiled standard-library imports, exact versions and private prefixes before running the assurance command.
 
 ## Provision and run
 
@@ -76,6 +77,17 @@ export ALIGN_PRIVACY_PYTHON="$ALIGN_PRIVACY_ROOT/venv/bin/python"
 export ALIGN_GITLEAKS="$ALIGN_PRIVACY_ROOT/bin/gitleaks"
 ~~~
 
+For the deep lane, create the separate Python 3.15.1 reference environment from
+the same admitted base interpreter. Its RDFLib/pySHACL dependencies are test-only
+and do not enter the Rust library, privacy environment or application runtime:
+
+~~~sh
+"$PRIVACY_PYTHON" -m venv --copies "$ALIGN_SEMANTIC_ROOT"
+"$ALIGN_SEMANTIC_ROOT/bin/python" -m pip install --only-binary=:all: --require-hashes \
+  -r tests/requirements-semantic-reference.lock
+export ALIGN_SEMANTIC_PYTHON="$ALIGN_SEMANTIC_ROOT/bin/python"
+~~~
+
 All environment and output locations must be outside the Align checkout. The
 evidence directory must be new; an existing directory or symlink is rejected.
 
@@ -92,7 +104,7 @@ make verify \
 | make verify-plan | Plan/source pin/central ownership plus independent plan tests | Pass for a coherent source plan |
 | make verify-control | All implemented Python suites and canonical receipts | Pass for a clean current control surface |
 | make verify | Control surface, nonempty native suites and LLVM coverage, dependency policy and privacy | Pass for that implemented scope |
-| make verify-deep | Full implemented scope, two additional plan/property seeds, mutation and fuzz product/control runs | Pass for that implemented scope |
+| make verify-deep | Full implemented scope, independent semantic comparison, two additional plan/property seeds, mutation and fuzz product/control runs | Pass for that implemented scope |
 | make verify-a16 | Deep checks plus Conductor prerequisites and task readiness | Partial/nonzero while A16 remains unfulfilled |
 
 For the last four targets provide the same three root/output arguments as in
@@ -131,6 +143,15 @@ research-envelope consumption, both lockfile SBOMs and source-bound LLVM coverag
 Missing targets, zero required tests, skipped tests or an empty measured source
 denominator cannot pass. Hosted PR, merge-group, main, manual, schedule and
 release observations all run deep; local `make verify` remains a development lane.
+
+The deep semantic comparison consumes the actual all-feature log and its complete
+collected native inventory. It compares the 22 fixed profile cases with independent
+RDFLib/pySHACL outcomes and both native RDF exports with the independently authored
+complete graph. Its eight reader controls run in the exact reference environment;
+missing runtime, dependencies, fixtures, native outcomes or source bindings fail.
+The comparison reuses the existing native execution and collector, adding no
+second build or runner. See [the bounded qualification](../docs/semantic-differential.md)
+for the supported profile, independent oracles and limits.
 
 Native properties emit their actual accepted/rejected case counts, seed and
 names. Four properties each execute 128 accepted cases, with zero rejects;

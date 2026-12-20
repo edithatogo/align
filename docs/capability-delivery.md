@@ -10,8 +10,8 @@ completion requires a different kind of observation. It does not replace the
 | A02 | Typed v1 contracts and optional bounded retained-process bridge | Complete native inventories and exact receiving revision |
 | A03 | Source/span validation, dispositions, authenticated in-process review, immutable replay/retraction | Native negatives and independent review of the candidate |
 | A04 | Directed N:M graph, bounded traversal and exact coverage denominators | Independent oracle, workload measurement and reception |
-| A05 | Structural ingestion, exact and optional lexical retrieval, context-bound cache | Semantic backend tests, real retrieval evaluation and consumer-specific extraction qualification |
-| A06 | Loss-aware canonical companion, optional SSSOM/RDF/SHACL interoperability | Round-trip and semantic backend evidence; storage engines remain conditional |
+| A05 | Structural ingestion, exact and optional lexical retrieval, context-bound cache; isolated [CiteWeft callable qualification](ingestion-provider-qualification.md) | Same-candidate provider reception, real retrieval evaluation and consumer-specific extraction admission |
+| A06 | Loss-aware canonical companion, optional SSSOM/RDF/SHACL interoperability; mandatory [RDFLib/pySHACL differential](semantic-differential.md) | Complete hosted differential and receiving evidence; storage engines remain conditional |
 | A07 | Retained reference, differential contract and private caller shadow/rollback candidate | Private consumer CI/runtime repair and actual receiving acceptance |
 | A08 | Candidate scope, compatibility/distribution/operations documents and full CI | Same-candidate hardening, actual package and consumer evidence; publication decision |
 | A09 | Grouped leakage checks, complete error/abstention accounting, independent-label contract | Actual independent labels, holdouts, baselines and uncertainty analysis |
@@ -21,7 +21,7 @@ completion requires a different kind of observation. It does not replace the
 | A13 | Public core consumer contract and retained private caller migration path | Two distinct real domains with actual cutover/rollback; retirement needs caller evidence |
 | A14 | Canonical research-envelope consumer, immutable definitions/attempts and proposed study boundaries | Real independent experiments/replication; no frontier claim from fixtures |
 | A15 | Completion criteria, ownership, support/recovery targets and maintenance handoff | Received upstream commissioning and the required sustained observation period |
-| A16 | One canonical collector, 26 native targets, generated properties, actual mutation/fuzz controls, coverage, two SBOMs, retained failures | Complete hosted candidate and receiving evidence, provider processing and exact independent review |
+| A16 | One canonical collector, 26 native targets, independent semantic comparison, generated properties, actual mutation/fuzz controls, coverage, two SBOMs, retained failures | Complete hosted candidate and receiving evidence, provider processing and exact independent review |
 
 ## Existing analysis
 

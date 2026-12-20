@@ -107,7 +107,8 @@ def limited_environment():
 
 
 def build_plan(collector, root: Path, output: Path, standards: Path, donor: Path,
-               lane: str, seed: int, privacy_python: str | None, gitleaks: str | None):
+               lane: str, seed: int, privacy_python: str | None, gitleaks: str | None,
+               semantic_python: str | None = None):
     """Select the complete implemented surface; there is no empty/diff shortcut."""
     Check = collector.Check
     python = (sys.executable, "-I", "-B")
@@ -195,6 +196,7 @@ for name in ('rustc', 'cargo'):
             ("documentation", ("doc", "--locked", "--offline", "--no-deps")),
         ):
             native_check("native/" + name, ("cargo", *args), inputs=("Cargo.toml", "Cargo.lock", "src/lib.rs"))
+        native_test_logs = {}
         for feature_set, feature_argument in (("all", "--all-features"), ("minimal", "--no-default-features")):
             inventory_command = ["cargo", "test", "--locked", "--offline", feature_argument]
             for suite in NATIVE_EVIDENCE.REQUIRED_SUITES:
@@ -207,6 +209,7 @@ for name in ('rustc', 'cargo'):
             name = "native/tests-" + feature_set
             logfile = native_check(name, ("cargo", "test", "--locked", "--offline", feature_argument, "--", "--nocapture"),
                                     dependencies=("native/suite-inventory-" + feature_set,))
+            native_test_logs[feature_set] = logfile
             native_result("native/results-" + feature_set, "rust-tests", logfile, name,
                           minimal=feature_set == "minimal")
             property_result("properties/" + feature_set, logfile, "native/results-" + feature_set, seed)
@@ -232,6 +235,33 @@ for name in ('rustc', 'cargo'):
                       "--name", REPOSITORY + "/fuzz", "--source-sha", collector.source_identity(root)["revision"]),
                      inputs=("fuzz/Cargo.lock",), outputs=("fuzz-resolved.cdx.json",))
         if lane == "deep":
+            semantic = (semantic_python or "align-unprovisioned-semantic-python", "-I", "-B")
+            semantic_inputs = (
+                "tests/semantic_differential.py", "tests/semantic_reference_controls.py",
+                "tests/requirements-semantic-reference.lock", "scripts/native_assurance.py",
+                "tests/semantic_validation.rs", "tests/support/mod.rs", "src/interchange.rs",
+                "tests/fixtures/interchange/valid.ttl",
+                "tests/fixtures/interchange/differential/cases.json",
+                "tests/fixtures/interchange/differential/documentary-shapes.ttl",
+                "tests/fixtures/interchange/differential/projection.ttl",
+            )
+            native_check("semantic/toolchain", (*semantic, "-c", python_version_code, "3.15.1"),
+                         dependencies=("python/toolchain",),
+                         inputs=("tests/requirements-semantic-reference.lock",), timeout_seconds=30)
+            semantic_log = native_check(
+                "semantic/reference-controls",
+                (*semantic, "-c", collector.TEST_RUNNER, str(root), "semantic_reference_controls.py"),
+                dependencies=("semantic/toolchain",), inputs=semantic_inputs, timeout_seconds=180)
+            native_result("semantic/reference-controls-results", "python-tests", semantic_log,
+                          "semantic/reference-controls")
+            native_check("semantic/differential",
+                         (*semantic, str(root / "tests/semantic_differential.py"), "--repo", str(root),
+                          "--native-log", str(native_test_logs["all"]),
+                          "--native-inventory", str(output / "native-suite-inventory-all.json"),
+                          "--output", str(output / "semantic-differential.json")),
+                         dependencies=("native/results-all", "semantic/reference-controls-results"),
+                         inputs=semantic_inputs, outputs=("semantic-differential.json",),
+                         timeout_seconds=180)
             for repeat_seed in (seed + 1, seed + 2):
                 property_env = tuple((key, str(repeat_seed) if key == "ALIGN_ASSURANCE_SEED" else value)
                                      for key, value in native_env)
@@ -377,7 +407,8 @@ def validate_receipt(collector, standards: Path, output: Path, receipt: dict, cu
 
 def verify(collector, root: Path, output: Path, standards: Path, donor: Path,
            lane: str, seed: int, require_a16: bool = False,
-           privacy_python: str | None = None, gitleaks: str | None = None) -> tuple[dict, dict]:
+           privacy_python: str | None = None, gitleaks: str | None = None,
+           semantic_python: str | None = None) -> tuple[dict, dict]:
     started = datetime.now(timezone.utc).isoformat()
     before = after = None
     records, commands, artifacts = [], [], []
@@ -402,7 +433,8 @@ def verify(collector, root: Path, output: Path, standards: Path, donor: Path,
             pinned_file(standards, relative, expected)
         for relative, expected in CANONICAL_FILES.items():
             pinned_file(standards, relative, expected)
-        checks = build_plan(collector, root, output, standards, donor, lane, seed, privacy_python, gitleaks)
+        checks = build_plan(collector, root, output, standards, donor, lane, seed,
+                            privacy_python, gitleaks, semantic_python)
         with limited_environment():
             results, commands, check_artifacts = collector.run_checks(root, output, checks)
         artifacts.extend(check_artifacts)
@@ -454,6 +486,7 @@ def main() -> int:
     parser.add_argument("--lane", choices=("control", "pr", "deep"), default="pr")
     parser.add_argument("--seed", type=int, default=SEED)
     parser.add_argument("--privacy-python", default=os.environ.get("ALIGN_PRIVACY_PYTHON"))
+    parser.add_argument("--semantic-python", default=os.environ.get("ALIGN_SEMANTIC_PYTHON"))
     parser.add_argument("--gitleaks", default=os.environ.get("ALIGN_GITLEAKS"))
     parser.add_argument("--require-a16", action="store_true")
     args = parser.parse_args()
@@ -466,7 +499,8 @@ def main() -> int:
         collector = load_collector(donor)
         output = collector.new_output_directory(ROOT, args.output_dir)
         receipt, validation = verify(collector, ROOT, output, standards, donor, args.lane, args.seed,
-                                       args.require_a16, args.privacy_python, args.gitleaks)
+                                       args.require_a16, args.privacy_python, args.gitleaks,
+                                       args.semantic_python)
     except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
         parser.error(str(error))
     print(json.dumps({"result": receipt["result"], "receipt_valid": validation["valid"],

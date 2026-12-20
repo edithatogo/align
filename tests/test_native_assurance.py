@@ -84,6 +84,17 @@ class NativeAssuranceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "differ from"):
             NATIVE.rust_results(results(), MINIMAL_INVENTORY, minimal=True)
 
+    def test_duplicate_completed_suite_cannot_inflate_accepted_results(self):
+        baseline = results()
+        self.assertEqual(NATIVE.rust_results(baseline, EXPECTED_INVENTORY)["passed"],
+                         EXPECTED_INVENTORY["tests"])
+        repeated = (
+            "\nRunning tests/parity.rs (target/parity)\n"
+            "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out;\n"
+        )
+        with self.assertRaisesRegex(ValueError, "duplicate native suite result"):
+            NATIVE.rust_results(baseline + repeated, EXPECTED_INVENTORY)
+
     def test_result_counts_bind_each_suite_to_the_collected_inventory(self):
         for minimal in (False, True):
             # Both changes keep the overall count unchanged; suite identity

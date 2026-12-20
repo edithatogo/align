@@ -10,7 +10,7 @@ Align is a Rust library for evidence-grounded documentary alignment between requ
 
 Use a reviewed source checkout for this unpublished candidate. Registry
 installation is not yet supported; the [distribution record](docs/distribution.md)
-records the actual packaging result and remaining owner decisions.
+records the actual packaging result and remaining distribution gates.
 
 Use the toolchain in `rust-toolchain.toml`:
 
@@ -26,8 +26,8 @@ The example supplies synthetic source bytes and a synthetic reviewer explicitly.
 - [Contracts and evidence](docs/contracts.md): versioned JSON, bounded input, editions, N:M premises, actual source spans, proposed/reviewed/withdrawn states and immutable in-process history.
 - [Graph and coverage](docs/graph.md): typed directed incidence traversal, explicit work limits, exact denominators and distinct partial/missing/unknown/negative states.
 - [Retained implementation bridge](docs/bridge.md): optional `process-bridge`, operator-selected executable, method identity, cancellation, timeout and byte bounds.
-- [Ingestion](docs/ingestion.md) and [retrieval](docs/retrieval.md): exact UTF-8 spans, hierarchy/table metadata, bounded exact or optional lexical candidate search and context-bound disposable caching.
-- [Interchange](docs/interchange.md): canonical JSON companion, explicit loss accounting, optional SSSOM/RDF and a fixed documentary SHACL profile.
+- [Ingestion](docs/ingestion.md) and [retrieval](docs/retrieval.md): exact UTF-8 spans, hierarchy/table metadata, bounded exact or optional lexical candidate search and context-bound disposable caching. A separate [provider qualification](docs/ingestion-provider-qualification.md) exercises the existing CiteWeft callable.
+- [Interchange](docs/interchange.md): canonical JSON companion, explicit loss accounting, optional SSSOM/RDF and a fixed documentary SHACL profile, with an [independent RDFLib/pySHACL comparison](docs/semantic-differential.md) in the deep assurance lane.
 - [Evaluation](docs/evaluation.md) and [model contracts](docs/models.md): source-family splits, complete denominators, calibration-only threshold selection and proposal-only structured model outputs. No model is installed or scientifically admitted by these contracts.
 - [Composition](docs/composition.md) and [lineage](docs/lineage.md): bounded conjunctive/disjunctive obligations, unknown and contradictory states, effective/known-at snapshots, review impact and full-replay-equivalent memoisation.
 - [Compatibility](docs/compatibility.md), [security boundaries](docs/security-model.md), [operations](docs/operations.md) and [distribution](docs/distribution.md).
@@ -44,10 +44,11 @@ make verify-deep \
   PYTHON=/absolute/path/to/assurance-python/bin/python \
   STANDARDS_ROOT=/absolute/path/to/repository-standards \
   DONOR_ROOT=/absolute/path/to/pinned-collector-checkout \
+  ALIGN_SEMANTIC_PYTHON=/absolute/path/to/semantic-reference-python/bin/python \
   ALIGN_EVIDENCE_ROOT=/absolute/path/to/new-external-evidence
 ```
 
-Follow [assurance provisioning](conductor/assurance.md) for the exact collector, privacy runtime, mutation tools and fuzz toolchain. Verification checks the plan, Python tooling, 26 required Rust targets, both feature inventories, generated properties, locked format/Clippy/tests/docs, retained reference, canonical research-envelope consumption, actual mutation/fuzz controls, two lockfile SBOMs and measured LLVM coverage. It records actual commands, source identities and failures outside the checkout using the central receipt schema. Uncommitted source cannot receive a passing receipt; a missing tool or test suite fails visibly. Hosted dependency/privacy checks and isolated Codecov processing have separate results.
+Follow [assurance provisioning](conductor/assurance.md) for the exact collector, separate privacy and semantic reference runtimes, mutation tools and fuzz toolchain. Verification checks the plan, Python tooling, 26 required Rust targets, both feature inventories, generated properties, locked format/Clippy/tests/docs, retained reference, the [independent semantic comparison](docs/semantic-differential.md), canonical research-envelope consumption, actual mutation/fuzz controls, two lockfile SBOMs and measured LLVM coverage. It records actual commands, source identities and failures outside the checkout using the central receipt schema. Uncommitted source cannot receive a passing receipt; a missing tool or test suite fails visibly. Hosted dependency/privacy checks and isolated Codecov processing have separate results.
 
 `cargo bench --locked --bench recompute` exercises predeclared sparse, dense and cyclic synthetic workloads. It is a bounded correctness/performance observation, not a superiority claim.
 
@@ -67,8 +68,9 @@ is claimed for this candidate.
 
 ## Licence and source rights
 
-The owner has not yet selected a licence for Align's authored code. This is a
-distribution hold; a public repository does not itself grant a software licence.
+Align's authored code is licensed under [Apache-2.0](LICENSE), as selected by
+the owner on 20 December 2026. The Cargo package name is `align-frame`; the
+repository and Rust import name remain `align`.
 Third-party code/data/model rights remain separate. The [rights contract](docs/rights.md),
 [dependency admission](docs/dependency-admission.md) and retained upstream notices
 record the selected reuse boundaries. Publication remains disabled.
@@ -88,7 +90,7 @@ The [Conductor system](conductor/index.md) retains [43 MoSCoW requirements](cond
 
 Preserve existing analyses and migrate one component at a time with differential checks and rollback. Public examples and receipts contain only synthetic or rights-cleared material. Restricted historical reference material stays private.
 
-Canonical maintenance enrollment remains with [standards issue 565](https://github.com/edithatogo/repository-standards/issues/565); the agent cycle is disabled pending commissioning. The `align` crates.io name belongs to another project. This repository and Rust import name can remain Align; licence and a distinct registry package name require the owner's recorded decision. Publication remains disabled.
+Canonical maintenance enrollment remains with [standards issue 565](https://github.com/edithatogo/repository-standards/issues/565); the agent cycle is disabled pending commissioning. The owner selected `align-frame` as the Cargo package name and Apache-2.0 for authored code. The official registry API reported no existing `align-frame` package on 20 December 2026; this does not reserve the name. Publication remains disabled, and registry packaging still requires resolution of the unpublished shared dependency.
 
 ## Shared assurance integration
 

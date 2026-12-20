@@ -1,8 +1,9 @@
 # Compatibility of the deterministic candidate
 
 This document describes the current `0.1.0` engineering candidate. It does not
-claim a registry release, a selected project licence, external consumer
-acceptance or compatibility with an unobserved historical product. The package
+claim a registry release, external consumer acceptance or compatibility with an
+unobserved historical product. The owner selected the package name `align-frame`
+and Apache-2.0 for authored code; the Rust import remains `align`. The package
 remains unpublished until the A19/A08 distribution decisions are received.
 
 ## Supported contract

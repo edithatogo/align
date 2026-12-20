@@ -235,9 +235,9 @@ def execute(args) -> int:
                 workspace = output / "fuzz-workspace"
                 (workspace / "fuzz_targets").mkdir(parents=True)
                 manifest = (root / "fuzz/Cargo.toml").read_text(encoding="utf-8")
-                old = 'align = { path = "..", default-features = false }'
+                old = 'align = { package = "align-frame", path = "..", default-features = false }'
                 require(manifest.count(old) == 1, "fuzz path dependency requires explicit review")
-                manifest = manifest.replace(old, 'align = { path = ' + json.dumps(str(root)) + ', default-features = false }')
+                manifest = manifest.replace(old, 'align = { package = "align-frame", path = ' + json.dumps(str(root)) + ', default-features = false }')
                 (workspace / "Cargo.toml").write_text(manifest, encoding="utf-8")
                 for relative in ("Cargo.lock", "fuzz_targets/contract_roundtrip.rs"):
                     source = collector.no_symlink_components(root / "fuzz" / relative)

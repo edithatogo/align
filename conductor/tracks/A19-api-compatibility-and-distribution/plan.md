@@ -14,7 +14,7 @@ Owner: the selected work-package integrator; implementation has one writer, inde
   Deliver: Document semantic versioning, schema migration, stable errors, feature flags, MSRV, support window and deprecation policy in docs/compatibility.md.
   Verify: R02(compatibility_contracts): old supported serialized data and compiled consumer examples behave as documented; breaking changes are versioned.
 
-- [ ] **A19.02 — Resolve the package name and licensing.**
+- [x] **A19.02 — Resolve the package name and licensing.**
   Deliver: Check registry namespace availability for Align and selected adapters; record the owner-selected code licence, attribution and independent data/model rights before distribution.
   Verify: R05/R13: do not infer a licence or namespace from repository creation; keep publish=false until the distribution decision is actually accepted.
 
@@ -60,4 +60,4 @@ Every task uses the receipt contract in R10: exact source/candidate/receiving id
 
 ## Expanded implementation candidate — 20 December 2026
 
-The existing WP-CORE-IMPLEMENTATION integrator owns the bounded expanded candidate. Current artifacts: [compatibility](../../../docs/compatibility.md), [distribution](../../../docs/distribution.md). Package payload inspection passes locally; registry packaging exits 101 for the unpublished Git dependency. Licence/name, real artifact installation/provenance and rollback remain open. The [requirement-to-evidence map](../../../docs/requirements-evidence.md) and [capability map](../../../docs/capability-delivery.md) distinguish implementation from unmet acceptance. Earlier core/foundation green runs do not qualify these new bytes; task markers remain authoritative.
+The existing WP-CORE-IMPLEMENTATION integrator owns the bounded expanded candidate. Current artifacts: [compatibility](../../../docs/compatibility.md), [distribution](../../../docs/distribution.md). Package payload inspection passes locally; registry packaging exits 101 for the unpublished Git dependency. The owner selected `align-frame` and Apache-2.0 with publication disabled; the [decision record](../../reviews/2026-12-20-package-license-decision.json) retains the registry observation and exact licence text. Real artifact installation/provenance and rollback remain open. The [requirement-to-evidence map](../../../docs/requirements-evidence.md) and [capability map](../../../docs/capability-delivery.md) distinguish implementation from unmet acceptance. Earlier core/foundation green runs do not qualify these new bytes; task markers remain authoritative.

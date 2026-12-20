@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 import importlib.util
 import json
 import os
@@ -11,7 +12,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -233,6 +234,89 @@ class VerificationHarnessTests(unittest.TestCase):
                     "import _posixsubprocess, os, sqlite3, ssl, subprocess, sys; "
                     "assert 'LD_LIBRARY_PATH' not in os.environ; print(sys.version)"))
         self.assertEqual(result["exit_code"], 0)
+
+    def test_deep_semantic_comparison_binds_native_log_and_qualified_controls(self):
+        self.init_git()
+        (self.root / "rust-toolchain.toml").write_text('[toolchain]\nchannel = "1.100.1"\n')
+        interpreter = str(self.base / "semantic-python/bin/python")
+        checks = VERIFY.build_plan(self.collector, self.root, self.output, self.base / "standards",
+                                   self.donor_root, "deep", VERIFY.SEED, None, None,
+                                   semantic_python=interpreter)
+        self.collector.validate_plan(checks)
+        by_name = {check.name: check for check in checks}
+        toolchain = by_name["semantic/toolchain"]
+        controls = by_name["semantic/reference-controls"]
+        validation = by_name["semantic/reference-controls-results"]
+        comparison = by_name["semantic/differential"]
+        self.assertEqual(toolchain.command[:3], (interpreter, "-I", "-B"))
+        self.assertEqual(toolchain.command[-1], "3.15.1")
+        self.assertEqual(controls.command[:3], (interpreter, "-I", "-B"))
+        self.assertIn(self.collector.TEST_RUNNER, controls.command)
+        self.assertEqual(controls.command[-1], "semantic_reference_controls.py")
+        self.assertEqual(controls.dependencies, ("semantic/toolchain",))
+        self.assertEqual(validation.dependencies, ("semantic/reference-controls",))
+        self.assertIn("python-tests", validation.command)
+        self.assertEqual(comparison.command[:3], (interpreter, "-I", "-B"))
+        self.assertEqual(comparison.dependencies,
+                         ("native/results-all", "semantic/reference-controls-results"))
+        self.assertNotIn("--python-only", comparison.command)
+        self.assertEqual(comparison.outputs, ("semantic-differential.json",))
+        self.assertEqual(validation.outputs, ("semantic-reference-controls-results.json",))
+        for producer, consumer, option in (
+            ("native/tests-all", comparison, "--native-log"),
+            ("semantic/reference-controls", validation, "--input"),
+        ):
+            index = next(i for i, check in enumerate(checks) if check.name == producer)
+            expected = str(self.output / (f"{index:02d}-" + producer.replace("/", "-") + ".log"))
+            self.assertEqual(consumer.command[consumer.command.index(option) + 1], expected)
+        self.assertEqual(
+            comparison.command[comparison.command.index("--native-inventory") + 1],
+            str(self.output / "native-suite-inventory-all.json"),
+        )
+        required_inputs = {
+            "tests/semantic_differential.py", "tests/semantic_reference_controls.py",
+            "tests/requirements-semantic-reference.lock", "scripts/native_assurance.py",
+            "tests/semantic_validation.rs", "tests/support/mod.rs", "src/interchange.rs",
+            "tests/fixtures/interchange/valid.ttl",
+            "tests/fixtures/interchange/differential/cases.json",
+            "tests/fixtures/interchange/differential/documentary-shapes.ttl",
+            "tests/fixtures/interchange/differential/projection.ttl",
+        }
+        for check in (controls, comparison):
+            self.assertEqual(set(check.inputs), required_inputs)
+            self.assertNotIn("LD_LIBRARY_PATH", dict(check.environment))
+        self.assertEqual(sum(check.name == "native/tests-all" for check in checks), 1)
+        self.assertFalse(any(check.command[0] == "cargo" for check in checks
+                             if check.name.startswith("semantic/")))
+
+    def test_missing_semantic_runtime_and_fixture_are_required_failures(self):
+        self.init_git()
+        (self.root / "rust-toolchain.toml").write_text('[toolchain]\nchannel = "1.100.1"\n')
+        # Existing callers need not pass the new argument; deep still requires it.
+        checks = VERIFY.build_plan(self.collector, self.root, self.output, self.base / "standards",
+                                   self.donor_root, "deep", VERIFY.SEED, None, None)
+        by_name = {check.name: check for check in checks}
+        runtime = by_name["semantic/toolchain"]
+        self.assertEqual(runtime.command[0], "align-unprovisioned-semantic-python")
+        result = self.run_check(runtime)
+        self.assertEqual(result["exit_code"], 127)
+        self.assertIn("command could not start", result["reason"])
+
+        controls = by_name["semantic/reference-controls"]
+        missing = "tests/fixtures/interchange/differential/cases.json"
+        for relative in controls.inputs:
+            if relative != missing:
+                destination = self.root / relative
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(ROOT / relative, destination)
+        # Isolate the actual declared-input gate; no toolchain or Rust command runs.
+        runner = Mock(side_effect=AssertionError("missing fixture must prevent execution"))
+        records, commands, _ = self.collector.run_checks(
+            self.root, self.output, [replace(controls, dependencies=())], runner=runner)
+        runner.assert_not_called()
+        self.assertEqual(records[0]["result"], "fail")
+        self.assertIn("required source file is missing", records[0]["reason"])
+        self.assertIsNone(commands[0]["exit_code"])
 
     def test_source_inventory_retains_exact_names_and_content_digests(self):
         self.init_git()

@@ -15,8 +15,8 @@ New modules, locks and workflows require fresh hosted and receiving evidence.
 | M01 | Standards lock/source manifest, canonical work package, existing standards issue 565 | Producer enrollment and operational commissioning |
 | M02 | `scripts/verify.py`, complete native/tooling inventories and canonical receipts | Expanded exact-source hosted and receiving qualification |
 | M03 | Existing work-package/controller contracts, disabled `conductor/cycle.json` | Actual bounded controller success, failure, stale-head, interruption and resume observations |
-| M04 | `docs/security-model.md`, dependency policy, rights and distribution documents | Current privacy/scanner/contact observations; owner licence and distribution decisions |
-| M05 | `docs/reuse-ledger.md`, pinned evidence-gate, optional PurRDF, retained bridge | Named extraction callers and received opportunistic upstream fixes |
+| M04 | `docs/security-model.md`, dependency policy, rights and distribution documents; owner-selected Apache-2.0 | Current privacy/scanner/contact observations and remaining distribution gates |
+| M05 | `docs/reuse-ledger.md`, pinned evidence-gate, optional PurRDF, retained bridge, isolated CiteWeft callable qualification | Exact provider/caller reception and received opportunistic upstream fixes |
 | M06 | `docs/migration.md`, private retained-reference receipt, canonical research envelope consumer | Actual consumer reception and qualified independent studies where claimed |
 | M07 | Retained callable, `tests/parity.rs`, per-slice comparison/rollback protocol | Current private consumer repair and native runtime reception |
 | M08 | `contracts`, `interchange`, round-trip/invalid/loss fixtures | Current native feature and semantic projection reception |
@@ -45,7 +45,7 @@ New modules, locks and workflows require fresh hosted and receiving evidence.
 
 | ID | Current selection | Owner and revisit condition |
 | --- | --- | --- |
-| S01 | Structural extracted-document contract selected; no replacement OCR/parser | A05: qualify the existing named extraction/source-verification provider when a real input format requires it |
+| S01 | Structural extracted-document contract and bounded CiteWeft reference-model qualification; no replacement OCR/parser | A05: receive the exact callable scope; qualify additional extraction/source-verification surfaces for an actual input requirement |
 | S02 | Exact and optional upstream lexical candidate search; retained LSA remains available in its original environment | A05/A10: qualify same-reference recall, difficult negatives, review effort and costs before claiming improvement |
 | S03 | Optional upstream SSSOM/RDF/fixed documentary SHACL selected, canonical companion retained | A06: receive native round-trip/shape controls and external differential reference before wider support |
 | S04 | Immutable edition lineage selected; columnar storage deferred | A06/A12: add an existing storage provider only for a named consumer/schema need |

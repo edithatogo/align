@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "record_kind": "owner_package_and_code_licence_decision",
+  "decision_date": "2026-12-20",
+  "decision_timezone": "Australia/Brisbane",
+  "owner_instruction": "Use framework-align and Apache-2.0; keep publication disabled",
+  "owner_followup": "How about \"align-frame\".",
+  "implementation_instruction": "Continue implementing",
+  "cargo_package": "align-frame",
+  "superseded_package_choice": "framework-align",
+  "repository": "edithatogo/align",
+  "rust_library_import": "align",
+  "code_license": "Apache-2.0",
+  "license_source": "https://github.com/edithatogo/repository-standards/blob/d88303bf133e887c68a05602c462b5f8fd3f894e/LICENSE",
+  "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+  "third_party_data_and_model_rights": "Separate licences and source-specific permissions remain applicable.",
+  "publish": false,
+  "registry_observation": {
+    "observed_at_utc": "2026-12-20T03:31:04.019422+00:00",
+    "url": "https://crates.io/api/v1/crates/align-frame",
+    "http_status": 404,
+    "body": "{\"errors\":[{\"detail\":\"crate `align-frame` does not exist\"}]}",
+    "body_sha256": "6c691f3a4e6cb2eb906b6334eaab00b5200a229d890837c79db2638342f4f7bb",
+    "interpretation": "No current package was returned; this does not reserve the name."
+  },
+  "remaining_gates": [
+    "Unpublished shared evidence-gate prevents registry package normalization.",
+    "Actual artifact, consumer, security and receiving qualification.",
+    "No registry publication or production tag is authorized."
+  ],
+  "recovery_note": "The earlier local decision file was lost during workspace recovery. This record preserves the same owner decision and contains a fresh registry observation; it does not recreate the lost raw file."
+}

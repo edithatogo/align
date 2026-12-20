@@ -1,0 +1,20 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix a: <urn:align:v1:> .
+a:DocumentShape a sh:NodeShape ; sh:targetNode <urn:align:document> ;
+    sh:property [ sh:path a:documentSha256 ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:datatype xsd:string ; sh:pattern "^[0-9a-f]{64}$" ] ;
+    sh:property [ sh:path a:schemaVersion ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:datatype xsd:integer ; sh:hasValue 1 ] ;
+    sh:property [ sh:path a:assertion ; sh:node a:AssertionShape ] .
+a:AssertionShape a sh:NodeShape ; sh:targetClass a:Assertion ;
+    sh:property [ sh:path a:source ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path a:target ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path a:relation ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( a:full a:partial a:related a:contradicts ) ] ;
+    sh:property [ sh:path a:methodRevision ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:datatype xsd:string ; sh:minLength 1 ] ;
+    sh:property [ sh:path a:configurationSha256 ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:datatype xsd:string ; sh:pattern "^[0-9a-f]{64}$" ] ;
+    sh:property [ sh:path a:reviewState ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( "proposed" "documentary_reviewed" ) ] .

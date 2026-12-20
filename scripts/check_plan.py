@@ -208,7 +208,7 @@ def main() -> int:
                     or hashlib.sha256(path.read_bytes()).hexdigest() != expected):
                 raise ValueError(f"standards source identity mismatch: {relative}")
         counts = check_contracts(root)
-        command = [sys.executable, "-I", "-B", str(args.standards_root / "scripts/work_packages.py"), "--root", str(root), "--manifest", "conductor/work-packages.json", "--dag", "conductor/dependencies.json", "validate"]
+        command = [sys.executable, "-I", "-B", str(standards_root / "scripts/work_packages.py"), "--root", str(root), "--manifest", "conductor/work-packages.json", "--dag", "conductor/dependencies.json", "validate"]
         result = subprocess.run(command, check=True, capture_output=True, text=True, timeout=90)
         report = json.loads(result.stdout)
         authority = {"write_authorized": False, "scientific_acceptance": False,

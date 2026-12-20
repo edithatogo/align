@@ -3,16 +3,19 @@
 ## Current route
 
 Align is an unpublished source candidate with `publish = false`. The repository
-name and Rust import name are `align`. On 20 December 2026 the official
+and Rust import names are `align`; its Cargo package name is `align-frame`.
+The owner selected `align-frame` and Apache-2.0 on 20 December 2026, with
+publication explicitly disabled. On that date the official
 [crates.io API](https://crates.io/api/v1/crates/align) identified an unrelated
-`align` package, version 1.0.0, linked to `mahkoh/align-rust`. The alternatives
-`framework-align` and `documentary-align` returned no existing package at that
-observation. Availability is neither a reservation nor an owner's name choice.
+`align` package, version 1.0.0, linked to `mahkoh/align-rust`. The selected name
+`align-frame` returned HTTP 404 from its [official API endpoint](https://crates.io/api/v1/crates/align-frame),
+as did the earlier alternatives `framework-align` and `documentary-align`.
+The owner's subsequent `align-frame` choice supersedes the earlier proposed
+`framework-align` name. Availability is not a reservation.
 
-The project licence has not been selected. Third-party licences and notices are
-retained separately; they do not assign a licence to Align's authored code.
-The owner decision is a prerequisite to distribution. A renamed Cargo package
-can retain `[lib] name = "align"` to avoid unnecessary import churn.
+The repository-local [Apache-2.0 licence](../LICENSE) covers authored project
+code. Third-party licences and notices remain separate, as do source-document,
+dataset and model rights. `[lib] name = "align"` preserves existing Rust imports.
 
 The shared `evidence-gate` dependency is Apache-2.0 and currently unpublished.
 Its immutable Git revision is the retained reuse route. Do not vendor a new
@@ -34,14 +37,15 @@ cargo package --locked
 Preserve a packaging error if the unpublished Git dependency prevents Cargo's
 registry package normalization. A passing source build does not erase that
 error. A separately inspected immutable source archive may support an internal
-consumer when the owner has accepted its code licence; label that route as a
+consumer under the owner-selected code licence; label that route as a
 source artifact, not a crates.io package.
 
 The local authoring preflight on 20 December 2026 observed `cargo package
 --locked --allow-dirty --list` exit 0. The corresponding `--no-verify` packaging
 attempt exited 101 because `evidence-gate` has no registry version requirement;
 Cargo explained that packaging strips the Git source declaration. The manifest
-also reported the unresolved project licence. This is a real unresolved registry
+also reported the then-unresolved project licence. The later owner decision
+resolves that licence issue, while this remains a real unresolved registry
 packaging boundary, not an installable package. These authoring commands are
 not clean committed-artifact qualification.
 

@@ -3,21 +3,21 @@
 version = 4
 
 [[package]]
-name = "align"
+name = "align-contract-fuzz"
+version = "0.0.0"
+dependencies = [
+ "align-frame",
+ "libfuzzer-sys",
+]
+
+[[package]]
+name = "align-frame"
 version = "0.1.0"
 dependencies = [
  "evidence-gate",
  "serde",
  "serde_json",
  "sha2",
-]
-
-[[package]]
-name = "align-contract-fuzz"
-version = "0.0.0"
-dependencies = [
- "align",
- "libfuzzer-sys",
 ]
 
 [[package]]

@@ -1,13 +1,17 @@
 [package]
-name = "align"
+name = "align-frame"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.100.1"
 publish = false
+license = "Apache-2.0"
 description = "Deterministic evidence-grounded framework alignment"
 repository = "https://github.com/edithatogo/align"
 readme = "README.md"
-include = ["Cargo.toml", "Cargo.lock", "README.md", "CHANGELOG.md", "src/**", "tests/**", "examples/**", "benches/**", "docs/**", "third-party/**"]
+include = ["Cargo.toml", "Cargo.lock", "LICENSE", "README.md", "CHANGELOG.md", "src/**", "tests/**", "examples/**", "benches/**", "docs/**", "third-party/**"]
+
+[lib]
+name = "align"
 
 [features]
 default = []

@@ -58,6 +58,11 @@ jobs:
           printf 'ALIGN_PORTABILITY_OUTPUT=%s/align-portability\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
           printf 'CARGO_TARGET_DIR=%s/align-portability-target\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
           git config --global core.autocrlf false
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            # Keep dependency checkouts short and permit long working-tree paths.
+            printf 'CARGO_HOME=%s/c\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+            git config --global core.longpaths true
+          fi
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -112,6 +117,7 @@ jobs:
               "architecture": os.environ["ALIGN_EXPECTED_ARCHITECTURE"],
               "rust_host": os.environ["ALIGN_EXPECTED_RUST_HOST"],
               "python": sys.version,
+              "cargo_home": os.environ.get("CARGO_HOME"),
               "seed": int(os.environ["ALIGN_ASSURANCE_SEED"]),
               "job_timeout_minutes": 25,
               "commands": [

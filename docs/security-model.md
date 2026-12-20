@@ -22,6 +22,26 @@ dependency or operating-system implementation. Optional native/process dependenc
 need their own platform qualification. Dependency audit results describe their
 database/version and actual feature closure, not an assertion of zero defects.
 
+The [CodeQL workflow](../.github/workflows/codeql.yml) covers the Rust library,
+Python tooling and Actions definitions on standard public Ubuntu runners. It
+adapts the existing standards workflow's native analysis steps and permission
+boundary, using a fixed three-language inventory rather than another change
+selector. GitHub supports `build-mode: none` for these languages; Rust extraction
+still uses Cargo/rust-analyzer and may execute dependency build scripts and
+procedural macros. Its selected Rust toolchain is the same exact supported pin
+as ordinary assurance. This scan does not replace compilation, platform tests,
+privacy checks, dependency policy or the canonical OpenGrep review process.
+
+The action is pinned to official **4.39.7**, commit
+`536ab0cf61cdc964bbc218ac93b5274e7c297b2c`. The official release fixes
+[GHSA-r4rr-x8p7-qv2x](https://github.com/github/codeql-action/security/advisories/GHSA-r4rr-x8p7-qv2x)
+and selects CodeQL bundle 2.27.7 by default; no older `tools` override, registry
+token, external repository token or debug upload is configured. See the
+[upstream release](https://github.com/github/codeql-action/releases/tag/v4.39.7)
+and [supported extraction modes](https://docs.github.com/en/code-security/reference/code-scanning/codeql/build-options-for-compiled-languages).
+Workflow source is preparation; actual hosted analysis, supported scope and
+native alert processing remain required before claiming a scan result.
+
 ## Data handling
 
 Keep private originals, replay companions and research labels in their authorized

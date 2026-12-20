@@ -218,6 +218,70 @@ fn projection_integrity_is_checked_even_without_a_semantic_backend() {
     );
 }
 
+#[cfg(feature = "semantic")]
+#[test]
+fn correctly_hashed_sidecars_must_still_match_the_canonical_document() {
+    let (document, _) = support::fixture();
+    let baseline =
+        export_bundle(&document, None, true, InterchangeLimits::default(), &stop()).unwrap();
+    assert_eq!(
+        recover_bundle(
+            &baseline.to_json(InterchangeLimits::default()).unwrap(),
+            InterchangeLimits::default(),
+            &stop()
+        )
+        .unwrap()
+        .projection_verification,
+        ProjectionVerification::VerifiedCorrespondence
+    );
+    let mut changed_document = document.clone();
+    changed_document.assertions[0].relation = align::contracts::Relation::Partial;
+    let different = export_bundle(
+        &changed_document,
+        None,
+        true,
+        InterchangeLimits::default(),
+        &stop(),
+    )
+    .unwrap()
+    .projection
+    .unwrap();
+    for replace_rdf in [false, true] {
+        let mut bundle = baseline.clone();
+        let projection = bundle.projection.as_mut().unwrap();
+        if replace_rdf {
+            projection.rdf_turtle = different.rdf_turtle.clone();
+            projection.rdf_sha256 = different.rdf_sha256.clone();
+        } else {
+            projection.sssom_tsv = different.sssom_tsv.clone();
+            projection.sssom_sha256 = different.sssom_sha256.clone();
+        }
+        // Each sidecar has its correct digest, while the companion retains
+        // the original full relation. Integrity alone cannot bind their meaning.
+        assert_eq!(
+            source_digest(projection.sssom_tsv.as_bytes()),
+            projection.sssom_sha256
+        );
+        assert_eq!(
+            source_digest(projection.rdf_turtle.as_bytes()),
+            projection.rdf_sha256
+        );
+        assert_eq!(bundle.canonical_json, baseline.canonical_json);
+        assert_eq!(bundle.document_sha256, baseline.document_sha256);
+        assert_eq!(
+            recover_bundle(
+                &bundle.to_json(InterchangeLimits::default()).unwrap(),
+                InterchangeLimits::default(),
+                &stop()
+            )
+            .unwrap_err()
+            .code(),
+            "interchange_projection_mismatch",
+            "replaced RDF sidecar: {replace_rdf}"
+        );
+    }
+}
+
 #[cfg(not(feature = "semantic"))]
 #[test]
 fn adapter_removal_preserves_json_recovery_with_an_explicit_unverified_projection() {

@@ -2,6 +2,9 @@
 
 ## Unreleased — 0.1.0 engineering candidate
 
+- Owner-selected Cargo package name `align-frame` and Apache-2.0 for authored
+  code; repository and Rust import name stay `align`. Publication remains disabled.
+
 - Versioned documentary contracts, source and edition evidence, scoped review,
   immutable replay and retraction, directed N:M traversal and exact coverage.
 - Optional retained local process bridge with explicit cancellation, time and

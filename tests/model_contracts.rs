@@ -139,6 +139,41 @@ fn every_model_runtime_asset_configuration_and_licence_component_is_bound() {
     );
 }
 
+#[test]
+fn rebinding_document_digests_cannot_hide_assertion_model_or_method_changes() {
+    assert!(matches!(
+        Fixture::new().check().unwrap(),
+        ModelCheck::Proposed(_)
+    ));
+    for component in 0..5 {
+        let mut fixture = Fixture::new();
+        let assertion = &mut fixture.document.assertions[0];
+        match component {
+            0 => assertion.model_revision = Some("fixture-model.v2".into()),
+            1 => assertion.method_revision = "fixture-extractor.v2".into(),
+            2 => assertion.configuration_sha256 = source_digest(b"different fixture configuration"),
+            3 => assertion.confidence = Some(0.8),
+            _ => assertion.relation = Relation::Partial,
+        }
+        // Both outer bindings are current, so a stale-document check cannot
+        // substitute for checking the assertion against the selected model run.
+        fixture.rebind();
+        assert_eq!(
+            fixture.expected.document_sha256,
+            fixture.document.digest().unwrap()
+        );
+        assert_eq!(
+            fixture.output.document_sha256,
+            fixture.expected.document_sha256
+        );
+        assert_eq!(
+            fixture.check().unwrap_err().code(),
+            "model_assertion_mismatch",
+            "assertion component {component}"
+        );
+    }
+}
+
 #[derive(Deserialize)]
 struct Negative {
     case: String,
