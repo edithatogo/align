@@ -160,7 +160,8 @@ jobs:
           unset LD_LIBRARY_PATH
           tested_sha="$(git rev-parse HEAD)"
           test "$tested_sha" = "$GITHUB_SHA"
-          test -z "$(git status --porcelain=v1 --untracked-files=all)"
+          source_status="$(git status --porcelain=v1 --untracked-files=all)"
+          test -z "$source_status"
           "$RUNNER_TEMP/align-assurance-python/bin/python" -m coverage combine
           "$RUNNER_TEMP/align-assurance-python/bin/python" -m coverage xml -o "$RUNNER_TEMP/align-coverage/raw.xml"
           "$RUNNER_TEMP/align-assurance-python/bin/python" -I -B "$ALIGN_STANDARDS_ROOT/scripts/coverage_report.py" \

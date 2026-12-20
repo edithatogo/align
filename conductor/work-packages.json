@@ -76,7 +76,7 @@
     {
       "id": "WP-A16-ASSURANCE",
       "objective": "Receive the current implemented-surface deterministic assurance foundation requested by the user; preserve all missing domain/native/parity criteria and A16 prerequisites as required holds. This preparatory scope does not claim A16 readiness or completion.",
-      "status": "active",
+      "status": "review",
       "milestones": [
         "A16"
       ],
@@ -115,7 +115,14 @@
           ]
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "kind": "execution",
+          "path": "conductor/reviews/2026-12-20-a16-foundation.json",
+          "sha256": "92696549446b252433289cc8efb3597a52a0e6a179617d4f36f8aaf76995de0c",
+          "source_sha": "cd2bf2d9aa893c6a5f0225a7e84a04806bc5e96b"
+        }
+      ],
       "exclusions": [
         "src/ and Cargo runtime dependencies; mapping engine and private RACMA inputs",
         "publication, licensing choices, new credentials/spend or settings bypass",

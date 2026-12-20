@@ -6,6 +6,11 @@ components are absent, so A16 remains blocked by A00, A02 and A03. The Rust shel
 still has zero behavior tests. Passing the implemented-scope harness does not
 close the track.
 
+The [candidate evidence index](reviews/2026-12-20-a16-foundation.json) records
+actual hosted execution, downloaded artifact integrity, earlier failed
+attempts and independent review. A candidate result is distinct from the
+receiving-main acceptance recorded after ordinary integration.
+
 ## Reuse and source identities
 
 Align imports the command collector from
