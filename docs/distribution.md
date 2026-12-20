@@ -17,6 +17,19 @@ The repository-local [Apache-2.0 licence](../LICENSE) covers authored project
 code. Third-party licences and notices remain separate, as do source-document,
 dataset and model rights. `[lib] name = "align"` preserves existing Rust imports.
 
+A downstream Cargo manifest must select the renamed package explicitly. For a
+reviewed local source or extracted source artifact, retain the import alias:
+
+```toml
+[dependencies]
+align = { package = "align-frame", path = "/absolute/path/to/reviewed/align" }
+```
+
+An earlier checkout consumer whose dependency key was `align` must add
+`package = "align-frame"` when opting into this candidate. Its Rust `use align::`
+statements remain valid. A Git consumer likewise supplies the explicit package
+name and an immutable reviewed revision; this does not enable registry publication.
+
 The shared `evidence-gate` dependency is Apache-2.0 and currently unpublished.
 Its immutable Git revision is the retained reuse route. Do not vendor a new
 fork, fabricate a registry version, remove the source pin or publish the shared

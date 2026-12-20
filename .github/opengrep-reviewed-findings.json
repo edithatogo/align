@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "engine_version": "1.33.1",
+  "source_path": "scripts",
+  "files": [
+    {
+      "path": "scripts/assurance_effectiveness.py",
+      "sha256": "6e5590d8ff16bd05aa11facbbfd87964215ab58628cd2151c4ffe6b756e1a9b9"
+    },
+    {
+      "path": "scripts/check_plan.py",
+      "sha256": "a5cfacb0a6b4107f0ae172ea4ff80cb96c52f20b58915532e3b02483333597ee"
+    },
+    {
+      "path": "scripts/native_assurance.py",
+      "sha256": "ebb7e3104ee894df2f359a41f92b7db8f162613b9e321993920688ffea79cc91"
+    },
+    {
+      "path": "scripts/verify.py",
+      "sha256": "c3837d4fa69459e3fc5e23cf4960a50bfd7755568af95aaaa3bbecc1d2e1597f"
+    }
+  ],
+  "findings": [
+    {
+      "path": "scripts/check_plan.py",
+      "finding_sha256": "c07052e8c39e6c0455c1f53c932f623848c238c7a03f78059837b50fed6136c7",
+      "reason": "The dynamic value is the caller-selected producer directory, normalized to an absolute path. check_plan.py rejects linked roots, verifies each required source path stays within that root without symlink traversal, and checks its SHA-256 against the mandatory consumed-source manifest before constructing the child command. scripts/work_packages.py is explicitly in that required closure. The child invokes the current Python executable with -I and -B, a fixed verified script path and fixed argument roles; subprocess.run uses a list without a shell, requires success, and is bounded to 90 seconds. The verified producer has standard-library-only imports. Its parsed result must match the exact errors/authority shape with all authority flags false. The static audit finding does not establish that this guarded, pinned invocation accepts an arbitrary program or shell expression.",
+      "review_url": "https://github.com/edithatogo/align/pull/8#pullrequestreview-6428146774"
+    }
+  ]
+}
