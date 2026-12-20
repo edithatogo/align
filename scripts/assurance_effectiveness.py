@@ -122,6 +122,7 @@ def fuzz_summary(log: str) -> dict:
     executed = int(done[0])
     require(0 < executed <= FUZZ_RUNS, "fuzzer executed no inputs or exceeded its configured run bound")
     require("ERROR: libFuzzer" not in log and "SUMMARY: AddressSanitizer" not in log
+            and "LeakSanitizer has encountered a fatal error" not in log
             and "panicked at" not in log, "fuzzer reported a failure")
     return {"executed_runs": executed, "configured_max_runs": FUZZ_RUNS,
             "max_input_bytes": FUZZ_BYTES, "finding_count": 0,

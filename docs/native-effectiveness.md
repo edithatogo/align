@@ -159,6 +159,13 @@ has a 600-second collector bound. It uses one worker and an explicit nonzero
 libFuzzer records, not the configured maximum. A build failure, missing terminal
 record, zero inputs, crash artifact, panic or sanitizer failure cannot pass.
 
+LeakSanitizer can fail to initialize or finish in a tracing/ptrace-constrained
+interactive workspace. A local run observed 5000 completed inputs followed by
+that fatal runtime error and an empty-input artifact. That run remains failed
+and inconclusive for product fuzz qualification. Complete qualification needs
+the supported hosted Linux environment; disabling leak detection is not an
+accepted workaround for this gate.
+
 `fuzz-control` enables only the test workspace's `failure-control` feature and
 supplies `align-fuzz-control`. The target intentionally panics with
 `ALIGN_EXPECTED_FUZZ_CONTROL`. Success of this control requires an actual

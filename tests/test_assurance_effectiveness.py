@@ -155,7 +155,8 @@ class FuzzReportContracts(unittest.TestCase):
                 EFFECTIVENESS.fuzz_summary(log)
 
     def test_a_failure_marker_cannot_be_hidden_by_a_successful_terminal_record(self):
-        for failure in ("ERROR: libFuzzer: deadly signal", "SUMMARY: AddressSanitizer", "thread main panicked at"):
+        for failure in ("ERROR: libFuzzer: deadly signal", "SUMMARY: AddressSanitizer", "thread main panicked at",
+                        "LeakSanitizer has encountered a fatal error"):
             with self.subTest(failure=failure), self.assertRaises(ValueError):
                 EFFECTIVENESS.fuzz_summary(failure + "\n#2 DONE cov: 1\nDone 2 runs in 1 second(s)\n")
 
