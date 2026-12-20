@@ -119,7 +119,7 @@ impl SemanticTuple {
         Ok(())
     }
 
-    fn same_meaning(&self, other: &Self) -> bool {
+    fn same_terms(&self, other: &Self) -> bool {
         self.actor == other.actor
             && self.action == other.action
             && self.object == other.object
@@ -247,8 +247,8 @@ pub fn check_model_run(
     {
         return Err(error("model_scope_mismatch"));
     }
-    if !output.source.same_meaning(&expected.source)
-        || !output.target.same_meaning(&expected.target)
+    if !output.source.same_terms(&expected.source)
+        || !output.target.same_terms(&expected.target)
         || output.relation != expected.relation
     {
         return Err(error("model_semantic_mismatch"));
@@ -257,7 +257,7 @@ pub fn check_model_run(
         && (output.source.actor.is_none()
             || output.target.actor.is_none()
             || output.source.polarity == Polarity::Uncertain
-            || !output.source.same_meaning(&output.target))
+            || !output.source.same_terms(&output.target))
     {
         return Err(error("unsupported_model_full_match"));
     }

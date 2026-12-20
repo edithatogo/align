@@ -2,7 +2,7 @@
 //!
 //! These counts describe supplied references and observations. Declared label
 //! provenance is not authenticated here, and no result grants scientific authority.
-use crate::contracts::{ContractError, digest_text, identifier, source_digest};
+use crate::contracts::{ContractError, MAX_INPUT_BYTES, digest_text, identifier, source_digest};
 use crate::graph::Ratio;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
@@ -99,6 +99,17 @@ fn same_partition<'a>(
 }
 
 impl EvaluationDataset {
+    /// Parse a bounded strict manifest and audit its declared partitions.
+    pub fn from_json(input: &str) -> Result<Self, ContractError> {
+        if input.len() > MAX_INPUT_BYTES {
+            return Err(error("evaluation_input_limit"));
+        }
+        let dataset: Self =
+            serde_json::from_str(input).map_err(|_| error("invalid_evaluation_json"))?;
+        dataset.validate()?;
+        Ok(dataset)
+    }
+
     /// Reject shared group, family, edition or exact-content identities across splits.
     /// Near-duplicate text and semantic leakage still require external review.
     pub fn validate(&self) -> Result<SplitInventory, ContractError> {

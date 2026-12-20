@@ -358,3 +358,21 @@ fn canonical_run_links_require_unique_attempt_ids_and_never_overwrite_a_definiti
     );
     assert!(ExperimentAttempts::for_canonical_run("latest").is_err());
 }
+
+#[test]
+fn bounded_manifest_parser_rejects_unknown_fields_and_oversize_inputs() {
+    let (dataset, _, _) = fixture();
+    let json = serde_json::to_string(&dataset).unwrap();
+    assert_eq!(EvaluationDataset::from_json(&json).unwrap(), dataset);
+    let invalid = json.replacen('{', "{\"scientifically_accepted\":true,", 1);
+    assert_eq!(
+        EvaluationDataset::from_json(&invalid).unwrap_err().code(),
+        "invalid_evaluation_json"
+    );
+    assert_eq!(
+        EvaluationDataset::from_json(&" ".repeat(align::contracts::MAX_INPUT_BYTES + 1))
+            .unwrap_err()
+            .code(),
+        "evaluation_input_limit"
+    );
+}
