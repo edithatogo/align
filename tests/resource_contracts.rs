@@ -6,6 +6,14 @@ use align::graph::{Direction, TraversalLimits, traverse};
 
 #[test]
 fn input_and_output_byte_bounds_are_independent_visible_errors() {
+    let (boundary, _) = support::fixture();
+    let mut exact_input = boundary.normalized_json().unwrap();
+    exact_input.push_str(&" ".repeat(MAX_INPUT_BYTES - exact_input.len()));
+    assert_eq!(exact_input.len(), MAX_INPUT_BYTES);
+    assert_eq!(
+        AlignmentDocument::from_json(&exact_input).unwrap(),
+        boundary
+    );
     assert_eq!(
         AlignmentDocument::from_json(&" ".repeat(MAX_INPUT_BYTES + 1))
             .unwrap_err()
