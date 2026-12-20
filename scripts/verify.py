@@ -43,6 +43,7 @@ CANONICAL_PYTHON = "3.15.3"
 MINIMUM_SUITES = (
     "test_plan_contract.py", "test_plan_assurance.py", "test_plan_views.py", "test_verification_harness.py",
     "test_native_assurance.py",
+    "test_assurance_effectiveness.py",
 )
 ENVIRONMENT_ALLOWLIST = (
     "PATH", "HOME", "TMPDIR", "TEMP", "TMP", "SYSTEMROOT", "CARGO_HOME", "RUSTUP_HOME",
@@ -106,7 +107,8 @@ def limited_environment():
 
 
 def build_plan(collector, root: Path, output: Path, standards: Path, donor: Path,
-               lane: str, seed: int, privacy_python: str | None, gitleaks: str | None):
+               lane: str, seed: int, privacy_python: str | None, gitleaks: str | None,
+               semantic_python: str | None = None):
     """Select the complete implemented surface; there is no empty/diff shortcut."""
     Check = collector.Check
     python = (sys.executable, "-I", "-B")
@@ -144,6 +146,7 @@ def build_plan(collector, root: Path, output: Path, standards: Path, donor: Path
         native_env = (*environment, ("RUSTUP_TOOLCHAIN", pin), ("RUSTUP_AUTO_INSTALL", "0"),
                       ("CARGO_TARGET_DIR", str(output / "cargo-target")),
                       ("CARGO_BUILD_JOBS", "2"), ("CARGO_INCREMENTAL", "0"),
+                      ("CARGO_PROFILE_DEV_DEBUG", "0"), ("CARGO_PROFILE_TEST_DEBUG", "0"),
                       ("CARGO_NET_OFFLINE", "true"), ("CARGO_TERM_COLOR", "never"),
                       ("RUSTDOCFLAGS", "-D warnings"))
         toolchain_code = """import subprocess, sys
@@ -157,13 +160,13 @@ for name in ('rustc', 'cargo'):
                             dependencies=("python/toolchain",),
                             inputs=("rust-toolchain.toml",), environment=native_env))
 
-        def native_check(name, command, *, dependencies=("native/toolchain",), inputs=(), outputs=()):
+        def native_check(name, command, *, dependencies=("native/toolchain",), inputs=(), outputs=(), timeout_seconds=900):
             # This log convention belongs to the byte-pinned collector and is
             # checked by the adapter tests; commands are never executed here.
             logfile = f"{len(checks):02d}-" + re.sub(r"[^A-Za-z0-9_.-]", "-", name) + ".log"
             checks.append(Check(name, tuple(command), dependencies=dependencies,
                                 inputs=tuple(inputs), outputs=tuple(outputs),
-                                environment=native_env, timeout_seconds=900))
+                                environment=native_env, timeout_seconds=timeout_seconds))
             return output / logfile
 
         def native_result(name, mode, logfile, dependency, *, minimal=False):
@@ -172,11 +175,19 @@ for name in ('rustc', 'cargo'):
                          "--input", str(logfile), "--output", str(output / destination))
             dependencies = (dependency,)
             if mode == "rust-tests":
-                arguments += ("--inventory", str(output / "native-suite-inventory.json"))
-                dependencies += ("native/suite-inventory",)
+                feature_set = "minimal" if minimal else "all"
+                arguments += ("--inventory", str(output / f"native-suite-inventory-{feature_set}.json"))
+                dependencies += (f"native/suite-inventory-{feature_set}",)
             if minimal:
                 arguments += ("--minimal",)
             native_check(name, arguments, dependencies=dependencies,
+                         inputs=("scripts/native_assurance.py",), outputs=(destination,))
+
+        def property_result(name, logfile, dependency, observed_seed):
+            destination = name.replace("/", "-") + ".json"
+            native_check(name, (*python, str(root / "scripts/native_assurance.py"), "properties",
+                          "--input", str(logfile), "--output", str(output / destination),
+                          "--seed", str(observed_seed)), dependencies=(dependency,),
                          inputs=("scripts/native_assurance.py",), outputs=(destination,))
 
         for name, args in (
@@ -185,28 +196,100 @@ for name in ('rustc', 'cargo'):
             ("documentation", ("doc", "--locked", "--offline", "--no-deps")),
         ):
             native_check("native/" + name, ("cargo", *args), inputs=("Cargo.toml", "Cargo.lock", "src/lib.rs"))
-        inventory_command = ["cargo", "test", "--locked", "--offline", "--all-features"]
-        for suite in NATIVE_EVIDENCE.REQUIRED_SUITES:
-            inventory_command.extend(("--test", suite))
-        inventory_log = native_check("native/suite-list", (*inventory_command, "--", "--list"),
-                                     inputs=tuple("tests/" + name + ".rs" for name in NATIVE_EVIDENCE.REQUIRED_SUITES))
-        native_result("native/suite-inventory", "inventory", inventory_log, "native/suite-list")
+        native_test_logs = {}
         for feature_set, feature_argument in (("all", "--all-features"), ("minimal", "--no-default-features")):
+            inventory_command = ["cargo", "test", "--locked", "--offline", feature_argument]
+            for suite in NATIVE_EVIDENCE.REQUIRED_SUITES:
+                inventory_command.extend(("--test", suite))
+            inventory_name = "native/suite-list-" + feature_set
+            inventory_log = native_check(inventory_name, (*inventory_command, "--", "--list"),
+                                         inputs=tuple("tests/" + name + ".rs" for name in NATIVE_EVIDENCE.REQUIRED_SUITES))
+            native_result("native/suite-inventory-" + feature_set, "inventory", inventory_log,
+                          inventory_name, minimal=feature_set == "minimal")
             name = "native/tests-" + feature_set
-            logfile = native_check(name, ("cargo", "test", "--locked", "--offline", feature_argument),
-                                    dependencies=("native/suite-inventory",))
+            logfile = native_check(name, ("cargo", "test", "--locked", "--offline", feature_argument, "--", "--nocapture"),
+                                    dependencies=("native/suite-inventory-" + feature_set,))
+            native_test_logs[feature_set] = logfile
             native_result("native/results-" + feature_set, "rust-tests", logfile, name,
                           minimal=feature_set == "minimal")
+            property_result("properties/" + feature_set, logfile, "native/results-" + feature_set, seed)
         native_check("reference/oracle", (*python, str(root / "tests/fixtures/reference/generate_dm02_reference.py"), "--check"),
                      inputs=("tests/fixtures/reference/generate_dm02_reference.py",))
         reference_log = native_check("reference/bridge", (*python, "-m", "unittest", "discover", "-s",
                                        "tests/fixtures/reference", "-p", "test_dm02_bridge.py", "-v"),
                                      inputs=("tests/fixtures/reference/test_dm02_bridge.py",))
         native_result("reference/bridge-results", "python-tests", reference_log, "reference/bridge")
+        native_check("research/canonical-envelope", (*python,
+                      str(root / "tests/fixtures/evaluation/research_contracts.py"),
+                      "--standards-root", str(standards), "--source-revision",
+                      collector.source_identity(root)["revision"]),
+                     inputs=("tests/fixtures/evaluation/research_contracts.py",
+                             "tests/fixtures/evaluation/research_definition.json",
+                             "tests/fixtures/evaluation/research_pipeline.json"))
+        native_check("supply-chain/lock-inventory", (*python, str(standards / "scripts/cargo_lock_sbom.py"),
+                      "--lockfile", str(root / "Cargo.lock"), "--output", str(output / "resolved.cdx.json"),
+                      "--name", REPOSITORY, "--source-sha", collector.source_identity(root)["revision"]),
+                     inputs=("Cargo.lock",), outputs=("resolved.cdx.json",))
+        native_check("supply-chain/fuzz-lock-inventory", (*python, str(standards / "scripts/cargo_lock_sbom.py"),
+                      "--lockfile", str(root / "fuzz/Cargo.lock"), "--output", str(output / "fuzz-resolved.cdx.json"),
+                      "--name", REPOSITORY + "/fuzz", "--source-sha", collector.source_identity(root)["revision"]),
+                     inputs=("fuzz/Cargo.lock",), outputs=("fuzz-resolved.cdx.json",))
+        if lane == "deep":
+            semantic = (semantic_python or "align-unprovisioned-semantic-python", "-I", "-B")
+            semantic_inputs = (
+                "tests/semantic_differential.py", "tests/semantic_reference_controls.py",
+                "tests/requirements-semantic-reference.lock", "scripts/native_assurance.py",
+                "tests/semantic_validation.rs", "tests/support/mod.rs", "src/interchange.rs",
+                "tests/fixtures/interchange/valid.ttl",
+                "tests/fixtures/interchange/differential/cases.json",
+                "tests/fixtures/interchange/differential/documentary-shapes.ttl",
+                "tests/fixtures/interchange/differential/projection.ttl",
+            )
+            native_check("semantic/toolchain", (*semantic, "-c", python_version_code, "3.15.1"),
+                         dependencies=("python/toolchain",),
+                         inputs=("tests/requirements-semantic-reference.lock",), timeout_seconds=30)
+            semantic_log = native_check(
+                "semantic/reference-controls",
+                (*semantic, "-c", collector.TEST_RUNNER, str(root), "semantic_reference_controls.py"),
+                dependencies=("semantic/toolchain",), inputs=semantic_inputs, timeout_seconds=180)
+            native_result("semantic/reference-controls-results", "python-tests", semantic_log,
+                          "semantic/reference-controls")
+            native_check("semantic/differential",
+                         (*semantic, str(root / "tests/semantic_differential.py"), "--repo", str(root),
+                          "--native-log", str(native_test_logs["all"]),
+                          "--native-inventory", str(output / "native-suite-inventory-all.json"),
+                          "--output", str(output / "semantic-differential.json")),
+                         dependencies=("native/results-all", "semantic/reference-controls-results"),
+                         inputs=semantic_inputs, outputs=("semantic-differential.json",),
+                         timeout_seconds=180)
+            for repeat_seed in (seed + 1, seed + 2):
+                property_env = tuple((key, str(repeat_seed) if key == "ALIGN_ASSURANCE_SEED" else value)
+                                     for key, value in native_env)
+                name = "properties/seed-" + str(repeat_seed)
+                logfile = output / (f"{len(checks):02d}-" + name.replace("/", "-") + ".log")
+                checks.append(Check(name,
+                                    ("cargo", "test", "--locked", "--offline", "--all-features",
+                                     "--test", "property_contracts", "--", "--nocapture"),
+                                    dependencies=("native/results-all",),
+                                    inputs=("tests/property_contracts.rs",), environment=property_env,
+                                    timeout_seconds=180))
+                property_result(name + "-results", logfile, name, repeat_seed)
+            for mode, timeout in (("mutation", 1500), ("mutation-control-killed", 420),
+                                  ("mutation-control-survived", 420), ("mutation-control-unviable", 420),
+                                  ("mutation-control-timeout", 420), ("fuzz", 840), ("fuzz-control", 840)):
+                destination = "effectiveness-" + mode
+                native_check("effectiveness/" + mode, (*python,
+                              str(root / "scripts/assurance_effectiveness.py"), mode,
+                              "--root", str(root), "--donor-root", str(donor),
+                              "--output-dir", str(output / destination), "--seed", str(seed)),
+                             dependencies=("native/results-all", "native/results-minimal"),
+                             inputs=("scripts/assurance_effectiveness.py", "fuzz/Cargo.toml", "fuzz/Cargo.lock",
+                                     "fuzz/fuzz_targets/contract_roundtrip.rs"),
+                             outputs=(destination + "/result.json",), timeout_seconds=timeout)
         coverage_version_code = "import subprocess; value = subprocess.check_output(['cargo', 'llvm-cov', '--version'], text=True).strip(); print(value); raise SystemExit(0 if value == 'cargo-llvm-cov 0.8.7' else 'unreviewed coverage tool')"
         native_check("coverage/toolchain", (*python, "-c", coverage_version_code))
         coverage_log = native_check("coverage/rust", ("cargo", "llvm-cov", "--locked", "--offline", "--workspace", "--all-features",
-                                      "--lcov", "--output-path", str(output / "rust-raw-lcov.info")),
+                                      "--lcov", "--output-path", str(output / "rust-raw-lcov.info"), "--", "--nocapture"),
                                     dependencies=("coverage/toolchain", "native/results-all", "native/results-minimal"),
                                     outputs=("rust-raw-lcov.info",))
         native_result("coverage/rust-tests", "rust-tests", coverage_log, "coverage/rust")
@@ -227,6 +310,11 @@ if value != 'cargo-deny 0.22.2':
         checks.append(Check("dependency/policy", ("cargo", "deny", "--all-features", "--locked", "check"),
                             dependencies=("native/toolchain", "dependency/toolchain"),
                             inputs=("deny.toml", "Cargo.lock"),
+                            environment=dependency_env, timeout_seconds=300))
+        checks.append(Check("dependency/fuzz-policy", ("cargo", "deny", "--manifest-path", str(root / "fuzz/Cargo.toml"),
+                            "--all-features", "--locked", "--config", str(root / "deny.toml"), "check"),
+                            dependencies=("native/toolchain", "dependency/toolchain"),
+                            inputs=("deny.toml", "fuzz/Cargo.lock"),
                             environment=dependency_env, timeout_seconds=300))
         checks.append(Check("privacy/source", (privacy_python or "align-unprovisioned-privacy-python", "-I",
                             str(standards / "scripts/privacy_guard.py"), "--root", str(root), "--binary",
@@ -319,7 +407,8 @@ def validate_receipt(collector, standards: Path, output: Path, receipt: dict, cu
 
 def verify(collector, root: Path, output: Path, standards: Path, donor: Path,
            lane: str, seed: int, require_a16: bool = False,
-           privacy_python: str | None = None, gitleaks: str | None = None) -> tuple[dict, dict]:
+           privacy_python: str | None = None, gitleaks: str | None = None,
+           semantic_python: str | None = None) -> tuple[dict, dict]:
     started = datetime.now(timezone.utc).isoformat()
     before = after = None
     records, commands, artifacts = [], [], []
@@ -344,7 +433,8 @@ def verify(collector, root: Path, output: Path, standards: Path, donor: Path,
             pinned_file(standards, relative, expected)
         for relative, expected in CANONICAL_FILES.items():
             pinned_file(standards, relative, expected)
-        checks = build_plan(collector, root, output, standards, donor, lane, seed, privacy_python, gitleaks)
+        checks = build_plan(collector, root, output, standards, donor, lane, seed,
+                            privacy_python, gitleaks, semantic_python)
         with limited_environment():
             results, commands, check_artifacts = collector.run_checks(root, output, checks)
         artifacts.extend(check_artifacts)
@@ -396,19 +486,21 @@ def main() -> int:
     parser.add_argument("--lane", choices=("control", "pr", "deep"), default="pr")
     parser.add_argument("--seed", type=int, default=SEED)
     parser.add_argument("--privacy-python", default=os.environ.get("ALIGN_PRIVACY_PYTHON"))
+    parser.add_argument("--semantic-python", default=os.environ.get("ALIGN_SEMANTIC_PYTHON"))
     parser.add_argument("--gitleaks", default=os.environ.get("ALIGN_GITLEAKS"))
     parser.add_argument("--require-a16", action="store_true")
     args = parser.parse_args()
     try:
         if args.standards_root is None or args.donor_root is None:
             raise ValueError("--standards-root and --donor-root are required")
-        if not 0 <= args.seed < 2 ** 32 - 2:
-            raise ValueError("seed and its two repeat values must fit an unsigned 32-bit integer")
+        if not 0 < args.seed < 2 ** 32 - 2:
+            raise ValueError("seed must be positive and its two repeat values must fit an unsigned 32-bit integer")
         standards, donor = args.standards_root.absolute(), args.donor_root.absolute()
         collector = load_collector(donor)
         output = collector.new_output_directory(ROOT, args.output_dir)
         receipt, validation = verify(collector, ROOT, output, standards, donor, args.lane, args.seed,
-                                       args.require_a16, args.privacy_python, args.gitleaks)
+                                       args.require_a16, args.privacy_python, args.gitleaks,
+                                       args.semantic_python)
     except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
         parser.error(str(error))
     print(json.dumps({"result": receipt["result"], "receipt_valid": validation["valid"],

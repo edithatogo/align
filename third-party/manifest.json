@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "scope": "Unmodified upstream license and attribution notices; no provider implementation vendored",
+  "source_release": "https://github.com/Blackcat-Informatics/purrdf/tree/0192b0254d3ca6cac61b27516cff85705c2275d4",
+  "files": [
+    {
+      "crate": "purrdf-hash",
+      "version": "5.1.2",
+      "upstream_path": "licenses/CC-BY-4.0.txt",
+      "retained_path": "third-party/purrdf-hash-5.1.2/CC-BY-4.0.txt",
+      "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744"
+    },
+    {
+      "crate": "purrdf-hash",
+      "version": "5.1.2",
+      "upstream_path": "licenses/LICENSE-APACHE",
+      "retained_path": "third-party/purrdf-hash-5.1.2/LICENSE-APACHE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "crate": "purrdf-hash",
+      "version": "5.1.2",
+      "upstream_path": "licenses/LICENSE-MIT",
+      "retained_path": "third-party/purrdf-hash-5.1.2/LICENSE-MIT",
+      "sha256": "958c0e61f0ccde102a636644133533b4c76c939765acdbb790791f68546000f3"
+    },
+    {
+      "crate": "purrdf-hash",
+      "version": "5.1.2",
+      "upstream_path": "licenses/LICENSE-MULAN",
+      "retained_path": "third-party/purrdf-hash-5.1.2/LICENSE-MULAN",
+      "sha256": "eb7a1d713eb919b146787629e22e4c975cb701f529a65d4d7e0fcd417558bf1c"
+    },
+    {
+      "crate": "purrdf-hash",
+      "version": "5.1.2",
+      "upstream_path": "licenses/NOTICE.txt",
+      "retained_path": "third-party/purrdf-hash-5.1.2/NOTICE.txt",
+      "sha256": "0a9dbe352a04fa0ad1d6ccc5f619679e8d23d2ed768821ccf704098a1158e6e4"
+    },
+    {
+      "crate": "purrdf-hash",
+      "version": "5.1.2",
+      "upstream_path": "licenses/inventory.json",
+      "retained_path": "third-party/purrdf-hash-5.1.2/inventory.json",
+      "sha256": "9de635e036275f537e56742a921578775ada8dc66478e302976c72f6e2bf90c4"
+    },
+    {
+      "crate": "purrdf-hash",
+      "version": "5.1.2",
+      "upstream_path": "licenses/third-party/eff-word-alphabet/0-CC-BY-4.0.txt",
+      "retained_path": "third-party/purrdf-hash-5.1.2/third-party/eff-word-alphabet/0-CC-BY-4.0.txt",
+      "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744"
+    },
+    {
+      "crate": "purrdf-hash",
+      "version": "5.1.2",
+      "upstream_path": "licenses/third-party/eff-word-alphabet/1-EFF-NOTICE.txt",
+      "retained_path": "third-party/purrdf-hash-5.1.2/third-party/eff-word-alphabet/1-EFF-NOTICE.txt",
+      "sha256": "164492e87bbd29552b8c407e06d1396d9552b00ae363ef958021ab839010a28a"
+    },
+    {
+      "crate": "purrdf-lex",
+      "version": "5.1.2",
+      "upstream_path": "licenses/CC-BY-4.0.txt",
+      "retained_path": "third-party/purrdf-lex-5.1.2/CC-BY-4.0.txt",
+      "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744"
+    },
+    {
+      "crate": "purrdf-lex",
+      "version": "5.1.2",
+      "upstream_path": "licenses/LICENSE-APACHE",
+      "retained_path": "third-party/purrdf-lex-5.1.2/LICENSE-APACHE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "crate": "purrdf-lex",
+      "version": "5.1.2",
+      "upstream_path": "licenses/LICENSE-MIT",
+      "retained_path": "third-party/purrdf-lex-5.1.2/LICENSE-MIT",
+      "sha256": "958c0e61f0ccde102a636644133533b4c76c939765acdbb790791f68546000f3"
+    },
+    {
+      "crate": "purrdf-lex",
+      "version": "5.1.2",
+      "upstream_path": "licenses/LICENSE-MULAN",
+      "retained_path": "third-party/purrdf-lex-5.1.2/LICENSE-MULAN",
+      "sha256": "eb7a1d713eb919b146787629e22e4c975cb701f529a65d4d7e0fcd417558bf1c"
+    },
+    {
+      "crate": "purrdf-lex",
+      "version": "5.1.2",
+      "upstream_path": "licenses/NOTICE.txt",
+      "retained_path": "third-party/purrdf-lex-5.1.2/NOTICE.txt",
+      "sha256": "4161aaa443f16872e764ba84c49ab509d7883f711f96357803bc7f7b4428d095"
+    },
+    {
+      "crate": "purrdf-lex",
+      "version": "5.1.2",
+      "upstream_path": "licenses/inventory.json",
+      "retained_path": "third-party/purrdf-lex-5.1.2/inventory.json",
+      "sha256": "5fadd18089c07793a051ebbdc14d62ce972301944af645a6fdcd34dfedcc8f75"
+    },
+    {
+      "crate": "purrdf-lex",
+      "version": "5.1.2",
+      "upstream_path": "licenses/third-party/gb18030-mapping-data/0-LICENSE-ICU-DATA",
+      "retained_path": "third-party/purrdf-lex-5.1.2/third-party/gb18030-mapping-data/0-LICENSE-ICU-DATA",
+      "sha256": "f72db45707e93c90c4bf400edfa5d38ce44fe692789e385548e627459c1bf6c9"
+    },
+    {
+      "crate": "purrdf-lex",
+      "version": "5.1.2",
+      "upstream_path": "licenses/third-party/gb18030-reference-2005/0-LICENSE-ICU-71",
+      "retained_path": "third-party/purrdf-lex-5.1.2/third-party/gb18030-reference-2005/0-LICENSE-ICU-71",
+      "sha256": "af3e84c401f1a35e8d32d6eb1a33fe587c3981aa5cd206033d9527c1855b57a2"
+    },
+    {
+      "crate": "purrdf-lex",
+      "version": "5.1.2",
+      "upstream_path": "licenses/third-party/libyaml-emitter/0-unsafe-libyaml-0.2.11-MIT.txt",
+      "retained_path": "third-party/purrdf-lex-5.1.2/third-party/libyaml-emitter/0-unsafe-libyaml-0.2.11-MIT.txt",
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    {
+      "crate": "purrdf-lex",
+      "version": "5.1.2",
+      "upstream_path": "licenses/third-party/libyaml-emitter/1-libyaml-COPYRIGHT-MIT.txt",
+      "retained_path": "third-party/purrdf-lex-5.1.2/third-party/libyaml-emitter/1-libyaml-COPYRIGHT-MIT.txt",
+      "sha256": "c40112449f254b9753045925248313e9270efa36d226b22d82d4cc6c43c57f29"
+    },
+    {
+      "crate": "purrdf-lex",
+      "version": "5.1.2",
+      "upstream_path": "licenses/third-party/unicode/0-Unicode-3.0.txt",
+      "retained_path": "third-party/purrdf-lex-5.1.2/third-party/unicode/0-Unicode-3.0.txt",
+      "sha256": "8fa201617d2c10c64205a88903dfac046417e6b95748e36b492026fbc38c5b94"
+    },
+    {
+      "crate": "purrdf-lex",
+      "version": "5.1.2",
+      "upstream_path": "licenses/third-party/visual-hashing-native/0-LICENSE-MIT",
+      "retained_path": "third-party/purrdf-lex-5.1.2/third-party/visual-hashing-native/0-LICENSE-MIT",
+      "sha256": "958c0e61f0ccde102a636644133533b4c76c939765acdbb790791f68546000f3"
+    },
+    {
+      "crate": "purrdf-lex",
+      "version": "5.1.2",
+      "upstream_path": "licenses/third-party/visual-hashing-native/1-LICENSE-APACHE",
+      "retained_path": "third-party/purrdf-lex-5.1.2/third-party/visual-hashing-native/1-LICENSE-APACHE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "crate": "purrdf-lex",
+      "version": "5.1.2",
+      "upstream_path": "licenses/third-party/visual-hashing-native/2-LICENSE-MULAN",
+      "retained_path": "third-party/purrdf-lex-5.1.2/third-party/visual-hashing-native/2-LICENSE-MULAN",
+      "sha256": "eb7a1d713eb919b146787629e22e4c975cb701f529a65d4d7e0fcd417558bf1c"
+    },
+    {
+      "crate": "purrdf-lex",
+      "version": "5.1.2",
+      "upstream_path": "licenses/third-party/whatwg-html-references/0-LICENSE-WHATWG",
+      "retained_path": "third-party/purrdf-lex-5.1.2/third-party/whatwg-html-references/0-LICENSE-WHATWG",
+      "sha256": "85dc6f5ccb57a6fe8c33d158f9fc8fc7ee5655a5d3db2cdd131c6a3d0f48a864"
+    }
+  ]
+}

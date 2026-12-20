@@ -164,6 +164,27 @@ fn authorized_withdrawal_and_validated_supersession_are_distinct() {
         "successor_not_reviewed"
     );
     let replacement = support::history(&document, &texts, "new-map");
+    assert_eq!(
+        old.supersede(&document, &context, &reviewers, "reviewer", &old, "receipt")
+            .unwrap_err()
+            .code(),
+        "invalid_successor"
+    );
+    let unreviewed = DecisionHistory::propose(&document, "map-a-b").unwrap();
+    assert_eq!(
+        unreviewed
+            .supersede(
+                &document,
+                &context,
+                &reviewers,
+                "reviewer",
+                &replacement,
+                "receipt"
+            )
+            .unwrap_err()
+            .code(),
+        "supersede_requires_reviewed"
+    );
     let superseded = old
         .supersede(
             &document,
@@ -182,4 +203,54 @@ fn authorized_withdrawal_and_validated_supersession_are_distinct() {
         .unwrap();
     assert_eq!(withdrawn.latest().state(), DecisionState::Withdrawn);
     assert_eq!(withdrawn, withdrawn.replay(&document, &context).unwrap());
+}
+
+#[test]
+fn reviewed_successors_cannot_transfer_authority_to_different_premises() {
+    for source_side in [true, false] {
+        let (mut document, texts) = support::fixture();
+        let index = if source_side { 0 } else { 1 };
+        let mut requirement = document.requirements[index].clone();
+        requirement.id = "replacement-requirement".into();
+        let mut span = document.evidence[index].clone();
+        span.id = "replacement-evidence".into();
+        span.requirement_id = requirement.id.clone();
+        let mut successor = document.assertions[0].clone();
+        successor.id = "new-map".into();
+        if source_side {
+            successor.source_ids = vec![requirement.id.clone()];
+        } else {
+            successor.target_ids = vec![requirement.id.clone()];
+        }
+        successor.evidence_sets[0][index] = span.id.clone();
+        document.requirements.push(requirement);
+        document.evidence.push(span);
+        document.assertions.push(successor);
+        let old = support::history(&document, &texts, "map-a-b");
+        let replacement = support::history(&document, &texts, "new-map");
+        let context = support::context(&texts);
+        let reviewers = support::reviewers(&document);
+        // Both histories are current and authorized for their own premises.
+        ReviewedSelection::from_histories(
+            &document,
+            &context,
+            &reviewers,
+            &[old.clone(), replacement.clone()],
+        )
+        .unwrap();
+        assert_eq!(
+            old.supersede(
+                &document,
+                &context,
+                &reviewers,
+                "reviewer",
+                &replacement,
+                "receipt"
+            )
+            .unwrap_err()
+            .code(),
+            "successor_scope_mismatch",
+            "changed source side: {source_side}"
+        );
+    }
 }

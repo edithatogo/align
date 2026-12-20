@@ -1,0 +1,7 @@
+# mapping_set_id: urn:align:synthetic:skos-import
+# curie_map:
+#   ex: https://example.org/
+#   skos: http://www.w3.org/2004/02/skos/core#
+#   semapv: https://w3id.org/semapv/vocab/
+subject_id	predicate_id	object_id	mapping_justification	confidence	ext_note
+ex:left	skos:exactMatch	ex:right	semapv:ManualMappingCuration		Preserve this supplied claim without accepting it

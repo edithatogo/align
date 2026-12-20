@@ -53,3 +53,7 @@ Owner: the selected work-package integrator; implementation has one writer, inde
 ## Evidence and stop conditions
 
 Every task uses the receipt contract in R10: exact source/candidate/receiving identities, actual argv or bounded observation procedure, timestamps, toolchain, inputs/configuration/seed, raw-output digests, pass/fail/skip/unknown and reviewer disposition. Keep private evidence in its authorised store with public-safe references. Unmet required criteria stay unchecked. Conditional research can be explicitly deferred; an unavailable required capability cannot be marked complete.
+
+## Expanded implementation candidate — 20 December 2026
+
+The existing WP-CORE-IMPLEMENTATION integrator owns the bounded expanded candidate. Current artifacts: [security-model](../../../docs/security-model.md), [dependency-admission](../../../docs/dependency-admission.md). Both local root/fuzz dependency audits pass and upstream notices are retained. Fresh hosted scans, applicable direct scanners/native-alert/contact observations and reception remain required. The [requirement-to-evidence map](../../../docs/requirements-evidence.md) and [capability map](../../../docs/capability-delivery.md) distinguish implementation from unmet acceptance. Earlier core/foundation green runs do not qualify these new bytes; task markers remain authoritative.

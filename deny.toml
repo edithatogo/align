@@ -5,8 +5,27 @@ ignore = []
 allow = ["MIT", "Apache-2.0", "Unicode-3.0"]
 confidence-threshold = 0.8
 
+# Reviewed 2026-12-20 for these exact optional component releases. Their upstream
+# licence/attribution bundles are retained unchanged under third-party/. Review
+# again before any version change; these are not global licence exemptions.
+[[licenses.exceptions]]
+name = "purrdf-hash"
+version = "=5.1.2"
+allow = ["CC-BY-4.0"]
+
+[[licenses.exceptions]]
+name = "purrdf-lex"
+version = "=5.1.2"
+allow = ["BSD-3-Clause", "Unicode-DFS-2016", "ICU"]
+
+# libFuzzer's University of Illinois/NCSA grant, only in the bounded dev harness.
+[[licenses.exceptions]]
+name = "libfuzzer-sys"
+version = "=0.4.13"
+allow = ["NCSA"]
+
 # Authored manifests explicitly set publish=false; dependencies remain scanned.
-# Resolve the owner-selected licence in A19 before distribution.
+# The owner selected Apache-2.0; publication and artifact qualification remain held.
 [licenses.private]
 ignore = true
 

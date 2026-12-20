@@ -1,0 +1,14 @@
+@prefix a: <urn:align:v1:> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+<urn:align:document>
+    a:documentSha256 "DOCUMENT_SHA256" ;
+    a:schemaVersion 1 ;
+    a:assertion <urn:align:assertion:map-a-b> .
+<urn:align:assertion:map-a-b> a a:Assertion ;
+    a:source <urn:align:requirement:requirement-a> ;
+    a:target <urn:align:requirement:requirement-b> ;
+    a:relation a:full ;
+    a:methodRevision "manual.v1" ;
+    a:configurationSha256 "CONFIGURATION_SHA256" ;
+    a:reviewState "REVIEW_STATE" ;
+    prov:wasDerivedFrom <urn:align:evidence:evidence-a>, <urn:align:evidence:evidence-b> .

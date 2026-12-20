@@ -3,11 +3,11 @@
   "record_kind": "public_metadata_reconciliation_and_ownership_observation",
   "observed_on": "2026-12-20",
   "repository": "edithatogo/align",
-  "scope": "Metadata-only reconciliation of historical deterministic-core reception and selected native-consumer acceptance with the continuing capability package.",
+  "scope": "Metadata-only reconciliation of historical deterministic-core reception and selected native-consumer acceptance onto the expanded capability source received through PR8.",
   "observed_main": {
-    "commit": "4ab26f80a05d21df46787f27cf74ebd2e4ede407",
-    "tree": "2bea55bab6ff152126a55db6350d22823f3ac4ff",
-    "source": "https://api.github.com/repos/edithatogo/align/commits/main"
+    "commit": "335000ac9441ad6cc181b67a4bd6352d8b17f0ca",
+    "tree": "c02b50536bb317707669bac0cb07774dc7d63219",
+    "source": "https://api.github.com/repos/edithatogo/align/git/commits/335000ac9441ad6cc181b67a4bd6352d8b17f0ca"
   },
   "continuing_package": {
     "id": "WP-CORE-IMPLEMENTATION",
@@ -16,11 +16,13 @@
     "pull_request": 8,
     "url": "https://github.com/edithatogo/align/pull/8",
     "observed_head": "9e3868634aa45a928a6ffa6c11962e6585250444",
-    "observed_state": "open",
-    "observed_merged": false,
+    "observed_state": "closed",
+    "observed_merged": true,
     "source_metadata_blob": "ead7d863b3fa509584ca7afd8350fc6a56700d76",
-    "ownership": "Preserve the existing integrator, single writer, branch, expanded milestones and declared context. No second active package or writer is introduced.",
-    "source": "https://api.github.com/repos/edithatogo/align/pulls/8"
+    "ownership": "Preserve the received manifest: the same active package, integrator, single writer, recorded branch, PR number, expanded milestones and declared context. The PR merge does not close its remaining acceptance gates.",
+    "source": "https://api.github.com/repos/edithatogo/align/pulls/8",
+    "received_commit": "335000ac9441ad6cc181b67a4bd6352d8b17f0ca",
+    "received_tree": "c02b50536bb317707669bac0cb07774dc7d63219"
   },
   "historical_received_scope": {
     "pull_request": 6,
@@ -50,7 +52,7 @@
     }
   ],
   "pending_acceptance": {
-    "capability_candidate": "PR8 implementation, new-candidate qualification and receiving require their own evidence; historical core receipts do not accept them.",
+    "combined_metadata_candidate": "The expanded capability source is preserved from received main. This combined metadata candidate requires its own complete hosted checks, independent review and ordinary receiving; historical core receipts do not qualify the expanded code.",
     "whole_active_package": "pending",
     "controller_enabled": false,
     "controller_execution_or_commissioning": "not established by this reconciliation",
@@ -58,15 +60,16 @@
   },
   "coordination_boundary": {
     "metadata_only": true,
-    "capability_source_imported": false,
+    "capability_source_imported": true,
     "existing_receipts_rewritten": false,
     "live_PR_or_branch_mutation": false,
     "controller_plan_executed": false,
     "complete_open_PR_snapshot_supplied": false,
     "conflict_free_claim": false,
-    "known_overlap": "The continuing capability candidate and this reception preparation share metadata paths. Integration remains with the same package integrator; ordinary plan validation does not erase that overlap."
+    "known_overlap": "The previously published metadata candidate and received PR8 share metadata paths. Their reconciliation preserves selected acceptance, received capability source and the existing package owner. Local plan validation alone does not qualify the combined hosted source.",
+    "capability_source_origin": "Unchanged source from the observed received main; the delta against that base is documentation and Conductor metadata only."
   },
-  "integration_precondition": "Before publication or merge, reobserve main, the continuing candidate head and its ownership. If main advances or the package changes, reconcile this metadata onto the received tree and preserve the current owner's branch and writer. Keep every historical receipt tied to its measured source.",
+  "integration_precondition": "Before publication and ordinary merge, reobserve main and PR9 head and retain the existing package owner. Preserve the ordered merge inputs, run the combined candidate through its received full hosted gates and independently observe receiving. If the base or package changes again, reconcile against the actual new source; keep every historical receipt tied to its measured source.",
   "limits": [
     "This record grants no write, merge, publication or scientific authority.",
     "The disabled controller and source-only plan checks do not establish a commissioned runtime or a conflict-free live repository.",
@@ -83,5 +86,23 @@
     "outcome": "Accepted after actual full-checkout qualification, independent review and ordinary protected receiving.",
     "evidence_custody": "Exact restricted identities and receipts remain in authorized private custody.",
     "historical_public_core_receipt_relabelled": false
+  },
+  "reconciliation_inputs": {
+    "published_metadata_head": "7a14d8992b59bcc930c4b7a828fd35411cdf4132",
+    "received_capability_commit": "335000ac9441ad6cc181b67a4bd6352d8b17f0ca",
+    "received_capability_tree": "c02b50536bb317707669bac0cb07774dc7d63219",
+    "required_parent_order": [
+      "7a14d8992b59bcc930c4b7a828fd35411cdf4132",
+      "335000ac9441ad6cc181b67a4bd6352d8b17f0ca"
+    ],
+    "selected_tracks_preserved": [
+      "A00",
+      "A01",
+      "A02",
+      "A03",
+      "A04",
+      "A07"
+    ],
+    "nonselected_progress": "Preserved from the received capability source; no broader acceptance is granted."
   }
 }

@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "provenance": "Authored public synthetic documentary expectations; engineering fixtures, not an independent scientific gold standard.",
+  "cases": [
+    {
+      "id": "full",
+      "scenario": "full",
+      "source_edition": "edition-a",
+      "target_edition": "edition-b",
+      "reviewed": true,
+      "assessment": "candidate_for_review",
+      "bucket": "full",
+      "ids": [
+        "requirement-b"
+      ],
+      "eligible": 1,
+      "target_inventory": 1
+    },
+    {
+      "id": "partial",
+      "scenario": "partial",
+      "source_edition": "edition-a",
+      "target_edition": "edition-b",
+      "reviewed": true,
+      "assessment": "candidate_for_review",
+      "bucket": "partial",
+      "ids": [
+        "requirement-b"
+      ],
+      "eligible": 1,
+      "target_inventory": 1
+    },
+    {
+      "id": "reverse-direction",
+      "scenario": "full",
+      "source_edition": "edition-b",
+      "target_edition": "edition-a",
+      "reviewed": true,
+      "assessment": "candidate_for_review",
+      "bucket": "unmatched",
+      "ids": [
+        "requirement-a"
+      ],
+      "eligible": 1,
+      "target_inventory": 1
+    },
+    {
+      "id": "no-match",
+      "scenario": "no_match",
+      "source_edition": "edition-a",
+      "target_edition": "edition-b",
+      "reviewed": false,
+      "assessment": null,
+      "bucket": "unmatched",
+      "ids": [
+        "requirement-b"
+      ],
+      "eligible": 1,
+      "target_inventory": 1
+    },
+    {
+      "id": "unknown",
+      "scenario": "unknown",
+      "source_edition": "edition-a",
+      "target_edition": "edition-b",
+      "reviewed": false,
+      "assessment": "abstain",
+      "bucket": "unknown",
+      "ids": [
+        "requirement-b"
+      ],
+      "eligible": 0,
+      "target_inventory": 1
+    },
+    {
+      "id": "missing",
+      "scenario": "missing",
+      "source_edition": "edition-a",
+      "target_edition": "edition-b",
+      "reviewed": false,
+      "assessment": "abstain",
+      "bucket": "missing",
+      "ids": [
+        "requirement-b"
+      ],
+      "eligible": 0,
+      "target_inventory": 1
+    },
+    {
+      "id": "negative",
+      "scenario": "negative",
+      "source_edition": "edition-a",
+      "target_edition": "edition-b",
+      "reviewed": false,
+      "assessment": "abstain",
+      "bucket": "negative",
+      "ids": [
+        "requirement-b"
+      ],
+      "eligible": 0,
+      "target_inventory": 1
+    },
+    {
+      "id": "inapplicable",
+      "scenario": "inapplicable",
+      "source_edition": "edition-a",
+      "target_edition": "edition-b",
+      "reviewed": false,
+      "assessment": "abstain",
+      "bucket": "inapplicable",
+      "ids": [
+        "requirement-b"
+      ],
+      "eligible": 0,
+      "target_inventory": 1
+    },
+    {
+      "id": "conflict",
+      "scenario": "conflict",
+      "source_edition": "edition-a",
+      "target_edition": "edition-b",
+      "reviewed": false,
+      "assessment": "escalate",
+      "bucket": "unresolved",
+      "ids": [
+        "requirement-b"
+      ],
+      "eligible": 1,
+      "target_inventory": 1
+    },
+    {
+      "id": "complete-many-premise",
+      "scenario": "many_complete",
+      "source_edition": "edition-a",
+      "target_edition": "edition-b",
+      "reviewed": true,
+      "assessment": "candidate_for_review",
+      "bucket": "full",
+      "ids": [
+        "requirement-b"
+      ],
+      "eligible": 1,
+      "target_inventory": 1
+    },
+    {
+      "id": "incomplete-many-premise",
+      "scenario": "many_incomplete",
+      "source_edition": "edition-a",
+      "target_edition": "edition-b",
+      "reviewed": false,
+      "assessment": "abstain",
+      "bucket": "unresolved",
+      "ids": [
+        "requirement-b"
+      ],
+      "eligible": 1,
+      "target_inventory": 1
+    },
+    {
+      "id": "wrong-source-edition",
+      "scenario": "full",
+      "source_edition": "edition-b",
+      "target_edition": "edition-b",
+      "reviewed": true,
+      "assessment": "candidate_for_review",
+      "bucket": "unmatched",
+      "ids": [
+        "requirement-b"
+      ],
+      "eligible": 1,
+      "target_inventory": 1
+    },
+    {
+      "id": "zero-population",
+      "scenario": "zero_population",
+      "source_edition": "edition-a",
+      "target_edition": "edition-b",
+      "reviewed": false,
+      "assessment": null,
+      "bucket": "unmatched",
+      "ids": [],
+      "eligible": 0,
+      "target_inventory": 0
+    }
+  ]
+}

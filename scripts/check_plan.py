@@ -22,12 +22,15 @@ REQUIRED_STANDARDS_SOURCES = frozenset({
     "privacy/reviewed-privacy-findings.json",
     "schemas/conductor-cycle-config-v1.schema.json",
     "schemas/verification-receipt.schema.json",
+    "schemas/research-evidence-run.schema.json",
     "schemas/work-package-v1.schema.json",
     "scripts/build_privacy_guard_wheels.py",
     "scripts/conductor_cycle.py",
     "scripts/conductor_cycle_runtime.py",
     "scripts/conductor_runtime.py",
     "scripts/coverage_report.py",
+    "scripts/cargo_lock_sbom.py",
+    "scripts/research_evidence.py",
     "scripts/install_gitleaks.py",
     "scripts/privacy_guard.py",
     "scripts/privacy_scan.py",
@@ -205,7 +208,7 @@ def main() -> int:
                     or hashlib.sha256(path.read_bytes()).hexdigest() != expected):
                 raise ValueError(f"standards source identity mismatch: {relative}")
         counts = check_contracts(root)
-        command = [sys.executable, "-I", "-B", str(args.standards_root / "scripts/work_packages.py"), "--root", str(root), "--manifest", "conductor/work-packages.json", "--dag", "conductor/dependencies.json", "validate"]
+        command = [sys.executable, "-I", "-B", str(standards_root / "scripts/work_packages.py"), "--root", str(root), "--manifest", "conductor/work-packages.json", "--dag", "conductor/dependencies.json", "validate"]
         result = subprocess.run(command, check=True, capture_output=True, text=True, timeout=90)
         report = json.loads(result.stdout)
         authority = {"write_authorized": False, "scientific_acceptance": False,

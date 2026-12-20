@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "id": "Freeze",
+      "label": "Freeze public fixture definition"
+    },
+    {
+      "id": "Validate",
+      "label": "Validate grouping and provenance contracts"
+    },
+    {
+      "id": "Compare",
+      "label": "Compare declared fixture outcomes"
+    },
+    {
+      "id": "Record",
+      "label": "Retain failures and limitations"
+    }
+  ],
+  "edges": [
+    {
+      "from": "Freeze",
+      "to": "Validate"
+    },
+    {
+      "from": "Validate",
+      "to": "Compare"
+    },
+    {
+      "from": "Compare",
+      "to": "Record"
+    }
+  ]
+}

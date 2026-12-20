@@ -1,0 +1,50 @@
+{
+  "schema_version": "align.provider-qualification.v1",
+  "status": "fixture_candidate_only",
+  "supplier": {
+    "repository": "https://github.com/edithatogo/citeweft",
+    "revision": "dfd4ab466ae21f8d6a5091487823737fe1f1aac5",
+    "version": "0.1.0",
+    "rust_version": "1.88",
+    "callable": "citeweft::reference_model::DeterministicReferenceModel::extract",
+    "schema": "citeweft.reference-model.v1",
+    "source_blob": "379fc79be33b6b1c24ffb4a7309a3b1b4a7f3a9a",
+    "license_choice": "MIT",
+    "license_blob": "582275ae0a1011f0dc60c9e4e7b3a10811636739"
+  },
+  "fixture": {
+    "repository": "https://github.com/edithatogo/sourceright",
+    "revision": "99fcb7d11e3191fbc921dfa125126ccf8731ce07",
+    "path": "fixtures/reference-model/basic.txt",
+    "git_blob": "c5c4358067753f3cde509dd107ee172464ba1f52",
+    "byte_length": 111,
+    "manifest_path": "fixtures/reference-model/manifest.json",
+    "manifest_blob": "6f0e1baeffc1991acf6739229df287fed6f7c577",
+    "source_data_declaration": "self-authored fixture only",
+    "license_choice": "MIT",
+    "license_path": "LICENSE-MIT",
+    "license_blob": "582275ae0a1011f0dc60c9e4e7b3a10811636739"
+  },
+  "expected": {
+    "reference_count": 1,
+    "callout_count": 1,
+    "reference_span": [
+      26,
+      110
+    ],
+    "callout_span": [
+      8,
+      11
+    ]
+  },
+  "boundaries": {
+    "whole_document_extraction": false,
+    "pdf_or_docx": false,
+    "ocr": false,
+    "physical_page_geometry": false,
+    "language_coverage_evaluation": false,
+    "source_rights_approval": false,
+    "alignment_or_review_authority": false,
+    "scientific_recall": false
+  }
+}
