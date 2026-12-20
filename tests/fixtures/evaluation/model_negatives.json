@@ -1,0 +1,42 @@
+[
+  {
+    "case": "actor_swap",
+    "expected": "model_semantic_mismatch"
+  },
+  {
+    "case": "negation",
+    "expected": "model_semantic_mismatch"
+  },
+  {
+    "case": "exception_omitted",
+    "expected": "model_semantic_mismatch"
+  },
+  {
+    "case": "condition_changed",
+    "expected": "model_semantic_mismatch"
+  },
+  {
+    "case": "action_changed",
+    "expected": "model_semantic_mismatch"
+  },
+  {
+    "case": "object_changed",
+    "expected": "model_semantic_mismatch"
+  },
+  {
+    "case": "unknown_actor",
+    "expected": "unsupported_model_full_match"
+  },
+  {
+    "case": "uncertain_polarity",
+    "expected": "unsupported_model_full_match"
+  },
+  {
+    "case": "different_target_role",
+    "expected": "unsupported_model_full_match"
+  },
+  {
+    "case": "opposed_target_polarity",
+    "expected": "unsupported_model_full_match"
+  }
+]

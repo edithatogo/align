@@ -2,18 +2,29 @@
 name = "align"
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.100.1"
 publish = false
 description = "Deterministic evidence-grounded framework alignment"
+repository = "https://github.com/edithatogo/align"
+readme = "README.md"
+include = ["Cargo.toml", "Cargo.lock", "README.md", "CHANGELOG.md", "src/**", "tests/**", "examples/**", "benches/**", "docs/**", "third-party/**"]
 
 [features]
 default = []
 process-bridge = ["dep:nix"]
+semantic = ["dep:purrdf-core", "dep:purrdf-text", "dep:purrdf-shapes"]
 
 [dependencies]
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.157"
 sha2 = "0.11.3"
 evidence-gate = { git = "https://github.com/edithatogo/repository-standards.git", rev = "1fea75cea56f0a71a789c62422e32418aff5bcdb" }
+purrdf-core = { version = "=5.1.2", optional = true }
+purrdf-text = { version = "=5.1.2", optional = true }
+purrdf-shapes = { version = "=5.1.2", optional = true }
+
+[dev-dependencies]
+proptest = { version = "=1.12.0", default-features = false, features = ["std"] }
 
 [target.'cfg(unix)'.dependencies]
 nix = { version = "0.32.0", features = ["signal", "fs"], optional = true }

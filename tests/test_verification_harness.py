@@ -187,20 +187,28 @@ class VerificationHarnessTests(unittest.TestCase):
         self.assertEqual(result["exit_code"], 0)
 
     def test_native_plan_has_required_inventory_and_no_bootstrap_exemption(self):
+        self.init_git()
         (self.root / "rust-toolchain.toml").write_text('[toolchain]\nchannel = "1.100.1"\n')
         checks = VERIFY.build_plan(self.collector, self.root, self.output, self.base / "standards",
                                    self.donor_root, "pr", VERIFY.SEED, None, None)
         self.collector.validate_plan(checks)
         by_name = {check.name: check for check in checks}
         self.assertFalse(any("bootstrap" in name for name in by_name))
-        self.assertEqual(set(by_name["native/suite-list"].inputs),
+        self.assertEqual(set(by_name["native/suite-list-all"].inputs),
                          {"tests/" + name + ".rs" for name in VERIFY.NATIVE_EVIDENCE.REQUIRED_SUITES})
         self.assertIn("coverage/normalize", by_name)
         self.assertIn("--no-default-features", by_name["native/tests-minimal"].command)
         self.assertNotIn("LD_LIBRARY_PATH", dict(by_name["privacy/source"].environment))
         self.assertEqual(by_name["python/toolchain"].command[-1], "3.15.3")
+        fuzz_policy = by_name["dependency/fuzz-policy"].command
+        self.assertLess(fuzz_policy.index("--config"), fuzz_policy.index("check"))
+        self.assertIn("--all-features", fuzz_policy)
+        self.assertIn("--locked", fuzz_policy)
+        self.assertNotIn("--exclude-unpublished", fuzz_policy)
+        self.assertIn("supply-chain/fuzz-lock-inventory", by_name)
         # The report readers bind the exact bounded log produced by this pin.
-        for producer, reader in (("native/suite-list", "native/suite-inventory"),
+        for producer, reader in (("native/suite-list-all", "native/suite-inventory-all"),
+                                 ("native/suite-list-minimal", "native/suite-inventory-minimal"),
                                  ("native/tests-all", "native/results-all"),
                                  ("native/tests-minimal", "native/results-minimal"),
                                  ("reference/bridge", "reference/bridge-results"),
@@ -209,10 +217,11 @@ class VerificationHarnessTests(unittest.TestCase):
             expected = str(self.output / (f"{index:02d}-" + producer.replace("/", "-") + ".log"))
             self.assertIn(expected, by_name[reader].command)
             if reader in ("native/results-all", "native/results-minimal", "coverage/rust-tests"):
-                self.assertEqual(by_name[reader].dependencies, (producer, "native/suite-inventory"))
+                feature = "minimal" if reader.endswith("minimal") else "all"
+                self.assertEqual(by_name[reader].dependencies, (producer, "native/suite-inventory-" + feature))
                 command = by_name[reader].command
                 self.assertEqual(command[command.index("--inventory") + 1],
-                                 str(self.output / "native-suite-inventory.json"))
+                                 str(self.output / f"native-suite-inventory-{feature}.json"))
             else:
                 self.assertEqual(by_name[reader].dependencies, (producer,))
 

@@ -62,7 +62,7 @@ Bind each paired run to identical input/edition/rights and exact old/new methods
 
 ## R04 — Effective assurance
 
-A16 first implements `make verify-deep` with admitted tools and bounded settings; it is not currently available. Reuse native tests/proptest, cargo-mutants and cargo-fuzz only for justified targets. Freeze exact tool versions, operator/target corpus, workers, timeouts and seeds. Include a meaningful known-failing control and preserve minimized counterexamples.
+`make verify-deep` is implemented; use the three root/output arguments and qualified runtimes in [assurance](assurance.md). It runs bounded native Proptest, focused cargo-mutants and cargo-fuzz targets, their real sensitivity controls and additional seeds. The full hosted lane runs for every candidate because schema/dependency/shared-fixture changes affect the entire supported surface. Tool versions, operator/target corpus, workers, timeouts and seeds are explicit. Preserve known-failing controls and any minimized counterexamples; a local sanitizer environment failure remains failed until a supported hosted run succeeds.
 
 Run the full affected suite and meaningful property/metamorphic corpus. Report coverage, generated/executed/selected tests, mutation killed/surviving/equivalent/uncovered/error/timeout counts and fuzz failures separately. Quarantine has an owner/expiry. No skipped/timeout result is counted as a killed mutant or a successful proof. Performance measurement runs separately from these instruments.
 
