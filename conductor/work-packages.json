@@ -211,7 +211,13 @@
         "conductor/tracks/A12-edition-lineage-and-incremental-recomputation/plan.md",
         "conductor/tracks/A13-downstream-and-upstream-cutover/plan.md",
         "conductor/tracks/A14-frontier-and-beyond-frontier-evaluation/plan.md",
-        "conductor/tracks/A15-completion-and-maintenance/plan.md"
+        "conductor/tracks/A15-completion-and-maintenance/plan.md",
+        "docs/core-delivery.md",
+        "docs/migration.md",
+        "docs/reuse-ledger.md",
+        "conductor/reviews/2026-12-20-core-reception.json",
+        "conductor/reviews/2026-12-20-core-metadata-coordination.json",
+        "conductor/reviews/2026-12-20-native-consumer-status.json"
       ],
       "writers": [
         {
@@ -246,6 +252,18 @@
           "path": "conductor/reviews/2026-12-20-core-hosted-qualification.json",
           "sha256": "437d1e8c2decf28a8232809530bf9860b852d02e4c84ead41552a4a3f29afc36",
           "source_sha": "9e0ef6107085e561ce6984076d1dcd9ba8c9e005"
+        },
+        {
+          "kind": "acceptance",
+          "path": "conductor/reviews/2026-12-20-core-reception.json",
+          "sha256": "bf6a1ee71718c2f439c59a04d6c190418fe9004e1bca4675ef7e2c44bacf9043",
+          "source_sha": "d04e5a19600b5d42f4181e5c1573132a172ab9a9"
+        },
+        {
+          "kind": "receiving",
+          "path": "conductor/reviews/2026-12-20-core-reception.json",
+          "sha256": "bf6a1ee71718c2f439c59a04d6c190418fe9004e1bca4675ef7e2c44bacf9043",
+          "source_sha": "4ab26f80a05d21df46787f27cf74ebd2e4ede407"
         },
         {
           "kind": "execution",

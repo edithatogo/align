@@ -12,7 +12,7 @@ completion requires a different kind of observation. It does not replace the
 | A04 | Directed N:M graph, bounded traversal and exact coverage denominators | Independent oracle, workload measurement and reception |
 | A05 | Structural ingestion, exact and optional lexical retrieval, context-bound cache; isolated [CiteWeft callable qualification](ingestion-provider-qualification.md) | Same-candidate provider reception, real retrieval evaluation and consumer-specific extraction admission |
 | A06 | Loss-aware canonical companion, optional SSSOM/RDF/SHACL interoperability; mandatory [RDFLib/pySHACL differential](semantic-differential.md) | Complete hosted differential and receiving evidence; storage engines remain conditional |
-| A07 | Retained reference, differential contract and private caller shadow/rollback candidate | Private consumer CI/runtime repair and actual receiving acceptance |
+| A07 | Selected complete native consumer check, preserved default/reference routes and scoped temporary-relay retirement | Exact comparison, complete-checkout caller/rollback qualification and protected receiving accepted for the registered slice; see [cleared native-consumer status](../conductor/reviews/2026-12-20-native-consumer-status.json). Broader methods and consumer domains retain separate gates. |
 | A08 | Candidate scope, compatibility/distribution/operations documents and full CI | Same-candidate hardening, actual package and consumer evidence; publication decision |
 | A09 | Grouped leakage checks, complete error/abstention accounting, independent-label contract | Actual independent labels, holdouts, baselines and uncertainty analysis |
 | A10 | Exact model tuple, structured expectations, source spans and proposal-only outcomes | Task-specific challenger execution, calibration, resource costs and shadow admission |
@@ -31,10 +31,13 @@ An identified historical defect requires a new method/result version and an
 impact report; it does not justify modifying the old result in place. Private
 source identities and replay details remain in their authorized store.
 
-The retained bridge demonstrates transport through the original caller. That
-does not establish native analytical parity. Likewise, a model-output contract
-does not mean a model has executed, and a generated study receipt does not mean
-an independent scientific result exists.
+The earlier retained bridge established transport through the original caller.
+The separately accepted selected native check now has complete-output parity,
+caller and rollback evidence; its original default and frozen reference remain
+supported. That bounded engineering acceptance does not establish scientific
+validity or broader consumer adoption. A model-output contract does not mean a
+model has executed, and a generated study receipt does not mean an independent
+scientific result exists.
 
 ## Reuse decisions
 

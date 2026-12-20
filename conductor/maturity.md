@@ -1,6 +1,6 @@
 # Hardening and maturity criteria
 
-Align has a deterministic documentary core candidate. Its implementation does not close private historical replay, installed-consumer, hosted-provider or operating gates. These remain acceptance criteria, not claims of completed maturity.
+Align has received the foundation, reuse, contracts, evidence and deterministic analytics scope in A00–A04. The selected retained baseline and hosted-provider results have their own verified receipts. The registered A07 native check has separate [cleared consumer receiving acceptance](reviews/2026-12-20-native-consumer-status.json) after independent review of actual protected reception. Broader installed-artifact, scientific and operating gates remain separate acceptance criteria.
 
 | Gate | Outcome | Required evidence | Tracks |
 |---|---|---|---|

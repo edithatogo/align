@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "record_kind": "public_safe_retained_consumer_scope_and_outcome",
+  "observed_at": "2026-12-20T02:12:53.358339+00:00",
+  "scope": "One explicit check-only caller using a bounded Rust process transport around the unchanged retained analytical implementation.",
+  "result": "local qualification verified; required upstream reception pending",
+  "comparison_contract": {
+    "frozen_before_comparison": true,
+    "discrete_outputs_and_missingness": "exact",
+    "complete_supported_output_inventory_compared": true,
+    "numeric_tolerance_widened": false,
+    "retained_method_remains_authoritative": true
+  },
+  "local_qualification": {
+    "original_reference_replay": "pass",
+    "default_and_shadow_behavior": "pass",
+    "intended_failure_diagnoses": "pass",
+    "read_only_guard": "pass",
+    "rollback_with_transport_unavailable": "pass",
+    "source_and_output_preservation": "verified",
+    "provider_and_dependency_identity_before_and_after_build": "verified"
+  },
+  "independent_review": {
+    "local_scope": "no unresolved material source findings in the reviewed transport candidate",
+    "exact_upstream_candidate_and_receiving_review": "pending"
+  },
+  "discrepancy_disposition": {
+    "analytical_output_differences": "none observed in the selected exact comparison",
+    "unsupported_native_analytical_replacement": "retained implementation remains supported",
+    "upstream_verification_contract": "explicit integration expectation repair under review; acceptance remains open"
+  },
+  "upstream_qualification": {
+    "full_required_checks": "not yet accepted",
+    "ordinary_protected_merge": "pending",
+    "receiving_main": "pending"
+  },
+  "adapter_retirement": {
+    "decision": "retain required caller and adapter paths",
+    "retired": false,
+    "no_remaining_callers_claimed": false,
+    "future_deletion_requires_separate_caller_verification": true
+  },
+  "evidence_custody": "Exact restricted source, caller, contract, methods, inventories, commands, failures, native receipts and receiving identities remain in the authorized private repository and owner evidence checkpoint. Public records contain only cleared scope and outcomes.",
+  "acceptance": {
+    "A07_implementation_scope_locally_qualified": true,
+    "A07_05": false,
+    "A07_06_retirement_authorized": false,
+    "A07_08": false,
+    "native_analytical_equivalence": false,
+    "scientific_or_institutional_validation": false,
+    "release_or_deployment": false
+  }
+}
