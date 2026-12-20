@@ -2,7 +2,9 @@
 
 Align is a Rust library for evidence-grounded documentary alignment between requirements, competency frameworks and other structured standards. It preserves source and edition identity, keeps proposals separate from reviewed correspondences, and reports exact coverage and gaps.
 
-**Status: deterministic core implementation candidate.** Versioned contracts, source/span validation, scoped in-process reviews, replay, graph traversal and coverage are implemented. The default library needs no network, model, database or Python runtime. An optional Unix process bridge calls an explicitly selected retained implementation. The package remains unpublished; historical private replay, actual downstream cutover, provider acceptance and later maturity gates retain their own evidence requirements.
+**Status: deterministic core received on `main` through [PR6](https://github.com/edithatogo/align/pull/6).** Versioned contracts, source/span validation, scoped in-process reviews, replay, graph traversal and coverage are implemented. The default library needs no network, model, database or Python runtime. An optional Unix process bridge calls an explicitly selected retained implementation. The package remains unpublished; distribution, broader consumer adoption and later maturity gates retain their own evidence requirements.
+
+The registered native consumer check has passed frozen exact comparison, complete-checkout caller and rollback qualification, independent review and ordinary protected receiving. The obsolete temporary relay is retired within that selected scope; the original default and reference paths remain supported. The [core reception record](conductor/reviews/2026-12-20-core-reception.json) and [native-consumer status](conductor/reviews/2026-12-20-native-consumer-status.json) keep those acceptance boundaries separate.
 
 ## Try the public synthetic example
 
@@ -40,10 +42,12 @@ Verification checks the plan, Python tooling, required Rust suites, locked forma
 
 The [Conductor system](conductor/index.md) retains [43 MoSCoW requirements](conductor/requirements.md), [23 tracks with 196 acceptance tasks](conductor/tracks.md), [design](conductor/design.md), [acceptance recipes](conductor/acceptance-recipes.md) and [maturity criteria](conductor/maturity.md). [The core delivery record](docs/core-delivery.md) distinguishes implemented behavior from outstanding acceptance.
 
+The same active work package continues the expanded capability work in [PR8](https://github.com/edithatogo/align/pull/8). Its branch, single writer and pending milestones remain reserved. The [metadata coordination record](conductor/reviews/2026-12-20-core-metadata-coordination.json) preserves that ownership alongside the received core; PR8's new implementation and acceptance remain tied to their own candidate evidence.
+
 Preserve existing analyses and migrate one component at a time with differential checks and rollback. Public examples and receipts contain only synthetic or rights-cleared material. Restricted historical reference material stays private.
 
 Canonical maintenance enrollment remains with [standards issue 565](https://github.com/edithatogo/repository-standards/issues/565); the agent cycle is disabled pending its own commissioning. Licence, registry distribution, full A16 assurance, broader platform qualification and operating maturity remain separately tracked.
 
 ## Shared assurance integration
 
-The native core extends the received [A16 assurance foundation](https://github.com/edithatogo/align/pull/5) through [PR6](https://github.com/edithatogo/align/pull/6). The verification entry point reuses the pinned existing command collector and canonical receipt tooling. The first core candidate passed hosted native, dependency and privacy checks, and both coverage reports were processed. Historical and consumer migration, receiving acceptance and full A16 qualification retain their own gates. See the [hosted evidence](conductor/reviews/2026-12-20-core-hosted-qualification.json), [assurance](conductor/assurance.md) and [core delivery](docs/core-delivery.md).
+The received native core extends the [A16 assurance foundation](https://github.com/edithatogo/align/pull/5). The verification entry point reuses the pinned existing command collector and canonical receipt tooling. PR6's five final candidate checks passed, and both Python and Rust coverage reports reached their provider's processed state. The recorded public qualification includes 29 verification checks, 57 all-feature and 49 minimal-feature Rust test executions, 108 Python tests and all 256 public disposition-oracle cases. See the [core reception record](conductor/reviews/2026-12-20-core-reception.json), [assurance](conductor/assurance.md) and [core delivery](docs/core-delivery.md). Full A16 assurance, broader consumer adoption and release eligibility remain separately tracked.

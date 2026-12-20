@@ -1,0 +1,973 @@
+{
+  "schema_version": 1,
+  "record_kind": "public_core_receiving_evidence_index",
+  "observed_at": "2026-12-20T02:12:53.358339+00:00",
+  "repository": "edithatogo/align",
+  "scope": "Received native contracts, evidence, deterministic analytics, public retained bridge and foundation; actual retained consumer reception remains separate.",
+  "pull_request": 6,
+  "pull_request_url": "https://github.com/edithatogo/align/pull/6",
+  "candidate_head": "d04e5a19600b5d42f4181e5c1573132a172ab9a9",
+  "candidate_tested_merge": "ee24bc2db9432c1b8465092d8edfeddafc5fa698",
+  "receiving_commit": "4ab26f80a05d21df46787f27cf74ebd2e4ede407",
+  "reviewed_and_received_tree": "2bea55bab6ff152126a55db6350d22823f3ac4ff",
+  "ordinary_merge": {
+    "method": "merge",
+    "expected_head_lease_used": true,
+    "head_and_base_reobserved": true,
+    "all_five_candidate_checks_passed": true,
+    "protections_bypassed": false,
+    "force_push_used": false
+  },
+  "observed_protection": {
+    "required_checks": [
+      "Deterministic assurance",
+      "plan",
+      "privacy-and-secrets"
+    ],
+    "github_actions_integration_id": 15368,
+    "enforcement": "everyone",
+    "administrator_only_properties": "not inferred from the available branch response"
+  },
+  "candidate_verification": {
+    "schema_version": 1,
+    "record_kind": "independent_hosted_candidate_evidence_verification",
+    "observed_at": "2026-12-20T01:55:01.980919+00:00",
+    "repository": "edithatogo/align",
+    "result": "pass",
+    "source_head": "d04e5a19600b5d42f4181e5c1573132a172ab9a9",
+    "reviewed_local_source": "0e99d3e614adf22349709e725b79b8c1fe3878be",
+    "tested_revision": "ee24bc2db9432c1b8465092d8edfeddafc5fa698",
+    "tested_tree": "2bea55bab6ff152126a55db6350d22823f3ac4ff",
+    "tested_base": "50276fbff67cb12ae9859ad4b7a69dc2b04ebf99",
+    "run_id": 50566429181,
+    "receiving_commit": null,
+    "scope": "Exact candidate artifact integrity, complete committed source inventory, executed check/test counts, coverage bindings, independent provider processing and retained metadata review",
+    "canonical_receipt": {
+      "path": "assurance/verification.json",
+      "sha256": "3bb6787d1aec1468d0d095239f06a522debc41ef7bd9f858f0f220d225e0095a",
+      "generated_at": "2026-12-20T01:46:44.249745+00:00",
+      "check_count": 29,
+      "command_count": 27,
+      "all_checks_passed": true,
+      "all_commands_zero_exit": true,
+      "artifact_count": 37,
+      "all_artifact_digests_match": true,
+      "checks": [
+        "source/committed-candidate",
+        "python/toolchain",
+        "plan/contracts",
+        "python/test_native_assurance",
+        "python/test_plan_assurance",
+        "python/test_plan_contract",
+        "python/test_plan_views",
+        "python/test_verification_harness",
+        "native/toolchain",
+        "native/format",
+        "native/clippy",
+        "native/documentation",
+        "native/suite-list",
+        "native/suite-inventory",
+        "native/tests-all",
+        "native/results-all",
+        "native/tests-minimal",
+        "native/results-minimal",
+        "reference/oracle",
+        "reference/bridge",
+        "reference/bridge-results",
+        "coverage/toolchain",
+        "coverage/rust",
+        "coverage/rust-tests",
+        "coverage/normalize",
+        "dependency/toolchain",
+        "dependency/policy",
+        "privacy/source",
+        "source/unchanged"
+      ],
+      "consistency_only": true,
+      "provenance_verified": false,
+      "write_authorized": false
+    },
+    "source_integrity": {
+      "source_inventory_sha256": "6fd21f63c86e7cb8dd3e2b4a2c2eb3176eb3362fbd7e4552edc76a082e111365",
+      "inventoried_files": 179,
+      "all_paths_and_bytes_match_reviewed_committed_tree": true,
+      "before_after_equal": true,
+      "before_after_clean": true,
+      "merge_parents_verified_via_github": true,
+      "receipt_timestamp_within_observed_assurance_job": true
+    },
+    "tests": {
+      "python": {
+        "total": 108,
+        "skipped": 0,
+        "suites": {
+          "test_native_assurance": 6,
+          "test_plan_assurance": 47,
+          "test_plan_contract": 8,
+          "test_plan_views": 15,
+          "test_verification_harness": 32
+        }
+      },
+      "native": {
+        "all": {
+          "failed": 0,
+          "feature_set": "all",
+          "filtered": 0,
+          "ignored": 0,
+          "passed": 57,
+          "suites": {
+            "bridge_contracts": 8,
+            "consumer_contracts": 1,
+            "contracts": 10,
+            "coverage_contracts": 5,
+            "disposition_contracts": 7,
+            "evidence_contracts": 13,
+            "evidence_retraction": 6,
+            "graph_contracts": 6,
+            "parity": 1
+          },
+          "raw_log_sha256": "a6258a7fbc380e881b31837b3328811c1d6f424ca314c08b056fc4af6f9d0dba"
+        },
+        "minimal": {
+          "failed": 0,
+          "feature_set": "minimal",
+          "filtered": 0,
+          "ignored": 0,
+          "passed": 49,
+          "suites": {
+            "bridge_contracts": 0,
+            "consumer_contracts": 1,
+            "contracts": 10,
+            "coverage_contracts": 5,
+            "disposition_contracts": 7,
+            "evidence_contracts": 13,
+            "evidence_retraction": 6,
+            "graph_contracts": 6,
+            "parity": 1
+          },
+          "raw_log_sha256": "bad7362417e36380c97abf36e4ebcab086c4d97145f53540d2dcec43a5f91261"
+        },
+        "instrumented": {
+          "failed": 0,
+          "feature_set": "all",
+          "filtered": 0,
+          "ignored": 0,
+          "passed": 57,
+          "suites": {
+            "bridge_contracts": 8,
+            "consumer_contracts": 1,
+            "contracts": 10,
+            "coverage_contracts": 5,
+            "disposition_contracts": 7,
+            "evidence_contracts": 13,
+            "evidence_retraction": 6,
+            "graph_contracts": 6,
+            "parity": 1
+          },
+          "raw_log_sha256": "afb5dd4688d5ac9669ba3142c1e6d925b346d4beade15a7d8bf6b31a866b3f0a"
+        }
+      },
+      "retained_oracle_cases": 256,
+      "retained_bridge_tests": 6
+    },
+    "coverage": {
+      "rust": {
+        "lines_hit": 1092,
+        "lines_found": 1157,
+        "sources": [
+          "src/bridge.rs",
+          "src/contracts.rs",
+          "src/evidence.rs",
+          "src/graph.rs"
+        ],
+        "normalized_lcov_sha256": "4a776983daac68780acb79abd3120ba7ab3fd0d76a049c5e00d51ab6b7a8ff71",
+        "raw_lcov_sha256": "b46d7dbf111ebd5c8adf7d1de6011befb0c8c2b223ea411f35b20b6efe9acd8c",
+        "coverage_archive_matches_assurance_bytes": true
+      },
+      "python": {
+        "lines_covered": 473,
+        "lines_valid": 559,
+        "branches_covered": 184,
+        "branches_valid": 228,
+        "file_count": 3,
+        "report_sha256": "1f6e448b16aec2647519845484a47c13b77f1d613d26f4d61303b36d68d6afb9",
+        "source_blob_bindings_verified": true,
+        "provider_ingestion_verified_by_original_normalizer": false
+      }
+    },
+    "provider": {
+      "observed_state": "complete",
+      "report_commit": "ee24bc2db9432c1b8465092d8edfeddafc5fa698",
+      "uploads": [
+        {
+          "created_at": "2026-12-20 01:49:51.397228+00:00",
+          "updated_at": "2026-12-20 01:49:56.081495+00:00",
+          "storage_path": "shelter/github/edithatogo::::align/ee24bc2db9432c1b8465092d8edfeddafc5fa698/0a7c95e2-c503-476b-ad6d-36b051e72bde.txt",
+          "flags": [
+            "align-python-assurance"
+          ],
+          "provider": "github-actions",
+          "build_code": null,
+          "name": "CI - coverage",
+          "job_code": "CI",
+          "build_url": "https://github.com/edithatogo/align/actions/runs/50566429181",
+          "state": "merged",
+          "state_id": 6,
+          "state_name": "MERGED",
+          "env": {},
+          "upload_type": "uploaded",
+          "upload_extras": {
+            "format_version": "v1"
+          },
+          "totals": {
+            "files": 3,
+            "lines": 559,
+            "hits": 451,
+            "misses": 86,
+            "partials": 22,
+            "coverage": 80.67,
+            "branches": 114,
+            "methods": 0
+          }
+        },
+        {
+          "created_at": "2026-12-20 01:50:51.872436+00:00",
+          "updated_at": "2026-12-20 01:50:57.730124+00:00",
+          "storage_path": "shelter/github/edithatogo::::align/ee24bc2db9432c1b8465092d8edfeddafc5fa698/9f5cce40-96c0-4b9f-a5c0-fdd22c5028db.txt",
+          "flags": [
+            "rust-core"
+          ],
+          "provider": "github-actions",
+          "build_code": null,
+          "name": "CI - rust-coverage",
+          "job_code": "CI",
+          "build_url": "https://github.com/edithatogo/align/actions/runs/50566429181",
+          "state": "merged",
+          "state_id": 6,
+          "state_name": "MERGED",
+          "env": {},
+          "upload_type": "uploaded",
+          "upload_extras": {
+            "format_version": "v1"
+          },
+          "totals": {
+            "files": 4,
+            "lines": 1157,
+            "hits": 1092,
+            "misses": 65,
+            "partials": 0,
+            "coverage": 94.38,
+            "branches": 0,
+            "methods": 0
+          }
+        }
+      ],
+      "raw_commit_response_sha256": "374b55fe6eeac2d2c5e5a700ba0e37fa559cc1281b0758c6babf1e724f3e18a0",
+      "raw_uploads_response_sha256": "b273b567f95750dd78e96cabb66831cd435b04667f9c04bbc1da8963de4ce3db",
+      "totals": {
+        "files": 7,
+        "lines": 1716,
+        "hits": 1543,
+        "misses": 151,
+        "partials": 22,
+        "coverage": 89.91,
+        "branches": 114,
+        "methods": 0,
+        "sessions": 2,
+        "complexity": 0.0,
+        "complexity_total": 0.0,
+        "complexity_ratio": 0,
+        "diff": 0
+      },
+      "both_required_flags_processed": true,
+      "normalizer_and_provider_observations_separate": true
+    },
+    "privacy": {
+      "blocking_findings": 0,
+      "advisory_findings": 6,
+      "advisory_review": [
+        {
+          "path": "conductor/reviews/2026-12-20-a16-foundation.json",
+          "line": 155,
+          "scanner_entity": "CREDIT_CARD",
+          "actual_field": "duration_seconds",
+          "review_disposition": "public runtime-duration or log-size metadata; not a personal identifier"
+        },
+        {
+          "path": "conductor/reviews/2026-12-20-a16-reception.json",
+          "line": 190,
+          "scanner_entity": "CREDIT_CARD",
+          "actual_field": "duration_seconds",
+          "review_disposition": "public runtime-duration or log-size metadata; not a personal identifier"
+        },
+        {
+          "path": "conductor/reviews/2026-12-20-a16-reception.json",
+          "line": 353,
+          "scanner_entity": "CREDIT_CARD",
+          "actual_field": "duration_seconds",
+          "review_disposition": "public runtime-duration or log-size metadata; not a personal identifier"
+        },
+        {
+          "path": "conductor/reviews/2026-12-20-a16-reception.json",
+          "line": 778,
+          "scanner_entity": "PHONE_NUMBER",
+          "actual_field": "log_bytes_per_command",
+          "review_disposition": "public runtime-duration or log-size metadata; not a personal identifier"
+        },
+        {
+          "path": "conductor/reviews/2026-12-20-core-hosted-qualification.json",
+          "line": 458,
+          "scanner_entity": "CREDIT_CARD",
+          "actual_field": "duration_seconds",
+          "review_disposition": "public runtime-duration or log-size metadata; not a personal identifier"
+        },
+        {
+          "path": "conductor/reviews/2026-12-20-core-hosted-qualification.json",
+          "line": 506,
+          "scanner_entity": "CREDIT_CARD",
+          "actual_field": "duration_seconds",
+          "review_disposition": "public runtime-duration or log-size metadata; not a personal identifier"
+        }
+      ],
+      "scope_limitations": [
+        "Names, addresses, clinical narratives and re-identification risk are not covered by this baseline.",
+        "Only selected Git text blobs are scanned; images, binary documents, LFS payloads and submodule contents are not scanned.",
+        "Repository checks do not inspect application runtime data or prevent upload before CI executes.",
+        "Detection is probabilistic; no findings is not a declaration that data is anonymous or safe to publish."
+      ]
+    },
+    "dependency_policy": {
+      "advisories": "pass",
+      "bans": "pass",
+      "licenses": "pass",
+      "sources": "pass"
+    },
+    "hosted_runs": [
+      {
+        "id": 50566429079,
+        "name": "Conductor plan",
+        "head_sha": "d04e5a19600b5d42f4181e5c1573132a172ab9a9",
+        "conclusion": "success"
+      },
+      {
+        "id": 50566429245,
+        "name": "Privacy and secrets",
+        "head_sha": "d04e5a19600b5d42f4181e5c1573132a172ab9a9",
+        "conclusion": "success"
+      },
+      {
+        "id": 50566429181,
+        "name": "CI",
+        "head_sha": "d04e5a19600b5d42f4181e5c1573132a172ab9a9",
+        "conclusion": "success"
+      }
+    ],
+    "hosted_jobs": [
+      {
+        "id": 156028292977,
+        "name": "Deterministic assurance",
+        "conclusion": "success",
+        "started_at": "2026-12-20T01:43:45Z",
+        "completed_at": "2026-12-20T01:47:40Z"
+      },
+      {
+        "id": 156029461308,
+        "name": "Submit measured Rust coverage",
+        "conclusion": "success",
+        "started_at": "2026-12-20T01:50:45Z",
+        "completed_at": "2026-12-20T01:50:54Z"
+      },
+      {
+        "id": 156029461312,
+        "name": "Submit measured Python coverage",
+        "conclusion": "success",
+        "started_at": "2026-12-20T01:49:42Z",
+        "completed_at": "2026-12-20T01:49:53Z"
+      }
+    ],
+    "metadata_review": {
+      "path": "metadata-review.json",
+      "sha256": "7c8885c144cff4a95f36f0e5b79d3fa5c1f6256bbe1b1adcbc003c2169c3089a",
+      "outcome": "no_material_findings"
+    },
+    "gate": {
+      "candidate_evidence": "pass",
+      "coverage_submission": "pass",
+      "provider_processing": "pass",
+      "remaining_candidate_evidence_holds": [],
+      "receiving_main": "not_yet_observed"
+    },
+    "limits": [
+      "This observation verifies downloaded evidence consistency and independently observed hosted/provider identities; it is not cryptographic execution attestation.",
+      "No native or Python test suite was rerun locally by this reviewer.",
+      "Receiving-main checks, whole-track acceptance, private consumer reception, scientific and release decisions remain separate.",
+      "Provider aggregate line metrics include its partial-line convention and do not replace language-specific retained measurements."
+    ]
+  },
+  "candidate_verification_sha256": "9204207de178b5407819447faa2c2dea5421c766580543935e709318c5669fe7",
+  "candidate_metadata_review": {
+    "schema_version": 1,
+    "record_kind": "independent_read_only_metadata_review",
+    "reviewed_source": "0e99d3e614adf22349709e725b79b8c1fe3878be",
+    "published_source": "d04e5a19600b5d42f4181e5c1573132a172ab9a9",
+    "reviewed_tree": "2bea55bab6ff152126a55db6350d22823f3ac4ff",
+    "comparison_base": "165f7e4570c9b64780c311eafa018c0449b2318f",
+    "received_parent": "50276fbff67cb12ae9859ad4b7a69dc2b04ebf99",
+    "repository": "edithatogo/align",
+    "scope": "Existing completed review of documentation, evidence metadata, received-parent integration, package ownership and disabled plan bindings; retained here without a new functionality-test claim.",
+    "outcome": "no_material_findings",
+    "findings": [],
+    "observations": {
+      "published_tree_matches_reviewed_tree": true,
+      "received_parent_is_ancestor": true,
+      "received_reception_record_track_summary_and_a16_plan_byte_identical": true,
+      "received_a16_package_object_exactly_preserved": true,
+      "all_manifest_evidence_digests_match": true,
+      "sole_active_package": "WP-CORE-IMPLEMENTATION",
+      "active_writer_count": 1,
+      "owned_path_count": 45,
+      "writer_paths_equal_previous_core_union": true,
+      "controller_enabled": false,
+      "canonical_plan": {
+        "source": "0e99d3e614adf22349709e725b79b8c1fe3878be",
+        "status": "ready",
+        "track": "A00-bootstrap-and-estate-admission",
+        "phase": "Phase 3: Independent review and reception",
+        "pending_tasks": [
+          "A00.08",
+          "A00.09"
+        ],
+        "findings": [],
+        "remote_state_verified": false,
+        "control_file_bindings_match": true,
+        "plan_marker_normalization_used": true,
+        "plan_write_policy": "controller_only"
+      },
+      "new_a01_public_record": {
+        "consistent_with_supplied_independent_private_review_conclusion": true,
+        "selected_scope": "Function/caller/licence inventory and original-runtime frozen reference replay",
+        "existing_regression_tests_inventoried_without_claiming_execution": true,
+        "private_source_identity_or_content_found_in_public_delta": false,
+        "raw_private_evidence_reaudited_by_this_reviewer": false
+      },
+      "code_test_dependency_workflow_delta": false,
+      "working_tree_clean_at_review": true,
+      "diff_check_passed": true
+    },
+    "limits": [
+      "Metadata review does not replace receiving-main qualification.",
+      "Plan readiness does not authorize controller execution or verify remote state.",
+      "Private outcome consistency was checked against the supplied independent private review conclusion, not by repeating its audit.",
+      "No whole-track, scientific, institutional, release or consumer-upstream acceptance is conferred.",
+      "No compilation or functionality tests, repository edits, workflow triggers, administrative changes or model execution were performed for this review."
+    ],
+    "retained_at": "2026-12-20T01:51:39.811970+00:00"
+  },
+  "candidate_metadata_review_sha256": "7c8885c144cff4a95f36f0e5b79d3fa5c1f6256bbe1b1adcbc003c2169c3089a",
+  "receiving_verification": {
+    "schema_version": 1,
+    "record_kind": "independent_hosted_receiving_evidence_verification",
+    "observed_at": "2026-12-20T02:07:56.351787+00:00",
+    "repository": "edithatogo/align",
+    "result": "pass",
+    "source_head": "4ab26f80a05d21df46787f27cf74ebd2e4ede407",
+    "candidate_source_head": "d04e5a19600b5d42f4181e5c1573132a172ab9a9",
+    "reviewed_local_source": "0e99d3e614adf22349709e725b79b8c1fe3878be",
+    "tested_revision": "4ab26f80a05d21df46787f27cf74ebd2e4ede407",
+    "tested_tree": "2bea55bab6ff152126a55db6350d22823f3ac4ff",
+    "tested_base": "50276fbff67cb12ae9859ad4b7a69dc2b04ebf99",
+    "run_id": 50567372586,
+    "receiving_commit": "4ab26f80a05d21df46787f27cf74ebd2e4ede407",
+    "scope": "Actual receiving-main deep execution, complete source/artifact integrity, coverage and independent provider processing for the public deterministic core",
+    "canonical_receipt": {
+      "path": "assurance/verification.json",
+      "sha256": "50e4514b5c216bd19ec32e3a95b69592ce606ee5408be9e592dd92d1d8035cbe",
+      "generated_at": "2026-12-20T01:59:36.547442+00:00",
+      "lane": "deep",
+      "seed": 20261220,
+      "check_count": 31,
+      "command_count": 29,
+      "all_checks_passed": true,
+      "all_commands_zero_exit": true,
+      "artifact_count": 39,
+      "all_artifact_digests_match": true,
+      "checks": [
+        "source/committed-candidate",
+        "python/toolchain",
+        "plan/contracts",
+        "python/test_native_assurance",
+        "python/test_plan_assurance",
+        "python/test_plan_contract",
+        "python/test_plan_views",
+        "python/test_verification_harness",
+        "determinism/seed-20261221",
+        "determinism/seed-20261222",
+        "native/toolchain",
+        "native/format",
+        "native/clippy",
+        "native/documentation",
+        "native/suite-list",
+        "native/suite-inventory",
+        "native/tests-all",
+        "native/results-all",
+        "native/tests-minimal",
+        "native/results-minimal",
+        "reference/oracle",
+        "reference/bridge",
+        "reference/bridge-results",
+        "coverage/toolchain",
+        "coverage/rust",
+        "coverage/rust-tests",
+        "coverage/normalize",
+        "dependency/toolchain",
+        "dependency/policy",
+        "privacy/source",
+        "source/unchanged"
+      ],
+      "consistency_only": true,
+      "provenance_verified": false,
+      "write_authorized": false
+    },
+    "source_integrity": {
+      "source_inventory_sha256": "6fd21f63c86e7cb8dd3e2b4a2c2eb3176eb3362fbd7e4552edc76a082e111365",
+      "inventoried_files": 179,
+      "all_paths_and_bytes_match_reviewed_committed_tree": true,
+      "before_after_equal": true,
+      "before_after_clean": true,
+      "merge_parents_verified_via_github": true,
+      "receipt_timestamp_within_observed_assurance_job": true
+    },
+    "tests": {
+      "python": {
+        "distinct_base_suite_cases": 108,
+        "base_executions": 108,
+        "base_skipped": 0,
+        "suites": {
+          "test_native_assurance": 6,
+          "test_plan_assurance": 47,
+          "test_plan_contract": 8,
+          "test_plan_views": 15,
+          "test_verification_harness": 32
+        },
+        "additional_seed_executions": 94,
+        "total_executions_including_deep_repeats": 202,
+        "qualification": "Additional-seed runs repeat the 47-case assurance suite and are not 94 new distinct tests."
+      },
+      "deep_primary_corpus": {
+        "assurance_seed": 20261220,
+        "scope": "synthetic-plan-inventory-order",
+        "transformation_corpus_sha256": "6e847f1fbfdd20622fc39b378c9f2b7c048eee75770ef1102616d56b8f31b8e7",
+        "transformations": 12
+      },
+      "deep_additional_runs": [
+        {
+          "seed": 20261221,
+          "tests_executed": 47,
+          "skipped": 0,
+          "corpus": {
+            "assurance_seed": 20261221,
+            "scope": "synthetic-plan-inventory-order",
+            "transformation_corpus_sha256": "281f390cd20acd8bead493cd53df5e84d7707e5ab97bb74ba24b48459e514e4d",
+            "transformations": 12
+          },
+          "log_sha256": "29d6b161264c063c4d6c85b47eedc79603d48e67abbd5ce26b970df56fcd9b2f",
+          "duration_seconds": 1.9609318549998989
+        },
+        {
+          "seed": 20261222,
+          "tests_executed": 47,
+          "skipped": 0,
+          "corpus": {
+            "assurance_seed": 20261222,
+            "scope": "synthetic-plan-inventory-order",
+            "transformation_corpus_sha256": "fdc407cfeb575b0bf861a5c8354051726ace75abcde387f06953a11722aa37da",
+            "transformations": 12
+          },
+          "log_sha256": "2e9a67633909db9b8275921bc6a52e6550c10981679b9929ed8e63fcd18169ca",
+          "duration_seconds": 1.9363031769998997
+        }
+      ],
+      "native": {
+        "all": {
+          "failed": 0,
+          "feature_set": "all",
+          "filtered": 0,
+          "ignored": 0,
+          "passed": 57,
+          "suites": {
+            "bridge_contracts": 8,
+            "consumer_contracts": 1,
+            "contracts": 10,
+            "coverage_contracts": 5,
+            "disposition_contracts": 7,
+            "evidence_contracts": 13,
+            "evidence_retraction": 6,
+            "graph_contracts": 6,
+            "parity": 1
+          },
+          "raw_log_sha256": "02637ab2ef2fbfb04df2397a5a64d5f3e751b4067190cb831b715151a4d9a37e"
+        },
+        "minimal": {
+          "failed": 0,
+          "feature_set": "minimal",
+          "filtered": 0,
+          "ignored": 0,
+          "passed": 49,
+          "suites": {
+            "bridge_contracts": 0,
+            "consumer_contracts": 1,
+            "contracts": 10,
+            "coverage_contracts": 5,
+            "disposition_contracts": 7,
+            "evidence_contracts": 13,
+            "evidence_retraction": 6,
+            "graph_contracts": 6,
+            "parity": 1
+          },
+          "raw_log_sha256": "c5125351fe17ad3f5a51647f4a93ec292daa04a04258e605039d55da1a3b6bea"
+        },
+        "instrumented": {
+          "failed": 0,
+          "feature_set": "all",
+          "filtered": 0,
+          "ignored": 0,
+          "passed": 57,
+          "suites": {
+            "bridge_contracts": 8,
+            "consumer_contracts": 1,
+            "contracts": 10,
+            "coverage_contracts": 5,
+            "disposition_contracts": 7,
+            "evidence_contracts": 13,
+            "evidence_retraction": 6,
+            "graph_contracts": 6,
+            "parity": 1
+          },
+          "raw_log_sha256": "a45e1b0d7a774b95691c06cc65424a31ed5625e72e5ad3c65475c7a3be732849"
+        }
+      },
+      "retained_oracle_cases": 256,
+      "retained_bridge_tests": 6
+    },
+    "coverage": {
+      "rust": {
+        "lines_hit": 1092,
+        "lines_found": 1157,
+        "line_count_basis": "Unique source-line DA entries; repeated entries use maximum hit count",
+        "retained_lcov_summary_counters": {
+          "LF": 1186,
+          "LH": 1115
+        },
+        "sources": [
+          "src/bridge.rs",
+          "src/contracts.rs",
+          "src/evidence.rs",
+          "src/graph.rs"
+        ],
+        "normalized_lcov_sha256": "c7a0da60e090e2adc8ab0440e04ba35dca833fdefeec03b3f6a00c4fd4f54708",
+        "raw_lcov_sha256": "409027ca567993c14f5af6724a4e51d09690bb655aa41161ebd14c9222ba512a",
+        "coverage_archive_matches_assurance_bytes": true
+      },
+      "python": {
+        "lines_covered": 473,
+        "lines_valid": 559,
+        "branches_covered": 184,
+        "branches_valid": 228,
+        "file_count": 3,
+        "report_sha256": "1f6e448b16aec2647519845484a47c13b77f1d613d26f4d61303b36d68d6afb9",
+        "source_blob_bindings_verified": true,
+        "provider_ingestion_verified_by_original_normalizer": false
+      }
+    },
+    "provider": {
+      "observed_state": "complete",
+      "report_commit": "4ab26f80a05d21df46787f27cf74ebd2e4ede407",
+      "uploads": [
+        {
+          "created_at": "2026-12-20 02:01:08.238171+00:00",
+          "updated_at": "2026-12-20 02:01:13.059439+00:00",
+          "storage_path": "shelter/github/edithatogo::::align/4ab26f80a05d21df46787f27cf74ebd2e4ede407/7151ea34-ad2f-4895-adae-d7892bdec066.txt",
+          "flags": [
+            "align-python-assurance"
+          ],
+          "provider": "github-actions",
+          "build_code": null,
+          "name": "CI - coverage",
+          "job_code": "CI",
+          "build_url": "https://github.com/edithatogo/align/actions/runs/50567372586",
+          "state": "merged",
+          "state_id": 6,
+          "state_name": "MERGED",
+          "env": {},
+          "upload_type": "uploaded",
+          "upload_extras": {
+            "format_version": "v1"
+          },
+          "totals": {
+            "files": 7,
+            "lines": 1716,
+            "hits": 1543,
+            "misses": 151,
+            "partials": 22,
+            "coverage": 89.91,
+            "branches": 114,
+            "methods": 0
+          }
+        },
+        {
+          "created_at": "2026-12-20 02:01:09.797286+00:00",
+          "updated_at": "2026-12-20 02:01:13.059450+00:00",
+          "storage_path": "shelter/github/edithatogo::::align/4ab26f80a05d21df46787f27cf74ebd2e4ede407/e3350ee4-39c0-42ab-a9fe-8be4cc067cd8.txt",
+          "flags": [
+            "rust-core"
+          ],
+          "provider": "github-actions",
+          "build_code": null,
+          "name": "CI - rust-coverage",
+          "job_code": "CI",
+          "build_url": "https://github.com/edithatogo/align/actions/runs/50567372586",
+          "state": "merged",
+          "state_id": 6,
+          "state_name": "MERGED",
+          "env": {},
+          "upload_type": "uploaded",
+          "upload_extras": {
+            "format_version": "v1"
+          },
+          "totals": {
+            "files": 4,
+            "lines": 1157,
+            "hits": 1092,
+            "misses": 65,
+            "partials": 0,
+            "coverage": 94.38,
+            "branches": 0,
+            "methods": 0
+          }
+        }
+      ],
+      "raw_commit_response_sha256": "17bf9296d358c0e60cafa8e216848600245da465670546a450555a92b6d834e0",
+      "raw_uploads_response_sha256": "5529c7c12817ab67fc5e48789b45322d1b75b45203739a8022b9fd920153abd3",
+      "totals": {
+        "files": 7,
+        "lines": 1716,
+        "hits": 1543,
+        "misses": 151,
+        "partials": 22,
+        "coverage": 89.91,
+        "branches": 114,
+        "methods": 0,
+        "sessions": 2,
+        "complexity": 0.0,
+        "complexity_total": 0.0,
+        "complexity_ratio": 0,
+        "diff": 0
+      },
+      "both_required_flags_processed": true,
+      "normalizer_and_provider_observations_separate": true,
+      "observation_record": "provider-observation.json"
+    },
+    "privacy": {
+      "blocking_findings": 0,
+      "advisory_findings": 6,
+      "advisory_review": [
+        {
+          "path": "conductor/reviews/2026-12-20-a16-foundation.json",
+          "line": 155,
+          "scanner_entity": "CREDIT_CARD",
+          "actual_field": "duration_seconds",
+          "review_disposition": "public runtime-duration or log-size metadata; not a personal identifier"
+        },
+        {
+          "path": "conductor/reviews/2026-12-20-a16-reception.json",
+          "line": 190,
+          "scanner_entity": "CREDIT_CARD",
+          "actual_field": "duration_seconds",
+          "review_disposition": "public runtime-duration or log-size metadata; not a personal identifier"
+        },
+        {
+          "path": "conductor/reviews/2026-12-20-a16-reception.json",
+          "line": 353,
+          "scanner_entity": "CREDIT_CARD",
+          "actual_field": "duration_seconds",
+          "review_disposition": "public runtime-duration or log-size metadata; not a personal identifier"
+        },
+        {
+          "path": "conductor/reviews/2026-12-20-a16-reception.json",
+          "line": 778,
+          "scanner_entity": "PHONE_NUMBER",
+          "actual_field": "log_bytes_per_command",
+          "review_disposition": "public runtime-duration or log-size metadata; not a personal identifier"
+        },
+        {
+          "path": "conductor/reviews/2026-12-20-core-hosted-qualification.json",
+          "line": 458,
+          "scanner_entity": "CREDIT_CARD",
+          "actual_field": "duration_seconds",
+          "review_disposition": "public runtime-duration or log-size metadata; not a personal identifier"
+        },
+        {
+          "path": "conductor/reviews/2026-12-20-core-hosted-qualification.json",
+          "line": 506,
+          "scanner_entity": "CREDIT_CARD",
+          "actual_field": "duration_seconds",
+          "review_disposition": "public runtime-duration or log-size metadata; not a personal identifier"
+        }
+      ],
+      "scope_limitations": [
+        "Names, addresses, clinical narratives and re-identification risk are not covered by this baseline.",
+        "Only selected Git text blobs are scanned; images, binary documents, LFS payloads and submodule contents are not scanned.",
+        "Repository checks do not inspect application runtime data or prevent upload before CI executes.",
+        "Detection is probabilistic; no findings is not a declaration that data is anonymous or safe to publish."
+      ]
+    },
+    "dependency_policy": {
+      "advisories": "pass",
+      "bans": "pass",
+      "licenses": "pass",
+      "sources": "pass"
+    },
+    "hosted_runs": [
+      {
+        "id": 50567372894,
+        "name": "Merge conflict reconciliation",
+        "head_sha": "4ab26f80a05d21df46787f27cf74ebd2e4ede407",
+        "event": "push",
+        "conclusion": "success"
+      },
+      {
+        "id": 50567372587,
+        "name": "Scorecard supply-chain security",
+        "head_sha": "4ab26f80a05d21df46787f27cf74ebd2e4ede407",
+        "event": "push",
+        "conclusion": "success"
+      },
+      {
+        "id": 50567372629,
+        "name": "Privacy and secrets",
+        "head_sha": "4ab26f80a05d21df46787f27cf74ebd2e4ede407",
+        "event": "push",
+        "conclusion": "success"
+      },
+      {
+        "id": 50567372626,
+        "name": "Conductor plan",
+        "head_sha": "4ab26f80a05d21df46787f27cf74ebd2e4ede407",
+        "event": "push",
+        "conclusion": "success"
+      },
+      {
+        "id": 50567372586,
+        "name": "CI",
+        "head_sha": "4ab26f80a05d21df46787f27cf74ebd2e4ede407",
+        "event": "push",
+        "conclusion": "success"
+      }
+    ],
+    "hosted_jobs": [
+      {
+        "id": 156031193504,
+        "name": "Deterministic assurance",
+        "conclusion": "success",
+        "started_at": "2026-12-20T01:55:05Z",
+        "completed_at": "2026-12-20T02:01:00Z"
+      },
+      {
+        "id": 156033059932,
+        "name": "Submit measured Python coverage",
+        "conclusion": "success",
+        "started_at": "2026-12-20T02:01:02Z",
+        "completed_at": "2026-12-20T02:01:09Z"
+      },
+      {
+        "id": 156033060001,
+        "name": "Submit measured Rust coverage",
+        "conclusion": "success",
+        "started_at": "2026-12-20T02:01:02Z",
+        "completed_at": "2026-12-20T02:01:11Z"
+      }
+    ],
+    "metadata_review": {
+      "path": "metadata-review.json",
+      "sha256": "7c8885c144cff4a95f36f0e5b79d3fa5c1f6256bbe1b1adcbc003c2169c3089a",
+      "outcome": "no_material_findings",
+      "source_equivalence": "The receiving tree equals the reviewed candidate tree."
+    },
+    "candidate_evidence": {
+      "path": "../hosted-50566429181/verification-receipt.json",
+      "sha256": "9204207de178b5407819447faa2c2dea5421c766580543935e709318c5669fe7"
+    },
+    "gate": {
+      "receiving_execution": "pass",
+      "receiving_artifact_integrity": "pass",
+      "coverage_submission": "pass",
+      "provider_processing": "pass",
+      "remaining_receiving_evidence_holds": []
+    },
+    "authority": {
+      "whole_track_acceptance": false,
+      "scientific_or_institutional_acceptance": false,
+      "release_authority": false,
+      "controller_execution_authority": false,
+      "private_consumer_acceptance": false
+    },
+    "limits": [
+      "This verifies downloaded evidence consistency and independently observed hosted/provider identities; it is not cryptographic execution attestation.",
+      "No native or Python test suite was rerun locally by this reviewer.",
+      "Whole-track acceptance, private consumer reception, scientific and release decisions remain separate.",
+      "Provider aggregate line metrics include its partial-line convention and do not replace language-specific retained measurements.",
+      "Coverage numerators and denominators use unique source-line DA entries, as the existing normalizer does; raw LCOV LF/LH summary counters are preserved separately without relabeling.",
+      "This public evidence contains no restricted consumer source, identities, commands, result counts or raw data."
+    ]
+  },
+  "receiving_verification_sha256": "e1a98c018ab514c2fd654e1782f448f07540ea501be60ca355a5be252eb939e1",
+  "prior_evidence": [
+    {
+      "path": "conductor/reviews/2026-12-20-core-local-qualification.json",
+      "sha256": "a75b02b8473b82d1d300aa45837d327c5331bd66fefb3436b6d9d095dd753657"
+    },
+    {
+      "path": "conductor/reviews/2026-12-20-core-mutation-sensitivity.json",
+      "sha256": "a98df28846cac5798a97cd39469d244c7f25e98c1ff050fbfb5bb326b5178481"
+    },
+    {
+      "path": "conductor/reviews/2026-12-20-core-benchmark.json",
+      "sha256": "80d9e0ea0be5c01b23e2315397b3d8b717dc3fc3859ad846ac1ac15065dce455"
+    },
+    {
+      "path": "conductor/reviews/2026-12-20-retained-reference-replay.json",
+      "sha256": "df5df9b1aa59012f2ae789f6aba64244e4de2f0de3fd6e4a7d977dfaabefe099"
+    }
+  ],
+  "fulfilled_track_scope": [
+    "A00",
+    "A01",
+    "A02",
+    "A03",
+    "A04"
+  ],
+  "migration_boundary": {
+    "track": "A07",
+    "public_scope_received": true,
+    "retained_consumer_scope_record": "conductor/reviews/2026-12-20-retained-consumer-reception.json",
+    "whole_track_receiving": "pending separate consumer evidence"
+  },
+  "canonical_enrollment_handoff": {
+    "issue": "https://github.com/edithatogo/repository-standards/issues/565",
+    "updated_at": "2026-12-20T02:05:14Z",
+    "state": "open",
+    "remaining_owner_track": "A18",
+    "controller_enabled": false
+  },
+  "retained_evidence": {
+    "archive_filename": "align-core-receiving-evidence-50567372586.zip",
+    "sha256": "0bcf420f1d936a6e097cfb2858dd538e7b552c2d8167603539a5f766b98a70ba",
+    "custody": "Owner Library checkpoint; original candidate/receiving ZIPs, raw provider observations, source inventories, logs, reviews and checksums retained."
+  },
+  "limits": [
+    "The original canonical execution receipts and independent evidence checks retain separate roles; this index is not cryptographic execution attestation.",
+    "Source reception does not confer scientific, clinical, institutional, package-publication or operational authority.",
+    "The selected original baseline was replayed without rewriting it; later releases and any analytical method change retain their own qualification.",
+    "A16 full assurance, A17, A18, A19, A20, A21 and later release, consumers and operating observation remain separate gates."
+  ]
+}

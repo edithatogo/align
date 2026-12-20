@@ -1,6 +1,8 @@
 # Align Conductor
 
-Status: deterministic core implementation candidate; acceptance is tracked per task. The roadmap covers implementation, qualification, hardening, release and sustained maturity. Plans do not prove operational capability.
+Status: A00, A01, A02, A03 and A04 are received at their named foundation/core gates. A07 is received for its registered native consumer check after independent review and protected receiving; its [cleared acceptance record](reviews/2026-12-20-native-consumer-status.json) remains separate from the public core receipts. The roadmap covers implementation, qualification, hardening, release and sustained maturity. Plans do not prove operational capability.
+
+The existing active package continues the expanded capability candidate in [PR8](https://github.com/edithatogo/align/pull/8). Its single writer and branch remain reserved; the [metadata coordination record](reviews/2026-12-20-core-metadata-coordination.json) keeps that pending work distinct from historical core reception.
 
 - [Product](product.md), [guidelines](product-guidelines.md), [technology](tech-stack.md)
 - [MoSCoW requirements](requirements.md), [Mermaid design](design.md)

@@ -1,6 +1,6 @@
 # Deterministic assurance
 
-This harness qualifies Align's implemented control surface and deterministic Rust core. The core supplies versioned mapping contracts, evidence review, bounded graph/coverage and independent public retained-function parity. Historical private replay, real-consumer cutover and the remaining deep-assurance criteria are separate holds. Passing the implemented-scope harness does not close A16 or confer scientific authority.
+This harness qualifies Align's implemented control surface and deterministic Rust core. The core supplies versioned mapping contracts, evidence review, bounded graph/coverage and independent public retained-function parity. The selected original baseline has been replayed and independently reviewed. The registered native consumer check has separate [cleared receiving acceptance](reviews/2026-12-20-native-consumer-status.json). Broader consumer adoption and the remaining deep-assurance criteria retain their own gates. Passing the implemented-scope harness does not close A16 or confer scientific authority.
 
 The [foundation candidate index](reviews/2026-12-20-a16-foundation.json) preserves
 earlier hosted attempts and review history. The [foundation receiving evidence](reviews/2026-12-20-a16-reception.json)
@@ -9,10 +9,7 @@ all 18 deep checks, 101 tests without skips and verified artifact digests.
 WP-A16-ASSURANCE and A16.01/A16.03/A16.07 are received for that implemented
 surface; the remaining A16 tasks retain their own gates.
 
-Core PR6 is owned by the distinct active WP-CORE-IMPLEMENTATION package.
-Its [hosted core evidence](reviews/2026-12-20-core-hosted-qualification.json)
-qualifies actual domain/native checks and provider processing separately
-from the earlier source-free foundation and future receiving-core evidence.
+Core PR6 has been received with the [exact candidate and receiving evidence](reviews/2026-12-20-core-reception.json). The independent checks bind native/domain suites, source and artifact identities, the receiving deep lane and provider processing. The registered A07 native check has separate independently reviewed receiving acceptance; its exact restricted evidence stays private. WP-CORE-IMPLEMENTATION remains active for the continuing PR8 candidate and its unfulfilled gates.
 
 ## Reuse and source identities
 
@@ -157,14 +154,14 @@ owner, expiry and separate replacement proof.
 | Criteria | Current implementation or required prerequisite |
 |---|---|
 | A16.01 | One-command adapter, canonical receipts and complete implemented-scope checks |
-| A16.02 | Independent plan/harness fixtures and public directions/conflict/missingness/denominator/retained-function cases exist; historical private mapping replay remains held |
+| A16.02 | Independent plan/harness fixtures and public directions/conflict/missingness/denominator/retained-function cases exist; the selected original reference replay is verified separately; broader required independent oracles remain with A16 |
 | A16.03 | Full PR lane; deep receiving-main, manual, weekly and release lanes; actual runtime retained |
-| A16.04 | Meaningful plan permutations/replay controls exist; native proptest requires real bounded domain structures |
+| A16.04 | Meaningful plan permutations/replay controls exist; broader native property campaigns remain required |
 | A16.05 | Eight declared evidence/review guard mutations were detected; broader mutation and fuzz qualification remain open |
-| A16.06 | Source-bound Python and LLVM measurement are implemented; Codecov processing is a separate observation |
+| A16.06 | Source-bound Python and LLVM measurement and actual Codecov processing are verified separately; broader coverage-effectiveness criteria remain with A16 |
 | A16.07 | Real failure/timeout/skip/empty-suite controls, external bounded retention and zero retries |
 | A16.08 | Independent review and repairs bind to each exact candidate |
-| A16.09 | Receive the implemented work package; keep the unfulfilled track and its prerequisites open |
+| A16.09 | The public core prerequisites have receiving evidence; keep the unfulfilled A16 criteria open |
 
 Broader native property, mutation, fuzz and historical-parity commands require
 nonempty named suites and independent oracles. Record killed, surviving,

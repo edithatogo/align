@@ -2,7 +2,7 @@
 
 Must means required at its named acceptance gate, not that every gate blocks the first implementation. Should means selected or explicitly deferred with an owner and revisit condition. Could is optional research. Won't is excluded. Track plans name deliverables and acceptance recipes; no requirement is claimed fulfilled by writing this document.
 
-The [maturity criteria](maturity.md) separate foundation, core, hardening, release, consumers, operational commissioning and sustained support. An optional feature becomes subject to all applicable Must controls when included in a supported release. An unmet applicable Must remains open.
+The [maturity criteria](maturity.md) separate foundation, core, hardening, release, consumers, operational commissioning and sustained support. An optional feature becomes subject to all applicable Must controls when included in a supported release. An unmet applicable Must remains open. The received A00–A04 scope is recorded in the [core receiving evidence](reviews/2026-12-20-core-reception.json). The registered A07 native check has separate [cleared consumer receiving acceptance](reviews/2026-12-20-native-consumer-status.json), with exact restricted receipts retained privately. A requirement shared with later tracks is not globally complete from its foundation/core implementation alone.
 
 | ID | Priority | Requirement | Acceptance gate | Owning tracks |
 |---|---|---|---|---|

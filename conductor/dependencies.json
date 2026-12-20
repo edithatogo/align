@@ -5,19 +5,19 @@
   "milestones": [
     {
       "id": "A00",
-      "status": "in_progress",
+      "status": "complete",
       "requires": [],
       "scope": "bootstrap-and-estate-admission"
     },
     {
       "id": "A01",
-      "status": "in_progress",
+      "status": "complete",
       "requires": [],
       "scope": "reuse-rights-and-baselines"
     },
     {
       "id": "A02",
-      "status": "in_progress",
+      "status": "complete",
       "requires": [
         "A00",
         "A01"
@@ -26,7 +26,7 @@
     },
     {
       "id": "A03",
-      "status": "in_progress",
+      "status": "complete",
       "requires": [
         "A02"
       ],
@@ -34,7 +34,7 @@
     },
     {
       "id": "A04",
-      "status": "in_progress",
+      "status": "complete",
       "requires": [
         "A02",
         "A03"
@@ -61,7 +61,7 @@
     },
     {
       "id": "A07",
-      "status": "in_progress",
+      "status": "complete",
       "requires": [
         "A02",
         "A03",

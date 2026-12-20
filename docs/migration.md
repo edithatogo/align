@@ -1,18 +1,19 @@
 # Incremental migration and parity
 
-Align's first migration boundary is a versioned, bounded contract around
-retained behavior. The existing implementation remains callable. A new Rust
-implementation does not replace an original result, environment or consumer
-until its exact scope has passed the corresponding acceptance.
+Align's received deterministic core provides a versioned, bounded contract
+around retained behavior; see the [public core reception](../conductor/reviews/2026-12-20-core-reception.json).
+The existing implementation remains callable. A new Rust implementation does
+not replace an original result, environment or consumer until its exact scope
+has passed the corresponding acceptance.
 
 ## Slice register
 
 | Slice | Rust-side scope | Reference route | Current acceptance boundary |
 | --- | --- | --- | --- |
 | Typed documentary input | Versioned objects, invalid states, stable JSON and bounded input/output | Independent public contract fixtures | Establishes the new public API, not historical analytical parity. |
-| Evidence disposition | Validated broker context passed to the existing shared gate | Pinned public `evidence-gate` and its retained independent Python disposition reference | Check all 256 Boolean combinations and ordered reasons; independently test Align's evidence validation. |
+| Evidence disposition | Validated broker context passed to the existing shared gate | Pinned public `evidence-gate` and its retained independent Python disposition reference | All 256 public Boolean cases and ordered reasons are qualified; Align's evidence validation has separate independent tests. |
 | Graph validation and analytics | Direction, endpoints, typed assertions, bounded traversal and explicit coverage denominators | Hand-computable public fixtures plus a narrow operator-bound retained reference where compatible | The public fixture suite and retained-reference replay have separate outcomes. |
-| Existing consumer cutover | One named caller and the smallest supported interface | Existing consumer's old implementation in its authorized environment | Held until actual shadow execution, per-result comparison and rollback are recorded. No caller is retired by this document. |
+| Selected native consumer check | Complete selected calculation from admitted inputs, selected explicitly before retained derivation | Preserved original callable and default path in their authorized environment | Frozen exact comparison, complete-checkout caller and rollback qualification, required upstream checks and independent protected receiving acceptance passed. Obsolete temporary relay files and their active route are retired within this selected scope. |
 
 Before a slice executes, record exact old/new source identities, callable,
 caller, fixture inventory, rights, environment, protocol and rollback target.
@@ -84,7 +85,17 @@ and outcome; it must not disclose private identities or restricted result data.
 Missing environment, source permission, input or comparison evidence is a held
 task, not successful A01.03/A07.03 acceptance.
 
-Private-source work was explicitly authorized on 20 December 2026. The selected frozen reference has now passed its original-runtime replay with unchanged source and replay-copy inventories and independent review; see the [public-safe outcome](../conductor/reviews/2026-12-20-retained-reference-replay.json). Paired consumer shadow/rollback, later releases and upstream reception retain their separate receipts. Public function-level disposition replay and synthetic bridge checks do not establish whole-track A01 or A07 completion.
+The selected authorized retained baseline remains unchanged. The [historical
+transport record](../conductor/reviews/2026-12-20-retained-consumer-reception.json)
+preserves its earlier bounded qualification. The current selected native check
+independently derives the complete supported output inventory under a new frozen
+comparison contract, including exact serialized bytes and input-change controls.
+Its [cleared status](../conductor/reviews/2026-12-20-native-consumer-status.json)
+records completed native qualification, complete-checkout caller and rollback
+verification, and independent acceptance of actual protected receiving. Exact
+restricted identities and immutable receipts remain in their authorized custody.
+A07 is complete for this registered slice. Broader historical methods and consumer
+domains retain their own acceptance requirements.
 
 ## Discrepancies and impact
 
@@ -113,6 +124,16 @@ proof that every required caller has migrated and the historical oracle is
 still accessible. Preserving an oracle does not require running a duplicate
 production engine.
 
+For the received selected native check, the explicit route dispatches before
+retained derivation and fails without fallback. Complete-checkout caller
+verification establishes that no required supported caller uses the obsolete
+temporary relay. Actual predecessor access, physical rollback and protected
+receiving passed. The relay files and their active route were removed within the
+selected candidate; the temporary route was never separately received or deployed.
+The original default, build/seal and frozen reference routes remain supported.
+This evidence accepts A07.06 for the registered slice. No external or hidden
+dynamic caller-absence claim is made.
+
 ## Gate reconciliation
 
 - A01.03 needs observed historical replay; source inspection is insufficient.
@@ -121,7 +142,10 @@ production engine.
 - A04 needs independent graph and denominator checks, not snapshots produced
   only by the implementation under test.
 - A07.03 needs actual paired runs for the selected retained scope.
-- A07.05/.06 need real consumer rollback/caller evidence before cutover/retirement.
+- A07.05 requires the selected consumer's protected upstream validation and
+  receiving in addition to local shadow and rollback evidence.
+- A07.06 retains any adapter still required by a caller; deletion requires
+  evidence that the supported paths have migrated and the oracle remains accessible.
 - Each track's review and receiving tasks require exact candidate and main
   evidence through the existing Conductor owner.
 
@@ -130,4 +154,6 @@ The [A07 plan](../conductor/tracks/A07-migration-and-parity/plan.md),
 [maturity criteria](../conductor/maturity.md) remain authoritative. Optional
 retrieval, model, semantic or solver work adds acceptance only when included in
 the migrated slice. Software parity does not itself establish a new scientific
-claim or institutional approval.
+claim or institutional approval. A13 two-domain validation, A19 package and
+platform acceptance, full A16 assurance and later runtime commissioning remain
+separate gates.

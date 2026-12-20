@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "record_kind": "public_safe_native_consumer_scope_and_outcome",
+  "observed_on": "2026-12-20",
+  "scope": "The registered read-only consumer check independently calculated from admitted inputs by a native implementation under a frozen complete-output comparison contract.",
+  "result": "The selected native consumer check passed frozen exact comparisons, complete-checkout caller and rollback qualification, independent review and ordinary protected receiving-main acceptance.",
+  "comparison_contract": {
+    "frozen_before_native_comparisons": true,
+    "complete_selected_supported_result_inventory": "exact raw serialized output, contractual ordering, identifiers, booleans, missingness and nested values",
+    "numeric_tolerance_widened": false,
+    "independent_changed_input_controls": "passed",
+    "stale_stored_output_rejection": "passed",
+    "historical_reference_unchanged": true
+  },
+  "caller_boundary": {
+    "explicit_native_route": "Dispatches before retained analytical derivation and fails visibly without fallback.",
+    "default_and_historical_routes": "Original default, build/seal and frozen reference routes remain supported.",
+    "scope_limit": "Only the selected supported check is qualified; broader methods and unsupported inputs retain separate acceptance."
+  },
+  "local_qualification": {
+    "native_computation_and_exact_comparison": "pass",
+    "serialization_and_input_change_controls": "pass",
+    "intended_failure_diagnoses_and_bounds": "pass",
+    "read_only_source_and_output_preservation": "pass",
+    "rollback_with_native_executable_unavailable": "pass",
+    "provider_and_dependency_binding": "verified",
+    "independent_source_review": "No unresolved material findings in the reviewed local scope.",
+    "caller_census_and_guard_receipt_binding": "verified for the selected materialization"
+  },
+  "temporary_relay": {
+    "candidate_state": "The received selected native check replaces the temporary relay; obsolete relay files and their active caller route are removed.",
+    "selected_caller_verification": "passed",
+    "complete_checkout_caller_verification": "passed",
+    "supported_predecessor_access_in_complete_checkout": "passed",
+    "retirement_accepted": true,
+    "external_or_hidden_dynamic_caller_absence_claim": false,
+    "was_separately_received_or_deployed": false
+  },
+  "upstream_qualification": {
+    "full_required_checkout_and_platform_checks": "passed",
+    "ordinary_protected_merge": "verified",
+    "receiving_main": "passed",
+    "current_and_retained_historical_checks": "passed",
+    "independent_receiving_review": "Accepted the exact selected native scope with no material findings.",
+    "identity_binding": "The reviewed candidate, measured tested source and protected receiving source are separately bound in the retained private evidence.",
+    "source_and_reference_preservation": "verified"
+  },
+  "historical_record": "conductor/reviews/2026-12-20-retained-consumer-reception.json",
+  "evidence_custody": "Exact restricted source, caller, protocol, dependency, command, failure, output, candidate and receiving identities and immutable receipts remain in authorized private custody. The integrator verified the independent final receiving acceptance before recording these cleared scope and outcomes. No private identities or raw results are included here.",
+  "acceptance": {
+    "A07_05": true,
+    "A07_06": true,
+    "A07_07": true,
+    "A07_08": true,
+    "whole_A07": true,
+    "broader_consumer_adoption": false,
+    "scientific_or_institutional_validation": false,
+    "release_or_deployment": false,
+    "scope_limit": "Completion applies to the registered independently receivable native check. Other methods, consumer domains, future migrations and recurring maintenance retain their own acceptance."
+  },
+  "reception_boundary": "The earlier public core receipt qualifies the public library. The earlier transport record and historical runtime receipts remain unchanged. This separate cleared record reports the independently accepted downstream native receiving outcome; it does not relabel the earlier public core as that downstream reception."
+}

@@ -6,7 +6,7 @@ Use the revision in [standards-lock.json](standards-lock.json), its [work-packag
 
 1. Observe main, open candidates, checks and ownership. Reuse a compatible candidate with one integrator and one writer per overlapping path.
 2. Read the selected track, requirements, recipes and applicable standard. Select ready milestones from dependencies.json and add conditional gates for features actually included.
-3. Narrow the real package reservation for the next phase. WP-A00 records the received planning candidate; WP-A16-ASSURANCE owns the explicitly requested preparatory harness scope. Future tracks acquire actual paths/branch/PR when work starts; the roadmap is not 23 competing writers or mandatory PRs.
+3. Narrow the real package reservation for the next phase. WP-A00 and WP-A16-ASSURANCE retain their received planning and preparatory-harness evidence. The existing WP-CORE-IMPLEMENTATION continues the expanded candidate in PR8 with its single writer and branch; historical core reception remains source-bound evidence within that active package. The [metadata coordination record](reviews/2026-12-20-core-metadata-coordination.json) records the current boundary. Future tracks acquire actual paths/branch/PR when work starts; the roadmap is not 23 competing writers or mandatory PRs.
 4. Separate local implementation from external enrollment/settings/commissioning, independent review and reception. A model does not own every action in a mixed external phase.
 
 ## Implement and verify

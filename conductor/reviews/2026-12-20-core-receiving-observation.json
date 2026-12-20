@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "scope": "Previously merged deterministic core; this record does not qualify subsequently added capabilities",
+  "source": {
+    "candidate": "d04e5a19600b5d42f4181e5c1573132a172ab9a9",
+    "receiving": "4ab26f80a05d21df46787f27cf74ebd2e4ede407",
+    "tree": "2bea55bab6ff152126a55db6350d22823f3ac4ff",
+    "pull_request": 6
+  },
+  "receiving_run": {
+    "id": 50567372586,
+    "url": "https://github.com/edithatogo/align/actions/runs/50567372586",
+    "conclusion": "success",
+    "assurance_job": 156031193504,
+    "python_submission_job": 156033059932,
+    "rust_submission_job": 156033060001
+  },
+  "artifact": {
+    "id": 17341707633,
+    "sha256": "64e512348abd2682da0299409f904fbfc1d12432db781c89bdea20ebdfbb2265",
+    "retained_canonical_receipt_sha256": "50e4514b5c216bd19ec32e3a95b69592ce606ee5408be9e592dd92d1d8035cbe",
+    "declared_artifact_hashes_independently_checked": 39,
+    "committed_source_files_independently_checked": 179
+  },
+  "verification": {
+    "checks": 31,
+    "result": "pass",
+    "native_all": {
+      "failed": 0,
+      "feature_set": "all",
+      "filtered": 0,
+      "ignored": 0,
+      "passed": 57,
+      "suites": {
+        "bridge_contracts": 8,
+        "consumer_contracts": 1,
+        "contracts": 10,
+        "coverage_contracts": 5,
+        "disposition_contracts": 7,
+        "evidence_contracts": 13,
+        "evidence_retraction": 6,
+        "graph_contracts": 6,
+        "parity": 1
+      }
+    },
+    "native_minimal": {
+      "failed": 0,
+      "feature_set": "minimal",
+      "filtered": 0,
+      "ignored": 0,
+      "passed": 49,
+      "suites": {
+        "bridge_contracts": 0,
+        "consumer_contracts": 1,
+        "contracts": 10,
+        "coverage_contracts": 5,
+        "disposition_contracts": 7,
+        "evidence_contracts": 13,
+        "evidence_retraction": 6,
+        "graph_contracts": 6,
+        "parity": 1
+      }
+    },
+    "rust_coverage": {
+      "line_coverage_percent": 94.38202247191012,
+      "lines_found": 1157,
+      "lines_hit": 1092,
+      "sources": [
+        "src/bridge.rs",
+        "src/contracts.rs",
+        "src/evidence.rs",
+        "src/graph.rs"
+      ]
+    },
+    "canonical_receipt_validation": {
+      "runtime": "CPython 3.15.3",
+      "mode": "offline_consistency_only",
+      "result": "pass",
+      "provenance_verified": false
+    }
+  },
+  "provider_boundary": {
+    "submission_jobs": "success",
+    "receiving_provider_processing": "not re-observed by this record",
+    "historical_candidate_processing": "separately retained in the original hosted qualification; not relabelled"
+  },
+  "acceptance": {
+    "merged_core_receiving_checks": true,
+    "expanded_capabilities": false,
+    "full_a16": false,
+    "actual_consumer_cutover": false,
+    "scientific_or_operating_maturity": false
+  }
+}

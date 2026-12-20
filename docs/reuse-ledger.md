@@ -1,7 +1,8 @@
 # Reuse ledger
 
-Reviewed 20 December 2026. This ledger records selected boundaries and the
-evidence needed to receive them. It does not replace the task authority in
+Reviewed 20 December 2026 after [public core reception](../conductor/reviews/2026-12-20-core-reception.json).
+This ledger records selected boundaries and their qualification or remaining
+receiving requirements. It does not replace the task authority in
 [A01](../conductor/tracks/A01-reuse-rights-and-baselines/plan.md), the
 [dependency graph](../conductor/dependencies.json), or execution receipts.
 
@@ -13,7 +14,7 @@ evidence needed to receive them. It does not replace the task authority in
 | JSON import/export | `serde` 1.0.230 and `serde_json` 1.0.157 | Use the established serializers; do not implement a JSON parser. | Bound input/output, reject invalid states, test round trips and record the actual locked versions in the receipt. |
 | Evidence disposition after Align validates its inputs | Shared [`evidence-gate`](https://github.com/edithatogo/repository-standards/tree/1fea75cea56f0a71a789c62422e32418aff5bcdb/crates/evidence-gate) | Reuse the existing kernel at the reviewed standards revision through its public API. Do not fork its policy. | Compare the complete Boolean contract and ordered reasons; test Align-specific source/scope validation independently. Return to the previous reviewed pin on a failed compatibility check. |
 | Independent disposition reference | Public [Python DM02 implementation](https://github.com/edithatogo/rcagent/blob/379669bbe71495bae9542cd4afa04dbd3edf7afc/tools/decision_model_contracts.py) | Retain as a separate reference for the common disposition contract. Its surrounding request, runtime and model framework is not an Align dependency. | Record which original function and revision actually ran. Import or execution failure remains unavailable; never substitute the Rust implementation as its own oracle. |
-| Existing mapping behavior | Retained operator-bound implementation, outside this repository | Wrap a narrow callable boundary before any port. Keep its code, identities, data and historical outputs in the authorized private environment. | A public synthetic bridge contract is separate from actual historical replay. See [migration](migration.md) and [rights](rights.md). |
+| Selected existing consumer check | Retained analytical reference and Align's existing source-integrity API, outside this repository | Implement the complete selected native calculation while preserving the original reference and default behavior. Keep source, identities, data and historical outputs in the authorized private environment. | Exact comparison, failure, preservation and rollback qualification passed. Complete-checkout caller verification, supported predecessor access and required checks passed; independent review accepted actual protected receiving for the registered slice. See [migration](migration.md), [cleared native-consumer status](../conductor/reviews/2026-12-20-native-consumer-status.json) and [rights](rights.md). |
 | Typed graph traversal and coverage | Standard ordered maps/sets and a bounded queue | Start with ordinary adjacency/incidence representations. Keep assertion type, direction and premises explicit. | Exhaustive small-graph examples and hand-computable denominator checks. Compare `petgraph` only when a real algorithm or workload makes it useful. |
 | Plan, ownership, receipts and maintenance | Pinned `repository-standards` implementations | Invoke canonical validators and controllers; do not create another orchestration system. | Verify producer identity and Align receiving behavior. Preserve the old reviewed pin and disabled runtime until its own commissioning is accepted. |
 
@@ -47,17 +48,23 @@ decision aid, not a perpetual version lock.
 
 ## Function-level reference boundary
 
-Read-only source inspection identified a small existing standard-library
-validation/reproduction boundary and larger graph/retrieval operations with
-their own environments. A public bridge must use only Align's neutral protocol.
-The operator-owned adapter translates that protocol to the retained callable;
-private executable paths, original function identities and source records do
-not enter a public fixture or receipt.
+The reuse inventory identified a bounded existing validation/reproduction
+boundary and broader methods with their own qualification requirements. The
+received selected native implementation calculates that complete supported check and reuses
+Align's existing source-integrity API. Its explicit consumer route runs before
+retained derivation and fails without fallback. Align's public process bridge
+continues to expose only the neutral reference protocol. Private executable
+paths, original function identities and source records do not enter a public
+fixture or receipt.
 
-The initial migration scope must name its exact function/caller, supported
-input subset, old and new revisions, output comparison and rollback in the
-private companion before claiming legacy parity. Synthetic fixtures establish
-the public contract; they are not a replacement historical corpus.
+Each selected migration scope names its exact function/caller, supported input
+subset, old and new revisions, output comparison and rollback in the private
+companion before comparisons. Synthetic fixtures establish the public contract;
+they are not a replacement historical corpus. The selected native comparison
+preserves exact output bytes, ordering, missingness and meaningful changed-input
+behavior. The original default and frozen analytical reference remain supported.
+The earlier transport qualification remains historical evidence; engineering
+parity does not grant scientific acceptance.
 
 ## Upstream changes
 
@@ -70,13 +77,24 @@ Receive its fix there, then update Align's immutable pin and rerun the consumer
 contract. Do not create a duplicate gate, extraction engine, scheduler or
 competing integration writer.
 
-## Acceptance still requiring observation
+## Accepted retirement and remaining boundaries
 
-- A real consumer's shadow comparison and rollback before a caller cutover.
-- Verification that no caller needs an adapter before retiring it.
-- Exact candidate, review and receiving evidence for each selected dependency.
+- The registered native consumer check passed complete-checkout qualification,
+  required upstream checks and independent protected receiving acceptance.
+- Complete-checkout evidence establishes required-caller migration and accessible
+  predecessor rollback. Obsolete temporary relay files and their active route are
+  removed from the received selected scope. That temporary route was never
+  separately received or deployed.
+- The original default, build/seal and frozen reference paths remain supported.
+- Broader methods, package consumers and platforms require their own exact
+  candidate, review and receiving evidence.
 
-The owner authorized the required private-source work on 20 December 2026. The selected function/caller companion and frozen original-runtime replay are now independently verified, with unchanged original and replay-copy bytes; see the [public-safe outcome](../conductor/reviews/2026-12-20-retained-reference-replay.json). Later releases and actual consumer migration retain their own evidence. Public fixtures do not substitute for those checks.
+The [cleared native-consumer status](../conductor/reviews/2026-12-20-native-consumer-status.json)
+records only the permitted generic scope and outcome. Restricted source,
+runtime, comparison and review details stay in their authorized environment.
+Public fixtures do not substitute for those checks. A07 is accepted only for the
+registered native check; the earlier public core and transport records retain
+their original source and scope.
 
 See [dependency admission](dependency-admission.md) for the selection record and
 [migration](migration.md) for discrepancy handling. These holds do not require
