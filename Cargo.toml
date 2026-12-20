@@ -22,7 +22,7 @@ semantic = ["dep:purrdf-core", "dep:purrdf-text", "dep:purrdf-shapes"]
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.157"
 sha2 = "0.11.3"
-evidence-gate = { git = "https://github.com/edithatogo/repository-standards.git", rev = "1fea75cea56f0a71a789c62422e32418aff5bcdb" }
+evidence-gate = { git = "https://github.com/edithatogo/repository-standards.git", rev = "15ec5996e45710bc0d22649b492fb1f7870cff93" }
 purrdf-core = { version = "=5.1.2", optional = true }
 purrdf-text = { version = "=5.1.2", optional = true }
 purrdf-shapes = { version = "=5.1.2", optional = true }

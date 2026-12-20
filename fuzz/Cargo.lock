@@ -91,7 +91,7 @@ dependencies = [
 [[package]]
 name = "evidence-gate"
 version = "0.1.0"
-source = "git+https://github.com/edithatogo/repository-standards.git?rev=1fea75cea56f0a71a789c62422e32418aff5bcdb#1fea75cea56f0a71a789c62422e32418aff5bcdb"
+source = "git+https://github.com/edithatogo/repository-standards.git?rev=15ec5996e45710bc0d22649b492fb1f7870cff93#15ec5996e45710bc0d22649b492fb1f7870cff93"
 
 [[package]]
 name = "find-msvc-tools"
