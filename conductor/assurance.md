@@ -2,6 +2,11 @@
 
 This harness qualifies Align's implemented control surface and deterministic Rust core. The core supplies versioned mapping contracts, evidence review, bounded graph/coverage and independent public retained-function parity. Historical private replay, real-consumer cutover and the remaining deep-assurance criteria are separate holds. Passing the implemented-scope harness does not close A16 or confer scientific authority.
 
+The [candidate evidence index](reviews/2026-12-20-a16-foundation.json) records
+actual hosted execution, downloaded artifact integrity, earlier failed
+attempts and independent review. A candidate result is distinct from the
+receiving-main acceptance recorded after ordinary integration.
+
 ## Reuse and source identities
 
 Align imports the command collector from

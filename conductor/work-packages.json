@@ -88,7 +88,7 @@
       ],
       "integrator": "maintainer",
       "branch": "feat/deterministic-core-20261220",
-      "pull_request": null,
+      "pull_request": 6,
       "acceptance": [
         "The existing foundation is reconciled with current GitHub observations; one integrator and exact-source native/plan/privacy/dependency evidence are retained.",
         "Versioned bounded contracts, source-linked review, deterministic graph and coverage, and an explicitly selected retained-process bridge have independent tests.",
@@ -185,13 +185,20 @@
           ]
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "kind": "execution",
+          "path": "conductor/reviews/2026-12-20-a16-foundation.json",
+          "sha256": "92696549446b252433289cc8efb3597a52a0e6a179617d4f36f8aaf76995de0c",
+          "source_sha": "cd2bf2d9aa893c6a5f0225a7e84a04806bc5e96b"
+        }
+      ],
       "exclusions": [
         "Private source identities, records, historical analyses and restricted receipts in public artifacts.",
         "Package publication, new credentials or paid services, repository visibility and donor retirement.",
         "Automatic scientific, clinical or institutional approval; unqualified controller activation.",
         "Other repositories remain with their existing work-package owner.",
-        "A16 full-track completion remains separate from the received public implementation surface; the existing candidate PR5 is the integration base."
+        "The A16 foundation was received through PR5; this continuing integration package owns PR6. Full-track A16 acceptance remains separate from its received implemented surface."
       ]
     }
   ]
