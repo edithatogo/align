@@ -75,7 +75,76 @@
     },
     {
       "id": "WP-A16-ASSURANCE",
-      "objective": "Extend the compatible A16 assurance candidate with the public deterministic core through A00, A01, A02, A03, A04 and A07. One integration reservation reuses the pinned collector. Historical private replay, real consumer cutover, provider processing and full A16 acceptance remain distinct until observed.",
+      "objective": "Receive the current implemented-surface deterministic assurance foundation requested by the user; preserve all missing domain/native/parity criteria and A16 prerequisites as required holds. This preparatory scope does not claim A16 readiness or completion.",
+      "status": "received",
+      "milestones": [
+        "A16"
+      ],
+      "integrator": "maintainer",
+      "branch": "conductor/a16-assurance",
+      "pull_request": 5,
+      "acceptance": [
+        "Run actual current-surface checks with source-bound canonical receipts and external bounded evidence.",
+        "Reject missing/empty/skipped suites, false canonical success, unpinned producers, source drift and missing outputs; preserve failed attempts.",
+        "Obtain independent read-only review, ordinary hosted execution and receiving evidence for the exact owned scope.",
+        "Keep A00/A02/A03 prerequisites and domain/parity/property/mutation/fuzz/LLVM criteria open; no release or scientific acceptance."
+      ],
+      "context": [
+        "AGENTS.md",
+        "conductor/assurance.md",
+        "conductor/requirements.md",
+        "conductor/design.md",
+        "conductor/acceptance-recipes.md",
+        "conductor/maturity.md",
+        "conductor/standards-applicability.md",
+        "conductor/standards-lock.json",
+        "conductor/workflow.md",
+        "conductor/tracks/A16-deterministic-assurance/plan.md"
+      ],
+      "writers": [
+        {
+          "owner": "integrator",
+          "paths": [
+            "scripts/",
+            "tests/",
+            "Makefile",
+            ".coveragerc",
+            ".github/workflows/",
+            "README.md",
+            "conductor/"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "execution",
+          "path": "conductor/reviews/2026-12-20-a16-foundation.json",
+          "sha256": "92696549446b252433289cc8efb3597a52a0e6a179617d4f36f8aaf76995de0c",
+          "source_sha": "cd2bf2d9aa893c6a5f0225a7e84a04806bc5e96b"
+        },
+        {
+          "kind": "acceptance",
+          "path": "conductor/reviews/2026-12-20-a16-reception.json",
+          "sha256": "5c7a3c26480aedd044d74de2f941721cbe431a12276ff01d27d13f7e679d74b1",
+          "source_sha": "d5c0f612b8151cc323e6fef57c5886d0260bb33a"
+        },
+        {
+          "kind": "receiving",
+          "path": "conductor/reviews/2026-12-20-a16-reception.json",
+          "sha256": "5c7a3c26480aedd044d74de2f941721cbe431a12276ff01d27d13f7e679d74b1",
+          "source_sha": "7c3cb90bec9845a913174ec3faac32f79c604d0b"
+        }
+      ],
+      "exclusions": [
+        "src/ and Cargo runtime dependencies; mapping engine and private RACMA inputs",
+        "publication, licensing choices, new credentials/spend or settings bypass",
+        "A16 completion until its domain/native/parity prerequisites and acceptance are received",
+        "other repositories and autonomous agent commissioning"
+      ]
+    },
+    {
+      "id": "WP-CORE-IMPLEMENTATION",
+      "objective": "Receive the deterministic core through A00, A01, A02, A03, A04 and A07. Reuse the received A16 foundation and its single pinned collector; historical replay, actual consumer migration, provider and receiving evidence remain individually qualified.",
       "status": "active",
       "milestones": [
         "A00",
@@ -83,8 +152,7 @@
         "A02",
         "A03",
         "A04",
-        "A07",
-        "A16"
+        "A07"
       ],
       "integrator": "maintainer",
       "branch": "feat/deterministic-core-20261220",
@@ -122,76 +190,55 @@
         {
           "owner": "integrator",
           "paths": [
-            "Cargo.toml",
-            "Cargo.lock",
-            "deny.toml",
-            "conductor/",
-            "README.md",
-            "src/graph.rs",
-            "src/bridge.rs",
-            "tests/graph_contracts.rs",
-            "tests/coverage_contracts.rs",
-            "tests/bridge_contracts.rs",
-            "tests/parity.rs",
-            "tests/consumer_contracts.rs",
-            "benches/",
-            "examples/retained_bridge.rs",
-            "docs/graph.md",
-            "docs/bridge.md",
-            "docs/core-delivery.md",
-            "tests/test_plan_contract.py",
+            ".coveragerc",
             ".github/bootstrap-source.sha256",
             ".github/community-bootstrap.json",
-            "scripts/check_plan.py"
-          ]
-        },
-        {
-          "owner": "core-contracts",
-          "paths": [
-            "src/contracts.rs",
-            "src/evidence.rs",
-            "src/lib.rs",
-            "tests/contracts.rs",
-            "tests/evidence_contracts.rs",
-            "tests/disposition_contracts.rs",
-            "tests/evidence_retraction.rs",
-            "tests/support/mod.rs",
-            "examples/documentary_map.rs",
-            "docs/contracts.md"
-          ]
-        },
-        {
-          "owner": "foundation-assurance",
-          "paths": [
-            "Makefile",
             ".github/workflows/ci.yml",
             ".github/workflows/coverage.yml",
-            "scripts/verify.py",
-            "tests/test_verification_harness.py",
-            "tests/test_plan_assurance.py",
-            ".coveragerc",
-            "scripts/native_assurance.py",
-            "tests/test_native_assurance.py"
-          ]
-        },
-        {
-          "owner": "reuse-review",
-          "paths": [
-            "docs/reuse-ledger.md",
-            "docs/migration.md",
+            "Cargo.lock",
+            "Cargo.toml",
+            "Makefile",
+            "README.md",
+            "benches/",
+            "conductor/",
+            "deny.toml",
+            "docs/bridge.md",
+            "docs/contracts.md",
+            "docs/core-delivery.md",
             "docs/dependency-admission.md",
+            "docs/graph.md",
+            "docs/migration.md",
+            "docs/reuse-ledger.md",
             "docs/rights.md",
-            "tests/fixtures/reference/"
+            "examples/documentary_map.rs",
+            "examples/retained_bridge.rs",
+            "scripts/check_plan.py",
+            "scripts/native_assurance.py",
+            "scripts/verify.py",
+            "src/bridge.rs",
+            "src/contracts.rs",
+            "src/evidence.rs",
+            "src/graph.rs",
+            "src/lib.rs",
+            "tests/bridge_contracts.rs",
+            "tests/consumer_contracts.rs",
+            "tests/contracts.rs",
+            "tests/coverage_contracts.rs",
+            "tests/disposition_contracts.rs",
+            "tests/evidence_contracts.rs",
+            "tests/evidence_retraction.rs",
+            "tests/fixtures/reference/",
+            "tests/graph_contracts.rs",
+            "tests/parity.rs",
+            "tests/support/mod.rs",
+            "tests/test_native_assurance.py",
+            "tests/test_plan_assurance.py",
+            "tests/test_plan_contract.py",
+            "tests/test_verification_harness.py"
           ]
         }
       ],
       "evidence": [
-        {
-          "kind": "execution",
-          "path": "conductor/reviews/2026-12-20-a16-foundation.json",
-          "sha256": "92696549446b252433289cc8efb3597a52a0e6a179617d4f36f8aaf76995de0c",
-          "source_sha": "cd2bf2d9aa893c6a5f0225a7e84a04806bc5e96b"
-        },
         {
           "kind": "execution",
           "path": "conductor/reviews/2026-12-20-core-hosted-qualification.json",
@@ -204,7 +251,7 @@
         "Package publication, new credentials or paid services, repository visibility and donor retirement.",
         "Automatic scientific, clinical or institutional approval; unqualified controller activation.",
         "Other repositories remain with their existing work-package owner.",
-        "The A16 foundation was received through PR5; this continuing integration package owns PR6. Full-track A16 acceptance remains separate from its received implemented surface."
+        "The A16 foundation package remains received and immutable. This package owns core PR6; full A16 acceptance remains with its separate authoritative plan."
       ]
     }
   ]

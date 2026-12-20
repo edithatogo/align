@@ -2,10 +2,17 @@
 
 This harness qualifies Align's implemented control surface and deterministic Rust core. The core supplies versioned mapping contracts, evidence review, bounded graph/coverage and independent public retained-function parity. Historical private replay, real-consumer cutover and the remaining deep-assurance criteria are separate holds. Passing the implemented-scope harness does not close A16 or confer scientific authority.
 
-The [candidate evidence index](reviews/2026-12-20-a16-foundation.json) records
-actual hosted execution, downloaded artifact integrity, earlier failed
-attempts and independent review. A candidate result is distinct from the
-receiving-main acceptance recorded after ordinary integration.
+The [foundation candidate index](reviews/2026-12-20-a16-foundation.json) preserves
+earlier hosted attempts and review history. The [foundation receiving evidence](reviews/2026-12-20-a16-reception.json)
+records ordinary integration at `7c3cb90bec9845a913174ec3faac32f79c604d0b`,
+all 18 deep checks, 101 tests without skips and verified artifact digests.
+WP-A16-ASSURANCE and A16.01/A16.03/A16.07 are received for that implemented
+surface; the remaining A16 tasks retain their own gates.
+
+Core PR6 is owned by the distinct active WP-CORE-IMPLEMENTATION package.
+Its [hosted core evidence](reviews/2026-12-20-core-hosted-qualification.json)
+qualifies actual domain/native checks and provider processing separately
+from the earlier source-free foundation and future receiving-core evidence.
 
 ## Reuse and source identities
 

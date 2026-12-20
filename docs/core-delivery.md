@@ -26,3 +26,7 @@ The [local qualification record](../conductor/reviews/2026-12-20-core-local-qual
 ## Hosted candidate evidence
 
 The [hosted evidence index](../conductor/reviews/2026-12-20-core-hosted-qualification.json) retains the original 29-check passing receipt, independently verified report artifacts and actual provider processing. The measured PR merge commit is distinct from the source head. The same native source passed 57 all-feature and 49 minimal-feature tests, with no failed, ignored or filtered cases. Rust coverage was 1,092/1,157 lines. Both Python and Rust reports reached the provider's processed state. Later candidates and receiving commits require their own checks.
+
+## Retained-reference baseline
+
+The selected authorized private frozen component passed its original-runtime check and retained callable, with complete unchanged source/replay-copy inventories. Its function/caller/licence and existing regression-test inventory were independently reviewed. The [public-safe record](../conductor/reviews/2026-12-20-retained-reference-replay.json) qualifies that bounded baseline. Native analytical equivalence, later historical releases, scientific validation and actual consumer reception remain distinct.

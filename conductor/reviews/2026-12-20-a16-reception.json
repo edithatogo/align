@@ -1,0 +1,1024 @@
+{
+  "record_kind": "observed_receiving_evidence_index",
+  "observed_on": "2026-12-20",
+  "repository": "edithatogo/align",
+  "scope": "Receive WP-A16-ASSURANCE for the implemented control surface at 7c3cb90; full A16 remains blocked.",
+  "accepted_source_head": "d5c0f612b8151cc323e6fef57c5886d0260bb33a",
+  "pr_tested_revision": "511a37ffc8516a77c8895c61ecaa0b19ab99d914",
+  "receiving_commit": "7c3cb90bec9845a913174ec3faac32f79c604d0b",
+  "tested_tree": "f3b989006343a4496c7c3dd0086f9bd5a615f65f",
+  "pull_request": 5,
+  "candidate_and_receiving_tree_equal": true,
+  "qualification": {
+    "python_tests": 101,
+    "python_skips": 0,
+    "test_duration_seconds": 7.91,
+    "receipt_checks": 18,
+    "lane": "deep",
+    "seeds": [
+      20261220,
+      20261221,
+      20261222
+    ],
+    "runtime": {
+      "machine": "x86_64",
+      "python": "3.15.3 (main, Dec  9 2026, 00:30:24) [GCC 13.3.0]",
+      "system": "Linux"
+    },
+    "rust": "1.100.1",
+    "cargo_deny": "0.22.2",
+    "native_scope": "Unchanged empty Rust bootstrap at the received source; no mapping/native behavior acceptance."
+  },
+  "observed_runs": [
+    {
+      "id": 50563718957,
+      "event": "pull_request",
+      "name": "CI",
+      "conclusion": "success",
+      "assurance_job": 156019854289,
+      "coverage_submission_job": 156020841487
+    },
+    {
+      "id": 50563718998,
+      "event": "pull_request",
+      "name": "Privacy and secrets",
+      "conclusion": "success"
+    },
+    {
+      "id": 50563718971,
+      "event": "pull_request",
+      "name": "Conductor plan",
+      "conclusion": "success"
+    },
+    {
+      "id": 50564141513,
+      "event": "push",
+      "name": "CI",
+      "conclusion": "success",
+      "assurance_job": 156021180601,
+      "coverage_submission_job": 156022174959
+    },
+    {
+      "id": 50564141547,
+      "event": "push",
+      "name": "Privacy and secrets",
+      "conclusion": "success"
+    },
+    {
+      "id": 50564141576,
+      "event": "push",
+      "name": "Conductor plan",
+      "conclusion": "success"
+    },
+    {
+      "id": 50564141829,
+      "event": "push",
+      "name": "Merge conflict reconciliation",
+      "conclusion": "success"
+    },
+    {
+      "id": 50564141498,
+      "event": "push",
+      "name": "Scorecard",
+      "conclusion": "success"
+    }
+  ],
+  "receiving_artifacts": [
+    {
+      "id": 17339764084,
+      "name": "align-assurance-50564141513-1",
+      "sha256": "f81f748e377eac3d2072f2c9aab3a1b8922509b99a27797fdbb7acaac2bc38a5",
+      "expires_at": "2026-12-27T01:21:34Z"
+    },
+    {
+      "id": 17340063178,
+      "name": "align-python-coverage-50564141513-1",
+      "sha256": "2a9ee8293c74e8f72cfa43fef02d0d0b583383598d050a5574d2e8188a04a01c",
+      "expires_at": "2026-12-27T01:21:36Z"
+    }
+  ],
+  "canonical_receipt_sha256": "3fe7f2ec73512177d8747e3b19f735b01746533576988f8e84af60d33fde8c66",
+  "canonical_receipt": {
+    "artifacts": [
+      {
+        "path": "source-inventory.json",
+        "sha256": "cca7d52db38fe7353a0c5da75131ea8519c6a51b87c5e567d8a982a5f03615e9"
+      },
+      {
+        "path": "00-plan-contracts.log",
+        "sha256": "5f43b14ff55846319666dd0144ea20c319c09a6239b6893e4a2e01a0ae23ec97"
+      },
+      {
+        "path": "01-python-test_plan_assurance.log",
+        "sha256": "5bd63b6452d511cbdf740847c5b78acd54882a969caba61198487927d03c4f10"
+      },
+      {
+        "path": "02-python-test_plan_contract.log",
+        "sha256": "9399b83dbdbb314f666fe86f262cd7ff0a267ffa4dd558d31b9960abe033399e"
+      },
+      {
+        "path": "03-python-test_plan_views.log",
+        "sha256": "4739db51b218c4230fddc1da82eb937306c43ab64d13d620d91e933124ea07a2"
+      },
+      {
+        "path": "04-python-test_verification_harness.log",
+        "sha256": "703ba33a311f137fd0bb06f4c6840c895651cb7b09b6a2c241bdfc78f538ef6e"
+      },
+      {
+        "path": "05-determinism-seed-20261221.log",
+        "sha256": "9a2d9eb4351c09643dae25a08e25d1c18e032bf8151b3c62b0c71f8222c583df"
+      },
+      {
+        "path": "06-determinism-seed-20261222.log",
+        "sha256": "dfad2b234557da29c4b6d1a8a07b2986171356e6cc44d883a440714a9c2dac71"
+      },
+      {
+        "path": "07-native-bootstrap-inventory.log",
+        "sha256": "f600b97fe6e93f7cc312d8db41149bff9d60d6d08a371ce4f0aa5cf58ea878cb"
+      },
+      {
+        "path": "08-native-toolchain.log",
+        "sha256": "940f6cdb109acbbfd92f19f62e12e02859869f1d57933f44196a313a823e784a"
+      },
+      {
+        "path": "09-native-format.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "10-native-clippy.log",
+        "sha256": "33178ff75601baffa71950099daa8f57d648c6a30f6851ef1c6445bb45cdb091"
+      },
+      {
+        "path": "11-native-bootstrap-test-build.log",
+        "sha256": "0d4a3db6c626583fe544e5bceb2a8712226aaf661ddb37f3d1788e16ade05723"
+      },
+      {
+        "path": "12-native-documentation.log",
+        "sha256": "c2d4c1f9e15d27217e43a1288d1be9b4c64283ce60b5c486112440ff4247b6b4"
+      },
+      {
+        "path": "13-dependency-toolchain.log",
+        "sha256": "3cd75b47c149922123edb570f05e4d92b87ca91e234e1fce94d8d966559a24cf"
+      },
+      {
+        "path": "14-dependency-policy.log",
+        "sha256": "e3f1d354e5e807343c04072295a650e61162ab34b5f473f20d960867746e9a66"
+      },
+      {
+        "path": "15-privacy-source.log",
+        "sha256": "3151e810a22ff9f56842ba1b1d9ad91a5a0d6aece1aa8235980707f087db1a02"
+      },
+      {
+        "path": "manifest.json",
+        "sha256": "c011879c048accad5abd27d91eb1c9d14c2ac2d9b94efa54f2a49e65f7e2e5d4"
+      }
+    ],
+    "checks": [
+      {
+        "evidence": "manifest.json",
+        "name": "source/committed-candidate",
+        "reason": "clean committed source",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 0.37713484999997604,
+        "evidence": "00-plan-contracts.log",
+        "name": "plan/contracts",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 1.1483780990000128,
+        "evidence": "01-python-test_plan_assurance.log",
+        "name": "python/test_plan_assurance",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 0.384046077000022,
+        "evidence": "02-python-test_plan_contract.log",
+        "name": "python/test_plan_contract",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 0.47224568400000067,
+        "evidence": "03-python-test_plan_views.log",
+        "name": "python/test_plan_views",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 4.990943138999995,
+        "evidence": "04-python-test_verification_harness.log",
+        "name": "python/test_verification_harness",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 1.1364681900000164,
+        "evidence": "05-determinism-seed-20261221.log",
+        "name": "determinism/seed-20261221",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 1.1404728030000229,
+        "evidence": "06-determinism-seed-20261222.log",
+        "name": "determinism/seed-20261222",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 0.1989712839999811,
+        "evidence": "07-native-bootstrap-inventory.log",
+        "name": "native/bootstrap-inventory",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 0.11025811500002192,
+        "evidence": "08-native-toolchain.log",
+        "name": "native/toolchain",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 0.026175579999971887,
+        "evidence": "09-native-format.log",
+        "name": "native/format",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 0.062439277999999376,
+        "evidence": "10-native-clippy.log",
+        "name": "native/clippy",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 0.07764140199998337,
+        "evidence": "11-native-bootstrap-test-build.log",
+        "name": "native/bootstrap-test-build",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 0.07325023700002475,
+        "evidence": "12-native-documentation.log",
+        "name": "native/documentation",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 0.10552354700001843,
+        "evidence": "13-dependency-toolchain.log",
+        "name": "dependency/toolchain",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 0.6174480079999967,
+        "evidence": "14-dependency-policy.log",
+        "name": "dependency/policy",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 3.121747634999963,
+        "evidence": "15-privacy-source.log",
+        "name": "privacy/source",
+        "result": "pass"
+      },
+      {
+        "name": "source/unchanged",
+        "reason": "source identity unchanged",
+        "result": "pass"
+      }
+    ],
+    "generated_at": "2026-12-20T01:21:10.166124+00:00",
+    "repository": "edithatogo/align",
+    "result": "pass",
+    "revision": "7c3cb90bec9845a913174ec3faac32f79c604d0b",
+    "schema_version": 1,
+    "seed": 20261220
+  },
+  "canonical_manifest_sha256": "c011879c048accad5abd27d91eb1c9d14c2ac2d9b94efa54f2a49e65f7e2e5d4",
+  "canonical_manifest": {
+    "a16_readiness": {
+      "scope": "Conductor readiness only; no independent scientific or release authority",
+      "status": "blocked",
+      "unfulfilled_tasks": [
+        "A16.01",
+        "A16.02",
+        "A16.03",
+        "A16.04",
+        "A16.05",
+        "A16.06",
+        "A16.07",
+        "A16.08",
+        "A16.09"
+      ],
+      "unreceived_prerequisites": [
+        "A00",
+        "A02",
+        "A03"
+      ]
+    },
+    "canonical_source_manifest": {
+      "path": "conductor/standards-source.sha256",
+      "sha256": "ab2b71a597056acb0a01b9b91c54b7ea70d42c618fae395d581b32b5cd83ce07"
+    },
+    "commands": [
+      {
+        "command": [
+          "/home/runner/work/_temp/align-assurance-python/bin/python",
+          "-I",
+          "-B",
+          "/home/runner/work/align/align/scripts/check_plan.py",
+          "--standards-root",
+          "/home/runner/work/align/align/.repo-tools/repository-standards"
+        ],
+        "dependencies": [],
+        "duration_seconds": 0.37713484999997604,
+        "environment": {
+          "ALIGN_ASSURANCE_SEED": "20261220",
+          "ALIGN_DONOR_ROOT": "/home/runner/work/align/align/.repo-tools/digitalequity",
+          "ALIGN_STANDARDS_ROOT": "/home/runner/work/align/align/.repo-tools/repository-standards",
+          "PYTHONDONTWRITEBYTECODE": "1"
+        },
+        "exit_code": 0,
+        "log_truncated": false,
+        "name": "plan/contracts",
+        "reason": null,
+        "timeout_seconds": 120
+      },
+      {
+        "command": [
+          "/home/runner/work/_temp/align-assurance-python/bin/python",
+          "-I",
+          "-B",
+          "-c",
+          "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+          "/home/runner/work/align/align",
+          "test_plan_assurance.py"
+        ],
+        "dependencies": [],
+        "duration_seconds": 1.1483780990000128,
+        "environment": {
+          "ALIGN_ASSURANCE_SEED": "20261220",
+          "ALIGN_DONOR_ROOT": "/home/runner/work/align/align/.repo-tools/digitalequity",
+          "ALIGN_STANDARDS_ROOT": "/home/runner/work/align/align/.repo-tools/repository-standards",
+          "PYTHONDONTWRITEBYTECODE": "1"
+        },
+        "exit_code": 0,
+        "log_truncated": false,
+        "name": "python/test_plan_assurance",
+        "reason": null,
+        "timeout_seconds": 180
+      },
+      {
+        "command": [
+          "/home/runner/work/_temp/align-assurance-python/bin/python",
+          "-I",
+          "-B",
+          "-c",
+          "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+          "/home/runner/work/align/align",
+          "test_plan_contract.py"
+        ],
+        "dependencies": [],
+        "duration_seconds": 0.384046077000022,
+        "environment": {
+          "ALIGN_ASSURANCE_SEED": "20261220",
+          "ALIGN_DONOR_ROOT": "/home/runner/work/align/align/.repo-tools/digitalequity",
+          "ALIGN_STANDARDS_ROOT": "/home/runner/work/align/align/.repo-tools/repository-standards",
+          "PYTHONDONTWRITEBYTECODE": "1"
+        },
+        "exit_code": 0,
+        "log_truncated": false,
+        "name": "python/test_plan_contract",
+        "reason": null,
+        "timeout_seconds": 180
+      },
+      {
+        "command": [
+          "/home/runner/work/_temp/align-assurance-python/bin/python",
+          "-I",
+          "-B",
+          "-c",
+          "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+          "/home/runner/work/align/align",
+          "test_plan_views.py"
+        ],
+        "dependencies": [],
+        "duration_seconds": 0.47224568400000067,
+        "environment": {
+          "ALIGN_ASSURANCE_SEED": "20261220",
+          "ALIGN_DONOR_ROOT": "/home/runner/work/align/align/.repo-tools/digitalequity",
+          "ALIGN_STANDARDS_ROOT": "/home/runner/work/align/align/.repo-tools/repository-standards",
+          "PYTHONDONTWRITEBYTECODE": "1"
+        },
+        "exit_code": 0,
+        "log_truncated": false,
+        "name": "python/test_plan_views",
+        "reason": null,
+        "timeout_seconds": 180
+      },
+      {
+        "command": [
+          "/home/runner/work/_temp/align-assurance-python/bin/python",
+          "-I",
+          "-B",
+          "-c",
+          "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+          "/home/runner/work/align/align",
+          "test_verification_harness.py"
+        ],
+        "dependencies": [],
+        "duration_seconds": 4.990943138999995,
+        "environment": {
+          "ALIGN_ASSURANCE_SEED": "20261220",
+          "ALIGN_DONOR_ROOT": "/home/runner/work/align/align/.repo-tools/digitalequity",
+          "ALIGN_STANDARDS_ROOT": "/home/runner/work/align/align/.repo-tools/repository-standards",
+          "PYTHONDONTWRITEBYTECODE": "1"
+        },
+        "exit_code": 0,
+        "log_truncated": false,
+        "name": "python/test_verification_harness",
+        "reason": null,
+        "timeout_seconds": 180
+      },
+      {
+        "command": [
+          "/home/runner/work/_temp/align-assurance-python/bin/python",
+          "-I",
+          "-B",
+          "-c",
+          "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+          "/home/runner/work/align/align",
+          "test_plan_assurance.py"
+        ],
+        "dependencies": [],
+        "duration_seconds": 1.1364681900000164,
+        "environment": {
+          "ALIGN_ASSURANCE_SEED": "20261221",
+          "ALIGN_DONOR_ROOT": "/home/runner/work/align/align/.repo-tools/digitalequity",
+          "ALIGN_STANDARDS_ROOT": "/home/runner/work/align/align/.repo-tools/repository-standards",
+          "PYTHONDONTWRITEBYTECODE": "1"
+        },
+        "exit_code": 0,
+        "log_truncated": false,
+        "name": "determinism/seed-20261221",
+        "reason": null,
+        "timeout_seconds": 180
+      },
+      {
+        "command": [
+          "/home/runner/work/_temp/align-assurance-python/bin/python",
+          "-I",
+          "-B",
+          "-c",
+          "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+          "/home/runner/work/align/align",
+          "test_plan_assurance.py"
+        ],
+        "dependencies": [],
+        "duration_seconds": 1.1404728030000229,
+        "environment": {
+          "ALIGN_ASSURANCE_SEED": "20261222",
+          "ALIGN_DONOR_ROOT": "/home/runner/work/align/align/.repo-tools/digitalequity",
+          "ALIGN_STANDARDS_ROOT": "/home/runner/work/align/align/.repo-tools/repository-standards",
+          "PYTHONDONTWRITEBYTECODE": "1"
+        },
+        "exit_code": 0,
+        "log_truncated": false,
+        "name": "determinism/seed-20261222",
+        "reason": null,
+        "timeout_seconds": 180
+      },
+      {
+        "command": [
+          "/home/runner/work/_temp/align-assurance-python/bin/python",
+          "-I",
+          "-B",
+          "/home/runner/work/align/align/scripts/verify.py",
+          "--check-bootstrap"
+        ],
+        "dependencies": [],
+        "duration_seconds": 0.1989712839999811,
+        "environment": {
+          "ALIGN_ASSURANCE_SEED": "20261220",
+          "ALIGN_DONOR_ROOT": "/home/runner/work/align/align/.repo-tools/digitalequity",
+          "ALIGN_STANDARDS_ROOT": "/home/runner/work/align/align/.repo-tools/repository-standards",
+          "PYTHONDONTWRITEBYTECODE": "1"
+        },
+        "exit_code": 0,
+        "log_truncated": false,
+        "name": "native/bootstrap-inventory",
+        "reason": null,
+        "timeout_seconds": 600
+      },
+      {
+        "command": [
+          "/home/runner/work/_temp/align-assurance-python/bin/python",
+          "-I",
+          "-B",
+          "-c",
+          "import subprocess, sys\nfor name in ('rustc', 'cargo'):\n    value = subprocess.check_output([name, '--version'], text=True).strip()\n    print(value)\n    if value.split()[1] != sys.argv[1]:\n        raise SystemExit('installed native toolchain differs from the exact pin')\n",
+          "1.100.1"
+        ],
+        "dependencies": [],
+        "duration_seconds": 0.11025811500002192,
+        "environment": {
+          "ALIGN_ASSURANCE_SEED": "20261220",
+          "ALIGN_DONOR_ROOT": "/home/runner/work/align/align/.repo-tools/digitalequity",
+          "ALIGN_STANDARDS_ROOT": "/home/runner/work/align/align/.repo-tools/repository-standards",
+          "CARGO_BUILD_JOBS": "2",
+          "CARGO_INCREMENTAL": "0",
+          "CARGO_NET_OFFLINE": "true",
+          "CARGO_TARGET_DIR": "/home/runner/work/_temp/align-assurance/cargo-target",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "RUSTDOCFLAGS": "-D warnings",
+          "RUSTUP_AUTO_INSTALL": "0",
+          "RUSTUP_TOOLCHAIN": "1.100.1"
+        },
+        "exit_code": 0,
+        "log_truncated": false,
+        "name": "native/toolchain",
+        "reason": null,
+        "timeout_seconds": 600
+      },
+      {
+        "command": [
+          "cargo",
+          "fmt",
+          "--all",
+          "--check"
+        ],
+        "dependencies": [
+          "native/bootstrap-inventory",
+          "native/toolchain"
+        ],
+        "duration_seconds": 0.026175579999971887,
+        "environment": {
+          "ALIGN_ASSURANCE_SEED": "20261220",
+          "ALIGN_DONOR_ROOT": "/home/runner/work/align/align/.repo-tools/digitalequity",
+          "ALIGN_STANDARDS_ROOT": "/home/runner/work/align/align/.repo-tools/repository-standards",
+          "CARGO_BUILD_JOBS": "2",
+          "CARGO_INCREMENTAL": "0",
+          "CARGO_NET_OFFLINE": "true",
+          "CARGO_TARGET_DIR": "/home/runner/work/_temp/align-assurance/cargo-target",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "RUSTDOCFLAGS": "-D warnings",
+          "RUSTUP_AUTO_INSTALL": "0",
+          "RUSTUP_TOOLCHAIN": "1.100.1"
+        },
+        "exit_code": 0,
+        "log_truncated": false,
+        "name": "native/format",
+        "reason": null,
+        "timeout_seconds": 600
+      },
+      {
+        "command": [
+          "cargo",
+          "clippy",
+          "--locked",
+          "--offline",
+          "--workspace",
+          "--all-targets",
+          "--all-features",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "dependencies": [
+          "native/bootstrap-inventory",
+          "native/toolchain"
+        ],
+        "duration_seconds": 0.062439277999999376,
+        "environment": {
+          "ALIGN_ASSURANCE_SEED": "20261220",
+          "ALIGN_DONOR_ROOT": "/home/runner/work/align/align/.repo-tools/digitalequity",
+          "ALIGN_STANDARDS_ROOT": "/home/runner/work/align/align/.repo-tools/repository-standards",
+          "CARGO_BUILD_JOBS": "2",
+          "CARGO_INCREMENTAL": "0",
+          "CARGO_NET_OFFLINE": "true",
+          "CARGO_TARGET_DIR": "/home/runner/work/_temp/align-assurance/cargo-target",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "RUSTDOCFLAGS": "-D warnings",
+          "RUSTUP_AUTO_INSTALL": "0",
+          "RUSTUP_TOOLCHAIN": "1.100.1"
+        },
+        "exit_code": 0,
+        "log_truncated": false,
+        "name": "native/clippy",
+        "reason": null,
+        "timeout_seconds": 600
+      },
+      {
+        "command": [
+          "cargo",
+          "test",
+          "--locked",
+          "--offline",
+          "--all-features"
+        ],
+        "dependencies": [
+          "native/bootstrap-inventory",
+          "native/toolchain"
+        ],
+        "duration_seconds": 0.07764140199998337,
+        "environment": {
+          "ALIGN_ASSURANCE_SEED": "20261220",
+          "ALIGN_DONOR_ROOT": "/home/runner/work/align/align/.repo-tools/digitalequity",
+          "ALIGN_STANDARDS_ROOT": "/home/runner/work/align/align/.repo-tools/repository-standards",
+          "CARGO_BUILD_JOBS": "2",
+          "CARGO_INCREMENTAL": "0",
+          "CARGO_NET_OFFLINE": "true",
+          "CARGO_TARGET_DIR": "/home/runner/work/_temp/align-assurance/cargo-target",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "RUSTDOCFLAGS": "-D warnings",
+          "RUSTUP_AUTO_INSTALL": "0",
+          "RUSTUP_TOOLCHAIN": "1.100.1"
+        },
+        "exit_code": 0,
+        "log_truncated": false,
+        "name": "native/bootstrap-test-build",
+        "reason": null,
+        "timeout_seconds": 600
+      },
+      {
+        "command": [
+          "cargo",
+          "doc",
+          "--locked",
+          "--offline",
+          "--no-deps"
+        ],
+        "dependencies": [
+          "native/bootstrap-inventory",
+          "native/toolchain"
+        ],
+        "duration_seconds": 0.07325023700002475,
+        "environment": {
+          "ALIGN_ASSURANCE_SEED": "20261220",
+          "ALIGN_DONOR_ROOT": "/home/runner/work/align/align/.repo-tools/digitalequity",
+          "ALIGN_STANDARDS_ROOT": "/home/runner/work/align/align/.repo-tools/repository-standards",
+          "CARGO_BUILD_JOBS": "2",
+          "CARGO_INCREMENTAL": "0",
+          "CARGO_NET_OFFLINE": "true",
+          "CARGO_TARGET_DIR": "/home/runner/work/_temp/align-assurance/cargo-target",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "RUSTDOCFLAGS": "-D warnings",
+          "RUSTUP_AUTO_INSTALL": "0",
+          "RUSTUP_TOOLCHAIN": "1.100.1"
+        },
+        "exit_code": 0,
+        "log_truncated": false,
+        "name": "native/documentation",
+        "reason": null,
+        "timeout_seconds": 600
+      },
+      {
+        "command": [
+          "/home/runner/work/_temp/align-assurance-python/bin/python",
+          "-I",
+          "-B",
+          "-c",
+          "import subprocess\nvalue = subprocess.check_output(['cargo', 'deny', '--version'], text=True).strip()\nprint(value)\nif value != 'cargo-deny 0.22.2':\n    raise SystemExit('cargo-deny differs from the admitted canonical action version')\n"
+        ],
+        "dependencies": [],
+        "duration_seconds": 0.10552354700001843,
+        "environment": {
+          "ALIGN_ASSURANCE_SEED": "20261220",
+          "ALIGN_DONOR_ROOT": "/home/runner/work/align/align/.repo-tools/digitalequity",
+          "ALIGN_STANDARDS_ROOT": "/home/runner/work/align/align/.repo-tools/repository-standards",
+          "CARGO_BUILD_JOBS": "2",
+          "CARGO_INCREMENTAL": "0",
+          "CARGO_TARGET_DIR": "/home/runner/work/_temp/align-assurance/cargo-target",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "RUSTDOCFLAGS": "-D warnings",
+          "RUSTUP_AUTO_INSTALL": "0",
+          "RUSTUP_TOOLCHAIN": "1.100.1"
+        },
+        "exit_code": 0,
+        "log_truncated": false,
+        "name": "dependency/toolchain",
+        "reason": null,
+        "timeout_seconds": 30
+      },
+      {
+        "command": [
+          "cargo",
+          "deny",
+          "--all-features",
+          "--locked",
+          "check"
+        ],
+        "dependencies": [
+          "native/toolchain",
+          "dependency/toolchain"
+        ],
+        "duration_seconds": 0.6174480079999967,
+        "environment": {
+          "ALIGN_ASSURANCE_SEED": "20261220",
+          "ALIGN_DONOR_ROOT": "/home/runner/work/align/align/.repo-tools/digitalequity",
+          "ALIGN_STANDARDS_ROOT": "/home/runner/work/align/align/.repo-tools/repository-standards",
+          "CARGO_BUILD_JOBS": "2",
+          "CARGO_INCREMENTAL": "0",
+          "CARGO_TARGET_DIR": "/home/runner/work/_temp/align-assurance/cargo-target",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "RUSTDOCFLAGS": "-D warnings",
+          "RUSTUP_AUTO_INSTALL": "0",
+          "RUSTUP_TOOLCHAIN": "1.100.1"
+        },
+        "exit_code": 0,
+        "log_truncated": false,
+        "name": "dependency/policy",
+        "reason": null,
+        "timeout_seconds": 300
+      },
+      {
+        "command": [
+          "/home/runner/work/_temp/align-privacy/venv/bin/python",
+          "-I",
+          "/home/runner/work/align/align/.repo-tools/repository-standards/scripts/privacy_guard.py",
+          "--root",
+          "/home/runner/work/align/align",
+          "--binary",
+          "/home/runner/work/_temp/align-privacy/bin/gitleaks",
+          "--mode",
+          "full",
+          "--profile",
+          "repository"
+        ],
+        "dependencies": [],
+        "duration_seconds": 3.121747634999963,
+        "environment": {
+          "ALIGN_ASSURANCE_SEED": "20261220",
+          "ALIGN_DONOR_ROOT": "/home/runner/work/align/align/.repo-tools/digitalequity",
+          "ALIGN_STANDARDS_ROOT": "/home/runner/work/align/align/.repo-tools/repository-standards",
+          "PYTHONDONTWRITEBYTECODE": "1"
+        },
+        "exit_code": 0,
+        "log_truncated": false,
+        "name": "privacy/source",
+        "reason": null,
+        "timeout_seconds": 1200
+      }
+    ],
+    "donor": {
+      "repository": "edithatogo/digitalequity",
+      "revision": "0abdd804f40105f76027c4324607b619c7006b44",
+      "sha256": "f86eca2f94909be153d823bff3926bfb9ad8a97a5aafa199b178ce1ed08ea918"
+    },
+    "environment_allowlist": [
+      "PATH",
+      "HOME",
+      "TMPDIR",
+      "TEMP",
+      "TMP",
+      "SYSTEMROOT",
+      "CARGO_HOME",
+      "RUSTUP_HOME"
+    ],
+    "lane": "deep",
+    "native_scope": "unchanged bootstrap only; zero behavior tests are not qualification",
+    "repository": "edithatogo/align",
+    "retention": {
+      "inputs": "public and synthetic only; inherited credentials excluded",
+      "log_bytes_per_command": 131072,
+      "retries": 0,
+      "upload_policy": "public-safe review required; do not upload native build directories"
+    },
+    "runtime": {
+      "machine": "x86_64",
+      "python": "3.15.3 (main, Dec  9 2026, 00:30:24) [GCC 13.3.0]",
+      "system": "Linux"
+    },
+    "seed": 20261220,
+    "selection": "full implemented test inventory; no diff selection",
+    "source_after": {
+      "dirty": false,
+      "head_tree": "f3b989006343a4496c7c3dd0086f9bd5a615f65f",
+      "index_sha256": "dd0f30d0fd632eb2c622489944dfdd1d0a636b75c95cb542bbe66a5ed19aafbb",
+      "inventoried_paths": 137,
+      "revision": "7c3cb90bec9845a913174ec3faac32f79c604d0b",
+      "scope": "tracked and nonignored untracked files; symlink bytes and gitlink identities; ignored research data and runtime excluded",
+      "status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "untracked_paths": 0,
+      "working_files_sha256": "8d78bc14f223f5e557583bc96ec641e654557eeecafc9ed31e6c05d9ab745e32"
+    },
+    "source_before": {
+      "dirty": false,
+      "head_tree": "f3b989006343a4496c7c3dd0086f9bd5a615f65f",
+      "index_sha256": "dd0f30d0fd632eb2c622489944dfdd1d0a636b75c95cb542bbe66a5ed19aafbb",
+      "inventoried_paths": 137,
+      "revision": "7c3cb90bec9845a913174ec3faac32f79c604d0b",
+      "scope": "tracked and nonignored untracked files; symlink bytes and gitlink identities; ignored research data and runtime excluded",
+      "status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "untracked_paths": 0,
+      "working_files_sha256": "8d78bc14f223f5e557583bc96ec641e654557eeecafc9ed31e6c05d9ab745e32"
+    },
+    "standards_revision": "d88303bf133e887c68a05602c462b5f8fd3f894e"
+  },
+  "receipt_consistency_validation": {
+    "command": [
+      "/home/runner/work/_temp/align-assurance-python/bin/python",
+      "-I",
+      "-B",
+      "/home/runner/work/align/align/.repo-tools/repository-standards/scripts/verify_receipt.py",
+      "/home/runner/work/_temp/align-assurance/verification.json",
+      "--sha256",
+      "3fe7f2ec73512177d8747e3b19f735b01746533576988f8e84af60d33fde8c66",
+      "--repository",
+      "edithatogo/align",
+      "--revision",
+      "7c3cb90bec9845a913174ec3faac32f79c604d0b",
+      "--not-before",
+      "2026-12-20T01:21:10.166124+00:00",
+      "--require-check",
+      "source/committed-candidate",
+      "--require-check",
+      "plan/contracts",
+      "--require-check",
+      "python/test_plan_assurance",
+      "--require-check",
+      "python/test_plan_contract",
+      "--require-check",
+      "python/test_plan_views",
+      "--require-check",
+      "python/test_verification_harness",
+      "--require-check",
+      "determinism/seed-20261221",
+      "--require-check",
+      "determinism/seed-20261222",
+      "--require-check",
+      "native/bootstrap-inventory",
+      "--require-check",
+      "native/toolchain",
+      "--require-check",
+      "native/format",
+      "--require-check",
+      "native/clippy",
+      "--require-check",
+      "native/bootstrap-test-build",
+      "--require-check",
+      "native/documentation",
+      "--require-check",
+      "dependency/toolchain",
+      "--require-check",
+      "dependency/policy",
+      "--require-check",
+      "privacy/source",
+      "--require-check",
+      "source/unchanged"
+    ],
+    "duration_seconds": 0.2249958379999839,
+    "exit_code": 0,
+    "log_truncated": false,
+    "observed": {
+      "check_count": 18,
+      "mode": "offline_consistency_only",
+      "provenance_verified": false,
+      "required_check_count": 18,
+      "result": "pass",
+      "write_authorized": false
+    },
+    "provenance_verified": false,
+    "reason": null,
+    "receipt_sha256": "3fe7f2ec73512177d8747e3b19f735b01746533576988f8e84af60d33fde8c66",
+    "valid": true
+  },
+  "artifact_integrity": "Both downloaded archive hashes and every canonical receipt artifact hash were verified against actual bytes. Embedded receipt and manifest retain source, actual argv, exits, durations, seeds and outcomes beyond seven-day artifact retention.",
+  "privacy_observations": [
+    {
+      "counts_by_rule": {},
+      "detected_finding_count": 2,
+      "finding_count": 0,
+      "findings": [],
+      "mode": "full_history",
+      "reviewed_nonsecret_count": 2,
+      "scanner": "gitleaks",
+      "status": "reviewed_nonsecret",
+      "summary_truncated": false
+    },
+    {
+      "advisory_findings": 1,
+      "blocking_findings": 0,
+      "coverage_complete": true,
+      "engine": "presidio",
+      "files_scanned": 137,
+      "files_selected": 137,
+      "findings": [
+        {
+          "count": 1,
+          "entity": "CREDIT_CARD",
+          "line": 155,
+          "path": "conductor/reviews/2026-12-20-a16-foundation.json",
+          "severity": "advisory"
+        }
+      ],
+      "findings_omitted": 0,
+      "limitations": [
+        "Names, addresses, clinical narratives and re-identification risk are not covered by this baseline.",
+        "Only selected Git text blobs are scanned; images, binary documents, LFS payloads and submodule contents are not scanned.",
+        "Repository checks do not inspect application runtime data or prevent upload before CI executes.",
+        "Detection is probabilistic; no findings is not a declaration that data is anonymous or safe to publish."
+      ],
+      "profile": "repository",
+      "reviewed_nonidentifier_count": 0,
+      "schema_version": 1,
+      "scope": "tracked",
+      "skipped": [],
+      "skipped_count": 0,
+      "skipped_counts_by_reason": {},
+      "skipped_omitted": 0,
+      "status": "advisory_findings"
+    }
+  ],
+  "privacy_advisory_review": "The one Presidio CREDIT_CARD advisory is the public command-duration number on line 155 of the earlier foundation receipt, not a card identifier. Blocking findings remain zero; probabilistic scan limitations are retained.",
+  "coverage_measurement": {
+    "branches_covered": 131,
+    "branches_valid": 176,
+    "coverage_bytes": 22875,
+    "coverage_sha256": "ee9860856652925bf3b05e4895c3ec89ba5093927387924948f9f965deee369e",
+    "file_count": 2,
+    "files": [
+      {
+        "branches_covered": 89,
+        "branches_valid": 98,
+        "git_blob_sha1": "a2fe6916ede0d74ac2cf9b4cf73bb8a39aff165f",
+        "lines_covered": 165,
+        "lines_valid": 173,
+        "path": "scripts/check_plan.py",
+        "sha256": "94cc24ad25ec200cbeae6dd3c99376395dae30519fb2ba3b4bf4bc82c4a101e1"
+      },
+      {
+        "branches_covered": 42,
+        "branches_valid": 78,
+        "git_blob_sha1": "94176f844d9bee74a4cd58a1158666413c2fe468",
+        "lines_covered": 175,
+        "lines_valid": 249,
+        "path": "scripts/verify.py",
+        "sha256": "971f2a55eaac07adcd2f58fa7e88be96170acf59349467632d325073f2bc6ae6"
+      }
+    ],
+    "lines_covered": 340,
+    "lines_valid": 422,
+    "provider_ingestion_verified": false,
+    "raw_report_sha256": "938be9b31acbedfb5fdd137810c09e9c5db7f57a36e4962745dfe9700231c6bc",
+    "schema_version": 1,
+    "scope": "Python policy source under scripts/ only",
+    "source_sha": "7c3cb90bec9845a913174ec3faac32f79c604d0b",
+    "status": "validated",
+    "tested_commit_tree_verified": true
+  },
+  "coverage_submission": {
+    "job": 156022174959,
+    "conclusion": "success",
+    "oidc": true,
+    "provider_processing_verified": false
+  },
+  "independent_review": {
+    "reviewer": "a16_standards_reuse",
+    "mode": "fresh read-only review; no Align implementation authorship",
+    "reviewed_source": "d5c0f612b8151cc323e6fef57c5886d0260bb33a",
+    "disposition": "approved after P2 repair",
+    "repair": "Capture git status in a separate assignment so a failed source query cannot be hidden by empty command-substitution output. Safe failure control observed old form exit 0 and repaired form exit 7. Current PR and receiving checks passed."
+  },
+  "producer_reception": {
+    "repository": "edithatogo/repository-standards",
+    "pull_request": 614,
+    "received_commit": "d88303bf133e887c68a05602c462b5f8fd3f894e",
+    "source_manifest_files": 23,
+    "bounded_scope": "Two exact historical public source-digest findings; no scanner/rule/runtime weakening."
+  },
+  "previous_attempts": "conductor/reviews/2026-12-20-a16-foundation.json",
+  "acceptance_after_observation": {
+    "work_package": "WP-A16-ASSURANCE",
+    "work_package_status": "received",
+    "accepted_tasks": [
+      "A16.01",
+      "A16.03",
+      "A16.07"
+    ],
+    "remaining_tasks": [
+      "A16.02",
+      "A16.04",
+      "A16.05",
+      "A16.06",
+      "A16.08",
+      "A16.09"
+    ],
+    "track_status": "blocked",
+    "unreceived_prerequisites": [
+      "A00",
+      "A02",
+      "A03"
+    ],
+    "note": "The embedded manifest truthfully records all nine open task markers before this controller reconciliation. Only the three implemented-surface criteria are fulfilled; whole-track independent review and reception remain open."
+  },
+  "parallel_work_boundary": {
+    "pull_request": 6,
+    "observed_source": "3da6471918b0ea64b54d334d77da4e227b8a2354",
+    "state_at_observation": "draft, separate owner",
+    "note": "The concurrent deterministic-core candidate contains proposed domain/native work; this record neither modifies nor accepts that candidate or its historical/private evidence."
+  },
+  "authority": {
+    "a16_complete": false,
+    "scientific_acceptance": false,
+    "clinical_acceptance": false,
+    "release_publication": false,
+    "agentic_commissioning": false,
+    "existing_racma_analyses_reexecuted_or_modified": false
+  }
+}

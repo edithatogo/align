@@ -10,7 +10,7 @@ Owner: the selected work-package integrator; implementation has one writer, inde
 
 ## Phase 1: Inventory and reference contract
 
-- [ ] **A01.01 — Inventory functions and their real callers.**
+- [x] **A01.01 — Inventory functions and their real callers.**
   Deliver: Create docs/reuse-ledger.md for public-neutral interfaces and a private companion for restricted source identities. Record owner, code revision, tests, licences and retain/wrap/extract/port/defer decisions.
   Verify: R11: trace every proposed extraction to a caller and useful behavior; frozen release copies remain historical oracles, not deletion candidates.
 
@@ -18,7 +18,7 @@ Owner: the selected work-package integrator; implementation has one writer, inde
   Deliver: Separate code, documents, taxonomies, labels, model assets and outputs; record permission and publication scope. Use synthetic substitutes where rights do not permit transfer.
   Verify: R05/R11: no private identity or text in public fixtures, logs, plans or source; unresolved rights block that asset only.
 
-- [ ] **A01.03 — Freeze the original analysis and environment.**
+- [x] **A01.03 — Freeze the original analysis and environment.**
   Deliver: Retain original inputs, lockfiles, methods, outputs and result manifests in their existing authorised location; build a hash inventory and capture runnable reference commands.
   Verify: R03: repeat the historical replay without changing its environment or bytes; missing runtime remains an explicit hold.
 
@@ -54,4 +54,4 @@ Every task uses the receipt contract in R10: exact source/candidate/receiving id
 
 The checked implementation tasks are supported by the [source-bound local core qualification](../../reviews/2026-12-20-core-local-qualification.json), [bounded guard mutation record](../../reviews/2026-12-20-core-mutation-sensitivity.json), and [reference workload record](../../reviews/2026-12-20-core-benchmark.json), together with the linked implementation contracts. These records identify the exact pre-integration core source; native source identities remain unchanged while the compatible A16 harness is integrated. Candidate/receiving tasks and any historical-private, provider or consumer criteria remain open until their own evidence is observed. Whole-track status and prerequisites remain in progress.
 
-A01.02 is resolved for reused public units, with restricted assets explicitly not transferred. A01.06 required no upstream correction: the unchanged public disposition provider matched all 256 retained-original cases. A01.01 remains open because a complete private function/caller companion is not yet materialized; A01.03 requires the separately authorized historical replay.
+A01.02 is resolved for reused public units, with restricted assets explicitly not transferred. A01.06 required no upstream correction: the unchanged public disposition provider matched all 256 retained-original cases. The selected private function/caller companion and original-runtime frozen baseline replay are now independently verified; see the [public-safe scope and outcome](../../reviews/2026-12-20-retained-reference-replay.json). Later releases, broader methods and actual consumer upstream reception retain their separate gates.

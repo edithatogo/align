@@ -72,13 +72,11 @@ competing integration writer.
 
 ## Acceptance still requiring observation
 
-- Historical reference replay under its qualified environment and permissions.
 - A real consumer's shadow comparison and rollback before a caller cutover.
 - Verification that no caller needs an adapter before retiring it.
 - Exact candidate, review and receiving evidence for each selected dependency.
 
-The owner authorized the required private-source work on 20 December 2026. Historical replay still requires actual execution and comparison evidence; authorization alone is not acceptance. Completing the public gate-reference replay or synthetic API
-checks does not close A01.03, A07.03 or the consumer cutover requirements.
+The owner authorized the required private-source work on 20 December 2026. The selected function/caller companion and frozen original-runtime replay are now independently verified, with unchanged original and replay-copy bytes; see the [public-safe outcome](../conductor/reviews/2026-12-20-retained-reference-replay.json). Later releases and actual consumer migration retain their own evidence. Public fixtures do not substitute for those checks.
 
 See [dependency admission](dependency-admission.md) for the selection record and
 [migration](migration.md) for discrepancy handling. These holds do not require

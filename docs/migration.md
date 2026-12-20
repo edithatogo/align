@@ -84,9 +84,7 @@ and outcome; it must not disclose private identities or restricted result data.
 Missing environment, source permission, input or comparison evidence is a held
 task, not successful A01.03/A07.03 acceptance.
 
-Private-source work was explicitly authorized on 20 December 2026. Historical analysis and real-consumer shadow/rollback remain execution gates until their recorded outcomes are received. Public function-level disposition replay and synthetic bridge
-checks are delivered separately and do not establish whole-track A01 or A07
-completion.
+Private-source work was explicitly authorized on 20 December 2026. The selected frozen reference has now passed its original-runtime replay with unchanged source and replay-copy inventories and independent review; see the [public-safe outcome](../conductor/reviews/2026-12-20-retained-reference-replay.json). Paired consumer shadow/rollback, later releases and upstream reception retain their separate receipts. Public function-level disposition replay and synthetic bridge checks do not establish whole-track A01 or A07 completion.
 
 ## Discrepancies and impact
 

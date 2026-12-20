@@ -2,12 +2,12 @@
   "schema_version": 1,
   "enabled": false,
   "repository": "edithatogo/align",
-  "track_id": "A16-deterministic-assurance",
+  "track_id": "A00-bootstrap-and-estate-admission",
   "unit": "phase",
   "phase": null,
   "package_manifest": "conductor/work-packages.json",
   "dependency_graph": "conductor/dependencies.json",
-  "package_id": "WP-A16-ASSURANCE",
+  "package_id": "WP-CORE-IMPLEMENTATION",
   "checks": [
     {
       "id": "assurance",

@@ -1,6 +1,6 @@
 # Conductor tracks
 
-A00–A15 retain their existing capability identities. A16–A22 expand hardening and operational maturity. A16 has an implemented-surface assurance candidate; required domain/native acceptance remains blocked. Source authoring is not native, scientific or operating acceptance. The earlier 112-task draft is retained in Git history at `695b331fbdf484585d7652dd9b0390cca66de7a1`; this revision refines unchecked task IDs and does not import completed evidence.
+A00–A15 retain their existing capability identities. A16–A22 expand hardening and operational maturity. A16 has a received implemented-surface assurance foundation (A16.01, A16.03, A16.07); required domain/native acceptance remains blocked. Source authoring is not native, scientific or operating acceptance. The earlier 112-task draft is retained in Git history at `695b331fbdf484585d7652dd9b0390cca66de7a1`; this revision refines unchecked task IDs and does not import completed evidence.
 
 Read [maturity](maturity.md), [acceptance recipes](acceptance-recipes.md), [standards applicability](standards-applicability.md), [requirements](requirements.md) and [workflow](workflow.md). The DAG is the sole milestone readiness record; task checkboxes are authoritative in each plan. Only actual work packages reserve paths.
 

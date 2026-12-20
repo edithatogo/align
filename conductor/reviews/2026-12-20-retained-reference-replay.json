@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "scope": "Selected authorized frozen reference and its proposed check-only reuse boundary",
+  "result": "pass",
+  "execution": {
+    "original_qualified_runtime": true,
+    "original_documented_check": "pass",
+    "retained_generation_and_validation": "pass",
+    "complete_source_and_replay_copy_inventories": "verified",
+    "original_and_replay_copy_bytes_unchanged": true
+  },
+  "reuse_inventory": {
+    "selected_functions_and_actual_callers": "verified",
+    "code_revision_and_licence": "verified",
+    "existing_test_and_workflow_callers": "inventoried without claiming their execution",
+    "retained_and_deferred_boundaries": "recorded"
+  },
+  "independent_review": {
+    "result": "pass",
+    "procedure": "A separate read-only reviewer verified actual runtime/source pins, the zero-exit original check, executed original callable, artifact hashes, complete unchanged inventories, and selected functions/callers and licence against the retained source."
+  },
+  "evidence_custody": "Exact restricted identities, commands, inventories, results and raw receipts remain in the authorized private evidence store and its saved checkpoint. This record contains only public-safe scope and outcome.",
+  "acceptance": {
+    "selected_frozen_baseline_reproducibility": true,
+    "selected_function_caller_inventory": true,
+    "later_historical_releases": false,
+    "native_analytical_equivalence": false,
+    "consumer_upstream_reception": false,
+    "scientific_or_institutional_validation": false
+  },
+  "limitations": [
+    "The original reference remains immutable and supported.",
+    "The result does not establish native analytical equivalence or validate original research conclusions.",
+    "The actual consumer shadow/rollback, full repository qualification, upstream reception and any later adapter retirement require separate evidence."
+  ]
+}
