@@ -10,33 +10,33 @@ Owner: the selected work-package integrator; implementation has one writer, inde
 
 ## Phase 1: Local foundation
 
-- [ ] **A00.01 — Reconcile the real candidate and scope.**
+- [x] **A00.01 — Reconcile the real candidate and scope.**
   Deliver: Record current main/head, PR 1, owned paths, public repository identity, present failures and source applicability in the candidate review; preserve this compatible branch.
   Verify: R00: central manifest validation accepts one integrator and the actual branch; no overlapping active reservation.
 
-- [ ] **A00.02 — Complete canonical Conductor context.**
+- [x] **A00.02 — Complete canonical Conductor context.**
   Deliver: Provide product, product-guidelines, tech-stack, requirements, design, workflow and each track index/spec/metadata/plan; validate the DAG and cross-references.
   Verify: R00: every declared context exists, all track IDs resolve, and the canonical cycle can produce a plan without executing a model.
 
-- [ ] **A00.03 — Pin and reconcile the standards baseline.**
+- [x] **A00.03 — Pin and reconcile the standards baseline.**
   Deliver: Record the reviewed standards revision and exact shared validator identities in conductor/standards-lock.json; compare current managed files and preserve local additions.
   Verify: R00: altered producer bytes fail validation; the public plan records configured, verified and uncommissioned controls separately.
 
-- [ ] **A00.04 — Provide the initial native and plan checks.**
+- [x] **A00.04 — Provide the initial native and plan checks.**
   Deliver: Make make verify invoke verification of the plan plus locked format/lint/tests/docs. Keep source-free Rust coverage explicitly inapplicable behind an exact-source bootstrap guard.
   Verify: R00/R01: real exits pass on the stated toolchain; adding executable source without replacing the coverage guard fails, never creates a fake coverage percentage.
 
-- [ ] **A00.05 — Apply unpublished-source dependency policy.**
+- [x] **A00.05 — Apply unpublished-source dependency policy.**
   Deliver: Verify publish=false in every authored manifest, retain transitive advisory/license/source checks, and use the canonical unpublished-private licence rule. Record licence choice as an unresolved distribution decision.
   Verify: R05: dependency policy passes for the unpublished package; removal of publish=false cannot silently retain an authored-source exemption.
 
 ## Phase 2: Verification and adoption handoff
 
-- [ ] **A00.06 — Observe actual receiving jobs.**
+- [x] **A00.06 — Observe actual receiving jobs.**
   Deliver: Collect plan/native/dependency/privacy run and job results at the candidate SHA; distinguish PR merge-ref measurements from head measurements.
   Verify: R10: failures and skips are retained. An empty suite is bootstrap evidence only, never core functionality evidence.
 
-- [ ] **A00.07 — Open the canonical enrollment boundary.**
+- [x] **A00.07 — Open the canonical enrollment boundary.**
   Deliver: Maintain repository-standards issue 565 with registry and cumulative-profile scope, actual Align repository ID, ownership and blocked observations; assign execution to A18.
   Verify: R09: the central work item names profile generation, observed workflow IDs, provider processing and commissioning. Complete enrollment is not a foundation prerequisite.
 
@@ -53,3 +53,13 @@ Owner: the selected work-package integrator; implementation has one writer, inde
 ## Evidence and stop conditions
 
 Every task uses the receipt contract in R10: exact source/candidate/receiving identities, actual argv or bounded observation procedure, timestamps, toolchain, inputs/configuration/seed, raw-output digests, pass/fail/skip/unknown and reviewer disposition. Keep private evidence in its authorised store with public-safe references. Unmet required criteria stay unchecked. Conditional research can be explicitly deferred; an unavailable required capability cannot be marked complete.
+
+## Recorded implementation evidence — 20 December 2026
+
+The checked implementation tasks are supported by the [source-bound local core qualification](../../reviews/2026-12-20-core-local-qualification.json), [bounded guard mutation record](../../reviews/2026-12-20-core-mutation-sensitivity.json), and [reference workload record](../../reviews/2026-12-20-core-benchmark.json), together with the linked implementation contracts. These records identify the exact pre-integration core source; native source identities remain unchanged while the compatible A16 harness is integrated. Candidate/receiving tasks and any historical-private, provider or consumer criteria remain open until their own evidence is observed. Whole-track status and prerequisites remain in progress.
+
+A00.07 records the already-open [canonical enrollment boundary](https://github.com/edithatogo/repository-standards/issues/565); completion of enrollment, settings and controller commissioning belongs to A18. A00.04 removes the empty-source guard because real native tests and LLVM measurement now exist. Actual hosted dependency/privacy jobs and ordinary protected reception remain required.
+
+## Hosted qualification — 20 December 2026
+
+The [source-bound hosted evidence](../../reviews/2026-12-20-core-hosted-qualification.json) records the tested merge commit, complete suite inventories, unpublished-source dependency policy, privacy checks, retained LLVM/Python reports, and separately observed provider processing. The [control observation](../../reviews/2026-12-20-core-control-observation.json) records the real candidate and required-check enforcement. These observations support the checked execution tasks; exact final review and receiving tasks remain open until recorded.

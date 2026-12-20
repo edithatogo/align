@@ -1,7 +1,7 @@
 {
   "track_id": "A07-migration-and-parity",
   "type": "feature",
-  "status": "new",
+  "status": "in_progress",
   "created_at": "2026-12-18T00:00:00Z",
   "updated_at": "2026-12-18T00:00:00Z",
   "description": "Incremental migration and analytical parity"

@@ -2,8 +2,8 @@
 """Align's bounded plan for the existing, pinned digital-equity collector.
 
 This adapter imports the owner's collector; it does not copy or relicense it.
-Dependencies are provisioned separately. A successful implemented-scope run is
-not acceptance of missing mapping behavior, native coverage, or the A16 track.
+Dependencies are provisioned separately. Native contracts and measurements use
+the same collector; a successful run does not itself accept the A16 track.
 """
 
 from __future__ import annotations
@@ -27,6 +27,9 @@ ROOT = Path(__file__).resolve().parents[1]
 _PLAN_SPEC = importlib.util.spec_from_file_location("align_plan_sources", ROOT / "scripts/check_plan.py")
 PLAN_CONTRACTS = importlib.util.module_from_spec(_PLAN_SPEC)
 _PLAN_SPEC.loader.exec_module(PLAN_CONTRACTS)
+_NATIVE_SPEC = importlib.util.spec_from_file_location("align_native_evidence", ROOT / "scripts/native_assurance.py")
+NATIVE_EVIDENCE = importlib.util.module_from_spec(_NATIVE_SPEC)
+_NATIVE_SPEC.loader.exec_module(NATIVE_EVIDENCE)
 REPOSITORY = "edithatogo/align"
 DONOR_REVISION = "0abdd804f40105f76027c4324607b619c7006b44"
 DONOR_SHA256 = "f86eca2f94909be153d823bff3926bfb9ad8a97a5aafa199b178ce1ed08ea918"
@@ -36,8 +39,10 @@ CANONICAL_FILES = {
 }
 PRIVACY_REQUIRED = PLAN_CONTRACTS.REQUIRED_STANDARDS_SOURCES
 SEED = 20261220
+CANONICAL_PYTHON = "3.15.3"
 MINIMUM_SUITES = (
     "test_plan_contract.py", "test_plan_assurance.py", "test_plan_views.py", "test_verification_harness.py",
+    "test_native_assurance.py",
 )
 ENVIRONMENT_ALLOWLIST = (
     "PATH", "HOME", "TMPDIR", "TEMP", "TMP", "SYSTEMROOT", "CARGO_HOME", "RUSTUP_HOME",
@@ -100,33 +105,6 @@ def limited_environment():
         os.environ.update(previous)
 
 
-def check_bootstrap(root: Path) -> None:
-    """Retain the empty-Rust guard until real native qualification replaces it."""
-    listed = subprocess.check_output(("git", "ls-files", "--cached", "--others", "--exclude-standard", "-z", "--", "*.rs"),
-                                     cwd=root, timeout=15)
-    rust_files = {name.decode() for name in listed.split(b"\0") if name}
-    # Cargo can discover these native sources even when an ignore rule hides
-    # them. Producer checkouts under .repo-tools are outside this package.
-    for folder in ("src", "tests", "examples", "benches"):
-        rust_files.update(str(path.relative_to(root)) for path in (root / folder).rglob("*.rs"))
-    if (root / "build.rs").exists():
-        rust_files.add("build.rs")
-    rust_files = sorted(rust_files)
-    if rust_files != ["src/lib.rs"]:
-        raise ValueError("new Rust sources require native suites and coverage qualification")
-    entries = (root / ".github/bootstrap-source.sha256").read_text().splitlines()
-    expected_files = {"Cargo.toml", "Cargo.lock", "src/lib.rs"}
-    seen = set()
-    for line in entries:
-        expected, relative = line.split(None, 1)
-        if relative in seen or relative not in expected_files or not re.fullmatch(r"[0-9a-f]{64}", expected):
-            raise ValueError("invalid bootstrap source inventory")
-        pinned_file(root, relative, expected)
-        seen.add(relative)
-    if seen != expected_files:
-        raise ValueError("incomplete bootstrap source inventory")
-
-
 def build_plan(collector, root: Path, output: Path, standards: Path, donor: Path,
                lane: str, seed: int, privacy_python: str | None, gitleaks: str | None):
     """Select the complete implemented surface; there is no empty/diff shortcut."""
@@ -135,14 +113,19 @@ def build_plan(collector, root: Path, output: Path, standards: Path, donor: Path
     environment = (("PYTHONDONTWRITEBYTECODE", "1"),
                    ("ALIGN_ASSURANCE_SEED", str(seed)), ("ALIGN_DONOR_ROOT", str(donor)),
                    ("ALIGN_STANDARDS_ROOT", str(standards)))
-    checks = [Check("plan/contracts", (*python, str(root / "scripts/check_plan.py"),
+    python_version_code = "import platform, sys; print(platform.python_version()); sys.exit(0 if platform.python_version() == sys.argv[1] else 'Python differs from the qualified exact version')"
+    checks = [Check("python/toolchain", (*python, "-c", python_version_code, CANONICAL_PYTHON),
+                    environment=environment, timeout_seconds=30),
+              Check("plan/contracts", (*python, str(root / "scripts/check_plan.py"),
                     "--standards-root", str(standards)),
+                    dependencies=("python/toolchain",),
                     inputs=("scripts/check_plan.py", "conductor/standards-lock.json"),
                     environment=environment, timeout_seconds=120)]
     suites = sorted({*MINIMUM_SUITES, *(path.name for path in (root / "tests").glob("test_*.py"))})
     for filename in suites:
         checks.append(Check("python/" + Path(filename).stem,
                             (*python, "-c", collector.TEST_RUNNER, str(root), filename),
+                            dependencies=("python/toolchain",),
                             inputs=("tests/" + filename,), environment=environment,
                             timeout_seconds=180))
     if lane == "deep":
@@ -151,6 +134,7 @@ def build_plan(collector, root: Path, output: Path, standards: Path, donor: Path
                                        for key, value in environment)
             checks.append(Check("determinism/seed-" + str(repeat_seed),
                                 (*python, "-c", collector.TEST_RUNNER, str(root), "test_plan_assurance.py"),
+                                dependencies=("python/toolchain",),
                                 inputs=("tests/test_plan_assurance.py",),
                                 environment=repeat_environment, timeout_seconds=180))
     if lane != "control":
@@ -160,7 +144,8 @@ def build_plan(collector, root: Path, output: Path, standards: Path, donor: Path
         native_env = (*environment, ("RUSTUP_TOOLCHAIN", pin), ("RUSTUP_AUTO_INSTALL", "0"),
                       ("CARGO_TARGET_DIR", str(output / "cargo-target")),
                       ("CARGO_BUILD_JOBS", "2"), ("CARGO_INCREMENTAL", "0"),
-                      ("CARGO_NET_OFFLINE", "true"), ("RUSTDOCFLAGS", "-D warnings"))
+                      ("CARGO_NET_OFFLINE", "true"), ("CARGO_TERM_COLOR", "never"),
+                      ("RUSTDOCFLAGS", "-D warnings"))
         toolchain_code = """import subprocess, sys
 for name in ('rustc', 'cargo'):
     value = subprocess.check_output([name, '--version'], text=True).strip()
@@ -168,22 +153,68 @@ for name in ('rustc', 'cargo'):
     if value.split()[1] != sys.argv[1]:
         raise SystemExit('installed native toolchain differs from the exact pin')
 """
-        checks.extend([
-            Check("native/bootstrap-inventory", (*python, str(root / "scripts/verify.py"), "--check-bootstrap"),
-                  inputs=(".github/bootstrap-source.sha256", "src/lib.rs", "Cargo.toml", "Cargo.lock"), environment=environment),
-            Check("native/toolchain", (*python, "-c", toolchain_code, pin),
-                  inputs=("rust-toolchain.toml",), environment=native_env),
-        ])
+        checks.append(Check("native/toolchain", (*python, "-c", toolchain_code, pin),
+                            dependencies=("python/toolchain",),
+                            inputs=("rust-toolchain.toml",), environment=native_env))
+
+        def native_check(name, command, *, dependencies=("native/toolchain",), inputs=(), outputs=()):
+            # This log convention belongs to the byte-pinned collector and is
+            # checked by the adapter tests; commands are never executed here.
+            logfile = f"{len(checks):02d}-" + re.sub(r"[^A-Za-z0-9_.-]", "-", name) + ".log"
+            checks.append(Check(name, tuple(command), dependencies=dependencies,
+                                inputs=tuple(inputs), outputs=tuple(outputs),
+                                environment=native_env, timeout_seconds=900))
+            return output / logfile
+
+        def native_result(name, mode, logfile, dependency, *, minimal=False):
+            destination = name.replace("/", "-") + ".json"
+            arguments = (*python, str(root / "scripts/native_assurance.py"), mode,
+                         "--input", str(logfile), "--output", str(output / destination))
+            dependencies = (dependency,)
+            if mode == "rust-tests":
+                arguments += ("--inventory", str(output / "native-suite-inventory.json"))
+                dependencies += ("native/suite-inventory",)
+            if minimal:
+                arguments += ("--minimal",)
+            native_check(name, arguments, dependencies=dependencies,
+                         inputs=("scripts/native_assurance.py",), outputs=(destination,))
+
         for name, args in (
             ("format", ("fmt", "--all", "--check")),
             ("clippy", ("clippy", "--locked", "--offline", "--workspace", "--all-targets", "--all-features", "--", "-D", "warnings")),
-            ("bootstrap-test-build", ("test", "--locked", "--offline", "--all-features")),
             ("documentation", ("doc", "--locked", "--offline", "--no-deps")),
         ):
-            checks.append(Check("native/" + name, ("cargo", *args),
-                                dependencies=("native/bootstrap-inventory", "native/toolchain"),
-                                inputs=("Cargo.toml", "Cargo.lock", "src/lib.rs"),
-                                environment=native_env, timeout_seconds=600))
+            native_check("native/" + name, ("cargo", *args), inputs=("Cargo.toml", "Cargo.lock", "src/lib.rs"))
+        inventory_command = ["cargo", "test", "--locked", "--offline", "--all-features"]
+        for suite in NATIVE_EVIDENCE.REQUIRED_SUITES:
+            inventory_command.extend(("--test", suite))
+        inventory_log = native_check("native/suite-list", (*inventory_command, "--", "--list"),
+                                     inputs=tuple("tests/" + name + ".rs" for name in NATIVE_EVIDENCE.REQUIRED_SUITES))
+        native_result("native/suite-inventory", "inventory", inventory_log, "native/suite-list")
+        for feature_set, feature_argument in (("all", "--all-features"), ("minimal", "--no-default-features")):
+            name = "native/tests-" + feature_set
+            logfile = native_check(name, ("cargo", "test", "--locked", "--offline", feature_argument),
+                                    dependencies=("native/suite-inventory",))
+            native_result("native/results-" + feature_set, "rust-tests", logfile, name,
+                          minimal=feature_set == "minimal")
+        native_check("reference/oracle", (*python, str(root / "tests/fixtures/reference/generate_dm02_reference.py"), "--check"),
+                     inputs=("tests/fixtures/reference/generate_dm02_reference.py",))
+        reference_log = native_check("reference/bridge", (*python, "-m", "unittest", "discover", "-s",
+                                       "tests/fixtures/reference", "-p", "test_dm02_bridge.py", "-v"),
+                                     inputs=("tests/fixtures/reference/test_dm02_bridge.py",))
+        native_result("reference/bridge-results", "python-tests", reference_log, "reference/bridge")
+        coverage_version_code = "import subprocess; value = subprocess.check_output(['cargo', 'llvm-cov', '--version'], text=True).strip(); print(value); raise SystemExit(0 if value == 'cargo-llvm-cov 0.8.7' else 'unreviewed coverage tool')"
+        native_check("coverage/toolchain", (*python, "-c", coverage_version_code))
+        coverage_log = native_check("coverage/rust", ("cargo", "llvm-cov", "--locked", "--offline", "--workspace", "--all-features",
+                                      "--lcov", "--output-path", str(output / "rust-raw-lcov.info")),
+                                    dependencies=("coverage/toolchain", "native/results-all", "native/results-minimal"),
+                                    outputs=("rust-raw-lcov.info",))
+        native_result("coverage/rust-tests", "rust-tests", coverage_log, "coverage/rust")
+        native_check("coverage/normalize", (*python, str(root / "scripts/native_assurance.py"), "coverage",
+                      "--input", str(output / "rust-raw-lcov.info"), "--root", str(root),
+                      "--output", str(output / "rust-coverage-inventory.json"), "--normalized", str(output / "rust-lcov.info")),
+                     dependencies=("coverage/rust-tests",), inputs=("scripts/native_assurance.py",),
+                     outputs=("rust-lcov.info", "rust-coverage-inventory.json"))
         dependency_env = tuple(pair for pair in native_env if pair[0] != "CARGO_NET_OFFLINE")
         deny_version_code = """import subprocess
 value = subprocess.check_output(['cargo', 'deny', '--version'], text=True).strip()
@@ -200,6 +231,7 @@ if value != 'cargo-deny 0.22.2':
         checks.append(Check("privacy/source", (privacy_python or "align-unprovisioned-privacy-python", "-I",
                             str(standards / "scripts/privacy_guard.py"), "--root", str(root), "--binary",
                             gitleaks or "align-unprovisioned-gitleaks", "--mode", "full", "--profile", "repository"),
+                            dependencies=("python/toolchain",),
                             environment=environment, timeout_seconds=1200))
     return checks
 
@@ -330,7 +362,8 @@ def verify(collector, root: Path, output: Path, standards: Path, donor: Path,
     outcome = "fail" if any(row["result"] == "fail" for row in records) else "partial" if any(row["result"] == "skip" for row in records) else "pass"
     manifest = {"repository": REPOSITORY, "lane": lane, "source_before": before, "source_after": after,
                 "commands": commands, "seed": seed, "selection": "full implemented test inventory; no diff selection",
-                "a16_readiness": readiness, "native_scope": "unchanged bootstrap only; zero behavior tests are not qualification",
+                "a16_readiness": readiness,
+                "native_scope": "not selected in control lane" if lane == "control" else "all-feature and minimal Rust contracts, retained reference and measured LLVM coverage",
                 "donor": {"repository": "edithatogo/digitalequity", "revision": DONOR_REVISION, "sha256": DONOR_SHA256},
                 "canonical_source_manifest": source_manifest_identity,
                 "standards_revision": standards_revision,
@@ -365,13 +398,8 @@ def main() -> int:
     parser.add_argument("--privacy-python", default=os.environ.get("ALIGN_PRIVACY_PYTHON"))
     parser.add_argument("--gitleaks", default=os.environ.get("ALIGN_GITLEAKS"))
     parser.add_argument("--require-a16", action="store_true")
-    parser.add_argument("--check-bootstrap", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
     try:
-        if args.check_bootstrap:
-            check_bootstrap(ROOT)
-            print("unchanged empty-Rust bootstrap; native behavior remains unimplemented")
-            return 0
         if args.standards_root is None or args.donor_root is None:
             raise ValueError("--standards-root and --donor-root are required")
         if not 0 <= args.seed < 2 ** 32 - 2:

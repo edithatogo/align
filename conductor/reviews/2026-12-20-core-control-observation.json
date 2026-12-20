@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "scope": "Read-only observation of Align candidate and receiving-branch controls",
+  "observed_on": "2026-12-20",
+  "repository": "edithatogo/align",
+  "main": "7c3cb90bec9845a913174ec3faac32f79c604d0b",
+  "candidate": {
+    "pull_request": 6,
+    "head": "3da6471918b0ea64b54d334d77da4e227b8a2354",
+    "tested_merge": "57dc6c45b809f40b83d991b8486c3c19f28e2249",
+    "base": "main",
+    "owned_package": "WP-A16-ASSURANCE",
+    "single_active_integration_reservation": true
+  },
+  "protected": true,
+  "required_status_checks": {
+    "enforcement_level": "everyone",
+    "checks": [
+      {
+        "context": "Deterministic assurance",
+        "app_id": 15368
+      },
+      {
+        "context": "plan",
+        "app_id": 15368
+      },
+      {
+        "context": "privacy-and-secrets",
+        "app_id": 15368
+      }
+    ]
+  },
+  "runs": [
+    {
+      "id": 50564342144,
+      "name": "CI",
+      "conclusion": "success"
+    },
+    {
+      "id": 50564342174,
+      "name": "Privacy and secrets",
+      "conclusion": "success"
+    },
+    {
+      "id": 50564342148,
+      "name": "Conductor plan",
+      "conclusion": "success"
+    }
+  ],
+  "observation_sources": [
+    "https://api.github.com/repos/edithatogo/align/branches/main",
+    "https://api.github.com/repos/edithatogo/align/pulls/6",
+    "https://api.github.com/repos/edithatogo/align/actions/runs?head_sha=3da6471918b0ea64b54d334d77da4e227b8a2354&per_page=10"
+  ],
+  "limitations": [
+    "Additional administrative protection attributes were not readable through the connected integration (HTTP403).",
+    "This snapshot is not receiving-main evidence for the deterministic core.",
+    "No protection was weakened, bypassed or represented as accepted from a local configuration alone."
+  ]
+}

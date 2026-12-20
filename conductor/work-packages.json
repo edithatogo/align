@@ -141,6 +141,118 @@
         "A16 completion until its domain/native/parity prerequisites and acceptance are received",
         "other repositories and autonomous agent commissioning"
       ]
+    },
+    {
+      "id": "WP-CORE-IMPLEMENTATION",
+      "objective": "Receive the deterministic core through A00, A01, A02, A03, A04 and A07. Reuse the received A16 foundation and its single pinned collector; historical replay, actual consumer migration, provider and receiving evidence remain individually qualified.",
+      "status": "active",
+      "milestones": [
+        "A00",
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A07"
+      ],
+      "integrator": "maintainer",
+      "branch": "feat/deterministic-core-20261220",
+      "pull_request": 6,
+      "acceptance": [
+        "The existing foundation is reconciled with current GitHub observations; one integrator and exact-source native/plan/privacy/dependency evidence are retained.",
+        "Versioned bounded contracts, source-linked review, deterministic graph and coverage, and an explicitly selected retained-process bridge have independent tests.",
+        "Public provider parity and rollback are measured; restricted historical replay and actual downstream cutover remain separately held if unavailable.",
+        "Receiving-main acceptance and external controls are recorded only after actual review, integration and observation."
+      ],
+      "context": [
+        "AGENTS.md",
+        "conductor/index.md",
+        "conductor/product.md",
+        "conductor/product-guidelines.md",
+        "conductor/tech-stack.md",
+        "conductor/requirements.md",
+        "conductor/design.md",
+        "conductor/dependencies-review.md",
+        "conductor/standards-applicability.md",
+        "conductor/acceptance-recipes.md",
+        "conductor/maturity.md",
+        "conductor/workflow.md",
+        "conductor/standards-lock.json",
+        "conductor/tracks/A00-bootstrap-and-estate-admission/plan.md",
+        "conductor/tracks/A01-reuse-rights-and-baselines/plan.md",
+        "conductor/tracks/A02-contracts-and-incremental-bridge/plan.md",
+        "conductor/tracks/A03-evidence-and-adjudication/plan.md",
+        "conductor/tracks/A04-graph-and-deterministic-analytics/plan.md",
+        "conductor/tracks/A07-migration-and-parity/plan.md",
+        "conductor/assurance.md",
+        "conductor/tracks/A16-deterministic-assurance/plan.md"
+      ],
+      "writers": [
+        {
+          "owner": "integrator",
+          "paths": [
+            ".coveragerc",
+            ".github/bootstrap-source.sha256",
+            ".github/community-bootstrap.json",
+            ".github/workflows/ci.yml",
+            ".github/workflows/coverage.yml",
+            "Cargo.lock",
+            "Cargo.toml",
+            "Makefile",
+            "README.md",
+            "benches/",
+            "conductor/",
+            "deny.toml",
+            "docs/bridge.md",
+            "docs/contracts.md",
+            "docs/core-delivery.md",
+            "docs/dependency-admission.md",
+            "docs/graph.md",
+            "docs/migration.md",
+            "docs/reuse-ledger.md",
+            "docs/rights.md",
+            "examples/documentary_map.rs",
+            "examples/retained_bridge.rs",
+            "scripts/check_plan.py",
+            "scripts/native_assurance.py",
+            "scripts/verify.py",
+            "src/bridge.rs",
+            "src/contracts.rs",
+            "src/evidence.rs",
+            "src/graph.rs",
+            "src/lib.rs",
+            "tests/bridge_contracts.rs",
+            "tests/consumer_contracts.rs",
+            "tests/contracts.rs",
+            "tests/coverage_contracts.rs",
+            "tests/disposition_contracts.rs",
+            "tests/evidence_contracts.rs",
+            "tests/evidence_retraction.rs",
+            "tests/fixtures/reference/",
+            "tests/graph_contracts.rs",
+            "tests/parity.rs",
+            "tests/support/mod.rs",
+            "tests/test_native_assurance.py",
+            "tests/test_plan_assurance.py",
+            "tests/test_plan_contract.py",
+            "tests/test_verification_harness.py"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "execution",
+          "path": "conductor/reviews/2026-12-20-core-hosted-qualification.json",
+          "sha256": "437d1e8c2decf28a8232809530bf9860b852d02e4c84ead41552a4a3f29afc36",
+          "source_sha": "9e0ef6107085e561ce6984076d1dcd9ba8c9e005"
+        }
+      ],
+      "exclusions": [
+        "Private source identities, records, historical analyses and restricted receipts in public artifacts.",
+        "Package publication, new credentials or paid services, repository visibility and donor retirement.",
+        "Automatic scientific, clinical or institutional approval; unqualified controller activation.",
+        "Other repositories remain with their existing work-package owner.",
+        "The A16 foundation package remains received and immutable. This package owns core PR6; full A16 acceptance remains with its separate authoritative plan."
+      ]
     }
   ]
 }

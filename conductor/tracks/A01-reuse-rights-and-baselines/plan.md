@@ -10,29 +10,29 @@ Owner: the selected work-package integrator; implementation has one writer, inde
 
 ## Phase 1: Inventory and reference contract
 
-- [ ] **A01.01 — Inventory functions and their real callers.**
+- [x] **A01.01 — Inventory functions and their real callers.**
   Deliver: Create docs/reuse-ledger.md for public-neutral interfaces and a private companion for restricted source identities. Record owner, code revision, tests, licences and retain/wrap/extract/port/defer decisions.
   Verify: R11: trace every proposed extraction to a caller and useful behavior; frozen release copies remain historical oracles, not deletion candidates.
 
-- [ ] **A01.02 — Resolve rights for each reused unit.**
+- [x] **A01.02 — Resolve rights for each reused unit.**
   Deliver: Separate code, documents, taxonomies, labels, model assets and outputs; record permission and publication scope. Use synthetic substitutes where rights do not permit transfer.
   Verify: R05/R11: no private identity or text in public fixtures, logs, plans or source; unresolved rights block that asset only.
 
-- [ ] **A01.03 — Freeze the original analysis and environment.**
+- [x] **A01.03 — Freeze the original analysis and environment.**
   Deliver: Retain original inputs, lockfiles, methods, outputs and result manifests in their existing authorised location; build a hash inventory and capture runnable reference commands.
   Verify: R03: repeat the historical replay without changing its environment or bytes; missing runtime remains an explicit hold.
 
 ## Phase 2: Reusable baseline and upstream handoff
 
-- [ ] **A01.04 — Construct small public reference fixtures.**
+- [x] **A01.04 — Construct small public reference fixtures.**
   Deliver: Add tests/fixtures/reference covering direction, partial matches, no match, unknown, conflict, zero denominators, multiple premises and source editions; document which expectations are independent.
   Verify: R02(reference_contracts): known-positive and known-negative cases pass; no synthetic or agent-only labels are described as an independent gold standard.
 
-- [ ] **A01.05 — Choose the cheapest reusable boundary.**
+- [x] **A01.05 — Choose the cheapest reusable boundary.**
   Deliver: Retain a qualified executable or library adapter initially; compare extraction against duplication by caller count, feature cost and compatibility. Record why each Rust port is necessary.
   Verify: R11: every new generic helper has an existing-code/library comparison and owner; no unsupported production claim for a preview provider.
 
-- [ ] **A01.06 — Route reusable defects upstream.**
+- [x] **A01.06 — Route reusable defects upstream.**
   Deliver: Attach a minimal reproducible fixture and acceptance to the existing owning repo/track; pin its received revision only after its own tests and Align receiving checks.
   Verify: R10/R11: no second integrator or new parallel issue when an existing compatible candidate owns the change.
 
@@ -49,3 +49,9 @@ Owner: the selected work-package integrator; implementation has one writer, inde
 ## Evidence and stop conditions
 
 Every task uses the receipt contract in R10: exact source/candidate/receiving identities, actual argv or bounded observation procedure, timestamps, toolchain, inputs/configuration/seed, raw-output digests, pass/fail/skip/unknown and reviewer disposition. Keep private evidence in its authorised store with public-safe references. Unmet required criteria stay unchecked. Conditional research can be explicitly deferred; an unavailable required capability cannot be marked complete.
+
+## Recorded implementation evidence — 20 December 2026
+
+The checked implementation tasks are supported by the [source-bound local core qualification](../../reviews/2026-12-20-core-local-qualification.json), [bounded guard mutation record](../../reviews/2026-12-20-core-mutation-sensitivity.json), and [reference workload record](../../reviews/2026-12-20-core-benchmark.json), together with the linked implementation contracts. These records identify the exact pre-integration core source; native source identities remain unchanged while the compatible A16 harness is integrated. Candidate/receiving tasks and any historical-private, provider or consumer criteria remain open until their own evidence is observed. Whole-track status and prerequisites remain in progress.
+
+A01.02 is resolved for reused public units, with restricted assets explicitly not transferred. A01.06 required no upstream correction: the unchanged public disposition provider matched all 256 retained-original cases. The selected private function/caller companion and original-runtime frozen baseline replay are now independently verified; see the [public-safe scope and outcome](../../reviews/2026-12-20-retained-reference-replay.json). Later releases, broader methods and actual consumer upstream reception retain their separate gates.

@@ -10,29 +10,29 @@ Owner: the selected work-package integrator; implementation has one writer, inde
 
 ## Phase 1: Evidence semantics
 
-- [ ] **A03.01 — Specify evidence before gate flags.**
+- [x] **A03.01 — Specify evidence before gate flags.**
   Deliver: Define source/span integrity, applicable edition, claim scope, trusted reviewer identity, uncertainty and calibration applicability. Inspect shared evidence-gate semantics first.
   Verify: R02(evidence_contracts): unverifiable evidence cannot be turned into trusted gate flags; a digest alone establishes no claim truth.
 
-- [ ] **A03.02 — Specify state transitions and review ownership.**
+- [x] **A03.02 — Specify state transitions and review ownership.**
   Deliver: Separate proposal, needs-review, abstention, reviewed documentary assertion, withdrawal and supersession; record who/what supplied each decision.
   Verify: R02(disposition_contracts): a model, retrieval score or imported graph path cannot authorize scientific, institutional, publication or repository actions.
 
 ## Phase 2: Reuse and implementation
 
-- [ ] **A03.03 — Integrate the shared disposition kernel.**
+- [x] **A03.03 — Integrate the shared disposition kernel.**
   Deliver: Use a pinned existing evidence-gate adapter where meanings match; retain its exhaustive truth table and explanations. Resolve its unpublished distribution boundary in A19.
   Verify: R02(disposition_contracts): compare all 256 input combinations and ordered reason semantics with the pinned provider; Align-specific validation has independent negatives.
 
-- [ ] **A03.04 — Bind assertions to their actual premises.**
+- [x] **A03.04 — Bind assertions to their actual premises.**
   Deliver: Store alternative evidence sets, contradiction/ambiguity and assertion-to-span links; expose why a mapping is partial or unresolved.
   Verify: R02(evidence_contracts): swapped actors, wrong editions, unsupported premises and misleading citations remain unresolved or rejected.
 
-- [ ] **A03.05 — Implement invalidation and replay.**
+- [x] **A03.05 — Implement invalidation and replay.**
   Deliver: Invalidate affected decisions after source, method, configuration or model changes; retain previous immutable decisions and require new review.
   Verify: R02(evidence_retraction): deletion, stale evidence, reordered alternatives and repeated replay have the declared deterministic outcome.
 
-- [ ] **A03.06 — Qualify explanation and failure behavior.**
+- [x] **A03.06 — Qualify explanation and failure behavior.**
   Deliver: Exercise multi-cause failures, veto precedence, unknown state and bounded errors with redacted diagnostics.
   Verify: R04/R05: critical veto paths have positive/negative controls and mutation sensitivity; diagnostic output contains no raw restricted source.
 
@@ -49,3 +49,9 @@ Owner: the selected work-package integrator; implementation has one writer, inde
 ## Evidence and stop conditions
 
 Every task uses the receipt contract in R10: exact source/candidate/receiving identities, actual argv or bounded observation procedure, timestamps, toolchain, inputs/configuration/seed, raw-output digests, pass/fail/skip/unknown and reviewer disposition. Keep private evidence in its authorised store with public-safe references. Unmet required criteria stay unchecked. Conditional research can be explicitly deferred; an unavailable required capability cannot be marked complete.
+
+## Recorded implementation evidence — 20 December 2026
+
+The checked implementation tasks are supported by the [source-bound local core qualification](../../reviews/2026-12-20-core-local-qualification.json), [bounded guard mutation record](../../reviews/2026-12-20-core-mutation-sensitivity.json), and [reference workload record](../../reviews/2026-12-20-core-benchmark.json), together with the linked implementation contracts. These records identify the exact pre-integration core source; native source identities remain unchanged while the compatible A16 harness is integrated. Candidate/receiving tasks and any historical-private, provider or consumer criteria remain open until their own evidence is observed. Whole-track status and prerequisites remain in progress.
+
+A03.06 is limited to the eight predeclared guard faults, all detected at runtime after successful compilation. It is not a global mutation score or full A16 fuzz/mutation qualification.

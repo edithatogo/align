@@ -10,29 +10,29 @@ Owner: the selected work-package integrator; implementation has one writer, inde
 
 ## Phase 1: Contract design
 
-- [ ] **A02.01 — Define the smallest domain-neutral model.**
+- [x] **A02.01 — Define the smallest domain-neutral model.**
   Deliver: Specify versioned framework, edition, requirement, evidence span, proposed correspondence and review decision in docs/contracts.md; reuse suitable existing contract types.
   Verify: R02(contracts): round-trip tests cover IDs, direction, N:M premises, applicability, uncertainty, source revision and rights.
 
-- [ ] **A02.02 — Define compatibility and invalid states.**
+- [x] **A02.02 — Define compatibility and invalid states.**
   Deliver: Specify missing/unknown/not-applicable/negative distinctions, stable errors, string/number bounds, schema versions and deterministic ordering.
   Verify: R02(contracts): malformed/duplicate IDs, unknown schema versions, invalid spans and non-finite numbers fail visibly without guessing.
 
 ## Phase 2: Implementation and migration boundary
 
-- [ ] **A02.03 — Implement a minimal Rust facade.**
+- [x] **A02.03 — Implement a minimal Rust facade.**
   Deliver: Add only selected serde/serde_json/thiserror dependencies when the contract needs them; expose borrowed or owned types deliberately and keep a single crate until a real boundary warrants more.
   Verify: R01/R02(contracts): minimal default build has no inference, Python, database or network dependency.
 
-- [ ] **A02.04 — Wrap the existing callable implementation.**
+- [x] **A02.04 — Wrap the existing callable implementation.**
   Deliver: Implement the retained bridge with explicit protocol/version, bounded input/output, timeout, cancellation and typed failure. Keep private executables and paths outside public distribution.
   Verify: R02(bridge_contracts): missing runtime, bad output, truncated data and timeout do not fall back to apparently successful empty mappings.
 
-- [ ] **A02.05 — Add a small consumer example.**
+- [x] **A02.05 — Add a small consumer example.**
   Deliver: Provide examples/documentary_map.rs using only synthetic fixtures; show proposed versus reviewed records and the receipt references.
   Verify: R01/R08: example builds and docs execute against the public API without live services.
 
-- [ ] **A02.06 — Replace bootstrap-only coverage handling.**
+- [x] **A02.06 — Replace bootstrap-only coverage handling.**
   Deliver: When the first executable Rust function lands, remove the exact-source empty guard and connect locked LLVM measurement, retained report and separate OIDC processing via the existing canonical consumer pattern.
   Verify: R04/R06: nonzero source/line inventory and actual tests are observed; no bootstrap exemption survives executable source.
 
@@ -49,3 +49,11 @@ Owner: the selected work-package integrator; implementation has one writer, inde
 ## Evidence and stop conditions
 
 Every task uses the receipt contract in R10: exact source/candidate/receiving identities, actual argv or bounded observation procedure, timestamps, toolchain, inputs/configuration/seed, raw-output digests, pass/fail/skip/unknown and reviewer disposition. Keep private evidence in its authorised store with public-safe references. Unmet required criteria stay unchecked. Conditional research can be explicitly deferred; an unavailable required capability cannot be marked complete.
+
+## Recorded implementation evidence — 20 December 2026
+
+The checked implementation tasks are supported by the [source-bound local core qualification](../../reviews/2026-12-20-core-local-qualification.json), [bounded guard mutation record](../../reviews/2026-12-20-core-mutation-sensitivity.json), and [reference workload record](../../reviews/2026-12-20-core-benchmark.json), together with the linked implementation contracts. These records identify the exact pre-integration core source; native source identities remain unchanged while the compatible A16 harness is integrated. Candidate/receiving tasks and any historical-private, provider or consumer criteria remain open until their own evidence is observed. Whole-track status and prerequisites remain in progress.
+
+## Hosted qualification — 20 December 2026
+
+The [source-bound hosted evidence](../../reviews/2026-12-20-core-hosted-qualification.json) records the tested merge commit, complete suite inventories, unpublished-source dependency policy, privacy checks, retained LLVM/Python reports, and separately observed provider processing. The [control observation](../../reviews/2026-12-20-core-control-observation.json) records the real candidate and required-check enforcement. These observations support the checked execution tasks; exact final review and receiving tasks remain open until recorded.

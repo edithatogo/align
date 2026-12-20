@@ -1,6 +1,6 @@
 # Align Conductor
 
-Status: planning/foundation candidate. The roadmap covers implementation, qualification, hardening, release and sustained maturity. Plans do not prove operational capability.
+Status: deterministic core implementation candidate; acceptance is tracked per task. The roadmap covers implementation, qualification, hardening, release and sustained maturity. Plans do not prove operational capability.
 
 - [Product](product.md), [guidelines](product-guidelines.md), [technology](tech-stack.md)
 - [MoSCoW requirements](requirements.md), [Mermaid design](design.md)

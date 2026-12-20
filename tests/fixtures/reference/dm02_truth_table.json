@@ -1,0 +1,1042 @@
+{
+  "bit_order": [
+    "hard_review",
+    "source_conflict",
+    "privacy_veto",
+    "authority_veto",
+    "all_required_valid",
+    "calibrated",
+    "uncertain",
+    "eligible_continue"
+  ],
+  "cases": [
+    {
+      "bits": 0,
+      "expected": "abstain"
+    },
+    {
+      "bits": 1,
+      "expected": "escalate"
+    },
+    {
+      "bits": 2,
+      "expected": "escalate"
+    },
+    {
+      "bits": 3,
+      "expected": "escalate"
+    },
+    {
+      "bits": 4,
+      "expected": "abstain"
+    },
+    {
+      "bits": 5,
+      "expected": "abstain"
+    },
+    {
+      "bits": 6,
+      "expected": "abstain"
+    },
+    {
+      "bits": 7,
+      "expected": "abstain"
+    },
+    {
+      "bits": 8,
+      "expected": "abstain"
+    },
+    {
+      "bits": 9,
+      "expected": "abstain"
+    },
+    {
+      "bits": 10,
+      "expected": "abstain"
+    },
+    {
+      "bits": 11,
+      "expected": "abstain"
+    },
+    {
+      "bits": 12,
+      "expected": "abstain"
+    },
+    {
+      "bits": 13,
+      "expected": "abstain"
+    },
+    {
+      "bits": 14,
+      "expected": "abstain"
+    },
+    {
+      "bits": 15,
+      "expected": "abstain"
+    },
+    {
+      "bits": 16,
+      "expected": "abstain"
+    },
+    {
+      "bits": 17,
+      "expected": "escalate"
+    },
+    {
+      "bits": 18,
+      "expected": "escalate"
+    },
+    {
+      "bits": 19,
+      "expected": "escalate"
+    },
+    {
+      "bits": 20,
+      "expected": "abstain"
+    },
+    {
+      "bits": 21,
+      "expected": "abstain"
+    },
+    {
+      "bits": 22,
+      "expected": "abstain"
+    },
+    {
+      "bits": 23,
+      "expected": "abstain"
+    },
+    {
+      "bits": 24,
+      "expected": "abstain"
+    },
+    {
+      "bits": 25,
+      "expected": "abstain"
+    },
+    {
+      "bits": 26,
+      "expected": "abstain"
+    },
+    {
+      "bits": 27,
+      "expected": "abstain"
+    },
+    {
+      "bits": 28,
+      "expected": "abstain"
+    },
+    {
+      "bits": 29,
+      "expected": "abstain"
+    },
+    {
+      "bits": 30,
+      "expected": "abstain"
+    },
+    {
+      "bits": 31,
+      "expected": "abstain"
+    },
+    {
+      "bits": 32,
+      "expected": "abstain"
+    },
+    {
+      "bits": 33,
+      "expected": "escalate"
+    },
+    {
+      "bits": 34,
+      "expected": "escalate"
+    },
+    {
+      "bits": 35,
+      "expected": "escalate"
+    },
+    {
+      "bits": 36,
+      "expected": "abstain"
+    },
+    {
+      "bits": 37,
+      "expected": "abstain"
+    },
+    {
+      "bits": 38,
+      "expected": "abstain"
+    },
+    {
+      "bits": 39,
+      "expected": "abstain"
+    },
+    {
+      "bits": 40,
+      "expected": "abstain"
+    },
+    {
+      "bits": 41,
+      "expected": "abstain"
+    },
+    {
+      "bits": 42,
+      "expected": "abstain"
+    },
+    {
+      "bits": 43,
+      "expected": "abstain"
+    },
+    {
+      "bits": 44,
+      "expected": "abstain"
+    },
+    {
+      "bits": 45,
+      "expected": "abstain"
+    },
+    {
+      "bits": 46,
+      "expected": "abstain"
+    },
+    {
+      "bits": 47,
+      "expected": "abstain"
+    },
+    {
+      "bits": 48,
+      "expected": "candidate_for_review"
+    },
+    {
+      "bits": 49,
+      "expected": "escalate"
+    },
+    {
+      "bits": 50,
+      "expected": "escalate"
+    },
+    {
+      "bits": 51,
+      "expected": "escalate"
+    },
+    {
+      "bits": 52,
+      "expected": "abstain"
+    },
+    {
+      "bits": 53,
+      "expected": "abstain"
+    },
+    {
+      "bits": 54,
+      "expected": "abstain"
+    },
+    {
+      "bits": 55,
+      "expected": "abstain"
+    },
+    {
+      "bits": 56,
+      "expected": "abstain"
+    },
+    {
+      "bits": 57,
+      "expected": "abstain"
+    },
+    {
+      "bits": 58,
+      "expected": "abstain"
+    },
+    {
+      "bits": 59,
+      "expected": "abstain"
+    },
+    {
+      "bits": 60,
+      "expected": "abstain"
+    },
+    {
+      "bits": 61,
+      "expected": "abstain"
+    },
+    {
+      "bits": 62,
+      "expected": "abstain"
+    },
+    {
+      "bits": 63,
+      "expected": "abstain"
+    },
+    {
+      "bits": 64,
+      "expected": "abstain"
+    },
+    {
+      "bits": 65,
+      "expected": "escalate"
+    },
+    {
+      "bits": 66,
+      "expected": "escalate"
+    },
+    {
+      "bits": 67,
+      "expected": "escalate"
+    },
+    {
+      "bits": 68,
+      "expected": "abstain"
+    },
+    {
+      "bits": 69,
+      "expected": "abstain"
+    },
+    {
+      "bits": 70,
+      "expected": "abstain"
+    },
+    {
+      "bits": 71,
+      "expected": "abstain"
+    },
+    {
+      "bits": 72,
+      "expected": "abstain"
+    },
+    {
+      "bits": 73,
+      "expected": "abstain"
+    },
+    {
+      "bits": 74,
+      "expected": "abstain"
+    },
+    {
+      "bits": 75,
+      "expected": "abstain"
+    },
+    {
+      "bits": 76,
+      "expected": "abstain"
+    },
+    {
+      "bits": 77,
+      "expected": "abstain"
+    },
+    {
+      "bits": 78,
+      "expected": "abstain"
+    },
+    {
+      "bits": 79,
+      "expected": "abstain"
+    },
+    {
+      "bits": 80,
+      "expected": "abstain"
+    },
+    {
+      "bits": 81,
+      "expected": "escalate"
+    },
+    {
+      "bits": 82,
+      "expected": "escalate"
+    },
+    {
+      "bits": 83,
+      "expected": "escalate"
+    },
+    {
+      "bits": 84,
+      "expected": "abstain"
+    },
+    {
+      "bits": 85,
+      "expected": "abstain"
+    },
+    {
+      "bits": 86,
+      "expected": "abstain"
+    },
+    {
+      "bits": 87,
+      "expected": "abstain"
+    },
+    {
+      "bits": 88,
+      "expected": "abstain"
+    },
+    {
+      "bits": 89,
+      "expected": "abstain"
+    },
+    {
+      "bits": 90,
+      "expected": "abstain"
+    },
+    {
+      "bits": 91,
+      "expected": "abstain"
+    },
+    {
+      "bits": 92,
+      "expected": "abstain"
+    },
+    {
+      "bits": 93,
+      "expected": "abstain"
+    },
+    {
+      "bits": 94,
+      "expected": "abstain"
+    },
+    {
+      "bits": 95,
+      "expected": "abstain"
+    },
+    {
+      "bits": 96,
+      "expected": "abstain"
+    },
+    {
+      "bits": 97,
+      "expected": "escalate"
+    },
+    {
+      "bits": 98,
+      "expected": "escalate"
+    },
+    {
+      "bits": 99,
+      "expected": "escalate"
+    },
+    {
+      "bits": 100,
+      "expected": "abstain"
+    },
+    {
+      "bits": 101,
+      "expected": "abstain"
+    },
+    {
+      "bits": 102,
+      "expected": "abstain"
+    },
+    {
+      "bits": 103,
+      "expected": "abstain"
+    },
+    {
+      "bits": 104,
+      "expected": "abstain"
+    },
+    {
+      "bits": 105,
+      "expected": "abstain"
+    },
+    {
+      "bits": 106,
+      "expected": "abstain"
+    },
+    {
+      "bits": 107,
+      "expected": "abstain"
+    },
+    {
+      "bits": 108,
+      "expected": "abstain"
+    },
+    {
+      "bits": 109,
+      "expected": "abstain"
+    },
+    {
+      "bits": 110,
+      "expected": "abstain"
+    },
+    {
+      "bits": 111,
+      "expected": "abstain"
+    },
+    {
+      "bits": 112,
+      "expected": "abstain"
+    },
+    {
+      "bits": 113,
+      "expected": "escalate"
+    },
+    {
+      "bits": 114,
+      "expected": "escalate"
+    },
+    {
+      "bits": 115,
+      "expected": "escalate"
+    },
+    {
+      "bits": 116,
+      "expected": "abstain"
+    },
+    {
+      "bits": 117,
+      "expected": "abstain"
+    },
+    {
+      "bits": 118,
+      "expected": "abstain"
+    },
+    {
+      "bits": 119,
+      "expected": "abstain"
+    },
+    {
+      "bits": 120,
+      "expected": "abstain"
+    },
+    {
+      "bits": 121,
+      "expected": "abstain"
+    },
+    {
+      "bits": 122,
+      "expected": "abstain"
+    },
+    {
+      "bits": 123,
+      "expected": "abstain"
+    },
+    {
+      "bits": 124,
+      "expected": "abstain"
+    },
+    {
+      "bits": 125,
+      "expected": "abstain"
+    },
+    {
+      "bits": 126,
+      "expected": "abstain"
+    },
+    {
+      "bits": 127,
+      "expected": "abstain"
+    },
+    {
+      "bits": 128,
+      "expected": "abstain"
+    },
+    {
+      "bits": 129,
+      "expected": "escalate"
+    },
+    {
+      "bits": 130,
+      "expected": "escalate"
+    },
+    {
+      "bits": 131,
+      "expected": "escalate"
+    },
+    {
+      "bits": 132,
+      "expected": "abstain"
+    },
+    {
+      "bits": 133,
+      "expected": "abstain"
+    },
+    {
+      "bits": 134,
+      "expected": "abstain"
+    },
+    {
+      "bits": 135,
+      "expected": "abstain"
+    },
+    {
+      "bits": 136,
+      "expected": "abstain"
+    },
+    {
+      "bits": 137,
+      "expected": "abstain"
+    },
+    {
+      "bits": 138,
+      "expected": "abstain"
+    },
+    {
+      "bits": 139,
+      "expected": "abstain"
+    },
+    {
+      "bits": 140,
+      "expected": "abstain"
+    },
+    {
+      "bits": 141,
+      "expected": "abstain"
+    },
+    {
+      "bits": 142,
+      "expected": "abstain"
+    },
+    {
+      "bits": 143,
+      "expected": "abstain"
+    },
+    {
+      "bits": 144,
+      "expected": "abstain"
+    },
+    {
+      "bits": 145,
+      "expected": "escalate"
+    },
+    {
+      "bits": 146,
+      "expected": "escalate"
+    },
+    {
+      "bits": 147,
+      "expected": "escalate"
+    },
+    {
+      "bits": 148,
+      "expected": "abstain"
+    },
+    {
+      "bits": 149,
+      "expected": "abstain"
+    },
+    {
+      "bits": 150,
+      "expected": "abstain"
+    },
+    {
+      "bits": 151,
+      "expected": "abstain"
+    },
+    {
+      "bits": 152,
+      "expected": "abstain"
+    },
+    {
+      "bits": 153,
+      "expected": "abstain"
+    },
+    {
+      "bits": 154,
+      "expected": "abstain"
+    },
+    {
+      "bits": 155,
+      "expected": "abstain"
+    },
+    {
+      "bits": 156,
+      "expected": "abstain"
+    },
+    {
+      "bits": 157,
+      "expected": "abstain"
+    },
+    {
+      "bits": 158,
+      "expected": "abstain"
+    },
+    {
+      "bits": 159,
+      "expected": "abstain"
+    },
+    {
+      "bits": 160,
+      "expected": "abstain"
+    },
+    {
+      "bits": 161,
+      "expected": "escalate"
+    },
+    {
+      "bits": 162,
+      "expected": "escalate"
+    },
+    {
+      "bits": 163,
+      "expected": "escalate"
+    },
+    {
+      "bits": 164,
+      "expected": "abstain"
+    },
+    {
+      "bits": 165,
+      "expected": "abstain"
+    },
+    {
+      "bits": 166,
+      "expected": "abstain"
+    },
+    {
+      "bits": 167,
+      "expected": "abstain"
+    },
+    {
+      "bits": 168,
+      "expected": "abstain"
+    },
+    {
+      "bits": 169,
+      "expected": "abstain"
+    },
+    {
+      "bits": 170,
+      "expected": "abstain"
+    },
+    {
+      "bits": 171,
+      "expected": "abstain"
+    },
+    {
+      "bits": 172,
+      "expected": "abstain"
+    },
+    {
+      "bits": 173,
+      "expected": "abstain"
+    },
+    {
+      "bits": 174,
+      "expected": "abstain"
+    },
+    {
+      "bits": 175,
+      "expected": "abstain"
+    },
+    {
+      "bits": 176,
+      "expected": "continue_bounded_step"
+    },
+    {
+      "bits": 177,
+      "expected": "escalate"
+    },
+    {
+      "bits": 178,
+      "expected": "escalate"
+    },
+    {
+      "bits": 179,
+      "expected": "escalate"
+    },
+    {
+      "bits": 180,
+      "expected": "abstain"
+    },
+    {
+      "bits": 181,
+      "expected": "abstain"
+    },
+    {
+      "bits": 182,
+      "expected": "abstain"
+    },
+    {
+      "bits": 183,
+      "expected": "abstain"
+    },
+    {
+      "bits": 184,
+      "expected": "abstain"
+    },
+    {
+      "bits": 185,
+      "expected": "abstain"
+    },
+    {
+      "bits": 186,
+      "expected": "abstain"
+    },
+    {
+      "bits": 187,
+      "expected": "abstain"
+    },
+    {
+      "bits": 188,
+      "expected": "abstain"
+    },
+    {
+      "bits": 189,
+      "expected": "abstain"
+    },
+    {
+      "bits": 190,
+      "expected": "abstain"
+    },
+    {
+      "bits": 191,
+      "expected": "abstain"
+    },
+    {
+      "bits": 192,
+      "expected": "abstain"
+    },
+    {
+      "bits": 193,
+      "expected": "escalate"
+    },
+    {
+      "bits": 194,
+      "expected": "escalate"
+    },
+    {
+      "bits": 195,
+      "expected": "escalate"
+    },
+    {
+      "bits": 196,
+      "expected": "abstain"
+    },
+    {
+      "bits": 197,
+      "expected": "abstain"
+    },
+    {
+      "bits": 198,
+      "expected": "abstain"
+    },
+    {
+      "bits": 199,
+      "expected": "abstain"
+    },
+    {
+      "bits": 200,
+      "expected": "abstain"
+    },
+    {
+      "bits": 201,
+      "expected": "abstain"
+    },
+    {
+      "bits": 202,
+      "expected": "abstain"
+    },
+    {
+      "bits": 203,
+      "expected": "abstain"
+    },
+    {
+      "bits": 204,
+      "expected": "abstain"
+    },
+    {
+      "bits": 205,
+      "expected": "abstain"
+    },
+    {
+      "bits": 206,
+      "expected": "abstain"
+    },
+    {
+      "bits": 207,
+      "expected": "abstain"
+    },
+    {
+      "bits": 208,
+      "expected": "abstain"
+    },
+    {
+      "bits": 209,
+      "expected": "escalate"
+    },
+    {
+      "bits": 210,
+      "expected": "escalate"
+    },
+    {
+      "bits": 211,
+      "expected": "escalate"
+    },
+    {
+      "bits": 212,
+      "expected": "abstain"
+    },
+    {
+      "bits": 213,
+      "expected": "abstain"
+    },
+    {
+      "bits": 214,
+      "expected": "abstain"
+    },
+    {
+      "bits": 215,
+      "expected": "abstain"
+    },
+    {
+      "bits": 216,
+      "expected": "abstain"
+    },
+    {
+      "bits": 217,
+      "expected": "abstain"
+    },
+    {
+      "bits": 218,
+      "expected": "abstain"
+    },
+    {
+      "bits": 219,
+      "expected": "abstain"
+    },
+    {
+      "bits": 220,
+      "expected": "abstain"
+    },
+    {
+      "bits": 221,
+      "expected": "abstain"
+    },
+    {
+      "bits": 222,
+      "expected": "abstain"
+    },
+    {
+      "bits": 223,
+      "expected": "abstain"
+    },
+    {
+      "bits": 224,
+      "expected": "abstain"
+    },
+    {
+      "bits": 225,
+      "expected": "escalate"
+    },
+    {
+      "bits": 226,
+      "expected": "escalate"
+    },
+    {
+      "bits": 227,
+      "expected": "escalate"
+    },
+    {
+      "bits": 228,
+      "expected": "abstain"
+    },
+    {
+      "bits": 229,
+      "expected": "abstain"
+    },
+    {
+      "bits": 230,
+      "expected": "abstain"
+    },
+    {
+      "bits": 231,
+      "expected": "abstain"
+    },
+    {
+      "bits": 232,
+      "expected": "abstain"
+    },
+    {
+      "bits": 233,
+      "expected": "abstain"
+    },
+    {
+      "bits": 234,
+      "expected": "abstain"
+    },
+    {
+      "bits": 235,
+      "expected": "abstain"
+    },
+    {
+      "bits": 236,
+      "expected": "abstain"
+    },
+    {
+      "bits": 237,
+      "expected": "abstain"
+    },
+    {
+      "bits": 238,
+      "expected": "abstain"
+    },
+    {
+      "bits": 239,
+      "expected": "abstain"
+    },
+    {
+      "bits": 240,
+      "expected": "abstain"
+    },
+    {
+      "bits": 241,
+      "expected": "escalate"
+    },
+    {
+      "bits": 242,
+      "expected": "escalate"
+    },
+    {
+      "bits": 243,
+      "expected": "escalate"
+    },
+    {
+      "bits": 244,
+      "expected": "abstain"
+    },
+    {
+      "bits": 245,
+      "expected": "abstain"
+    },
+    {
+      "bits": 246,
+      "expected": "abstain"
+    },
+    {
+      "bits": 247,
+      "expected": "abstain"
+    },
+    {
+      "bits": 248,
+      "expected": "abstain"
+    },
+    {
+      "bits": 249,
+      "expected": "abstain"
+    },
+    {
+      "bits": 250,
+      "expected": "abstain"
+    },
+    {
+      "bits": 251,
+      "expected": "abstain"
+    },
+    {
+      "bits": 252,
+      "expected": "abstain"
+    },
+    {
+      "bits": 253,
+      "expected": "abstain"
+    },
+    {
+      "bits": 254,
+      "expected": "abstain"
+    },
+    {
+      "bits": 255,
+      "expected": "abstain"
+    }
+  ],
+  "method_revision": "379669bbe71495bae9542cd4afa04dbd3edf7afc",
+  "schema_version": 1,
+  "scope": "public_original_disposition_function_only",
+  "source_sha256": "0da967a05bb9c00f24beea2b5788dddfdafe72b1c86f3aba8bd61347f1f27118"
+}

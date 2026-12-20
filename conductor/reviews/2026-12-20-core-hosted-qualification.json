@@ -1,0 +1,766 @@
+{
+  "record_kind": "observed_candidate_evidence_index",
+  "observed_on": "2026-12-20",
+  "observed_at": "2026-12-20T01:32:42.648532+00:00",
+  "repository": "edithatogo/align",
+  "scope": "Hosted public deterministic core candidate and coverage-provider processing; whole-track and receiving-main acceptance remain separate",
+  "source_head": "f6eee08bd9864547d556b43a706199bf11162f14",
+  "tested_revision": "9e0ef6107085e561ce6984076d1dcd9ba8c9e005",
+  "tested_tree": "c6c8d189ae73ab1c59ab1531fc55457d4f10325e",
+  "tested_base": "58c5ba3b36b533e143af85272c35e8b55a074ce1",
+  "receiving_commit": null,
+  "source_equivalence": {
+    "local_reviewed_integration": "79a8fd25aa7e93965c274d27c9ca5beb5dbc51e6",
+    "published_head": "f6eee08bd9864547d556b43a706199bf11162f14",
+    "tree": "c6c8d189ae73ab1c59ab1531fc55457d4f10325e",
+    "git_tree_ids_independently_matched": true,
+    "source_inventory_sha256": "6399807d5e7023b99557a5e3295699df99fbaca76cd3fd635450d42d59e7bc62",
+    "hosted_source_files_verified": 174,
+    "source_before": {
+      "dirty": false,
+      "head_tree": "c6c8d189ae73ab1c59ab1531fc55457d4f10325e",
+      "index_sha256": "36f754b55385296af52c79fba115a7747ac21dc30df6327fe4ada4c53b5d2817",
+      "inventoried_paths": 174,
+      "revision": "9e0ef6107085e561ce6984076d1dcd9ba8c9e005",
+      "scope": "tracked and nonignored untracked files; symlink bytes and gitlink identities; ignored research data and runtime excluded",
+      "status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "untracked_paths": 0,
+      "working_files_sha256": "9f4192c704a78b1b8652540b1295a1788e7241d35bc80137122a1faba09e7616"
+    },
+    "source_after": {
+      "dirty": false,
+      "head_tree": "c6c8d189ae73ab1c59ab1531fc55457d4f10325e",
+      "index_sha256": "36f754b55385296af52c79fba115a7747ac21dc30df6327fe4ada4c53b5d2817",
+      "inventoried_paths": 174,
+      "revision": "9e0ef6107085e561ce6984076d1dcd9ba8c9e005",
+      "scope": "tracked and nonignored untracked files; symlink bytes and gitlink identities; ignored research data and runtime excluded",
+      "status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "untracked_paths": 0,
+      "working_files_sha256": "9f4192c704a78b1b8652540b1295a1788e7241d35bc80137122a1faba09e7616"
+    },
+    "later_changes_are_not_qualified_by_this_receipt": true
+  },
+  "qualification": {
+    "lane": "pr",
+    "seed": 20261220,
+    "checks": 29,
+    "runtime": {
+      "machine": "x86_64",
+      "python": "3.15.3 (main, Dec  9 2026, 00:30:24) [GCC 13.3.0]",
+      "system": "Linux"
+    },
+    "rust": "1.100.1",
+    "cargo_deny": "0.22.2",
+    "cargo_llvm_cov": "0.8.7",
+    "privacy_python": "3.15.1",
+    "isolated_compiled_stdlib_probes": "passed for assurance CPython3.15.3 and privacy CPython3.15.1",
+    "python_tests": 108,
+    "python_skips": 0,
+    "python_suite_counts": {
+      "test_native_assurance.py": 6,
+      "test_plan_assurance.py": 47,
+      "test_plan_contract.py": 8,
+      "test_plan_views.py": 15,
+      "test_verification_harness.py": 32
+    },
+    "native_inventory": {
+      "suites": {
+        "bridge_contracts": 8,
+        "consumer_contracts": 1,
+        "contracts": 10,
+        "coverage_contracts": 5,
+        "disposition_contracts": 7,
+        "evidence_contracts": 13,
+        "evidence_retraction": 6,
+        "graph_contracts": 6,
+        "parity": 1
+      },
+      "tests": 57
+    },
+    "native_all_features": {
+      "failed": 0,
+      "feature_set": "all",
+      "filtered": 0,
+      "ignored": 0,
+      "passed": 57,
+      "suites": {
+        "bridge_contracts": 8,
+        "consumer_contracts": 1,
+        "contracts": 10,
+        "coverage_contracts": 5,
+        "disposition_contracts": 7,
+        "evidence_contracts": 13,
+        "evidence_retraction": 6,
+        "graph_contracts": 6,
+        "parity": 1
+      }
+    },
+    "native_minimal_features": {
+      "failed": 0,
+      "feature_set": "minimal",
+      "filtered": 0,
+      "ignored": 0,
+      "passed": 49,
+      "suites": {
+        "bridge_contracts": 0,
+        "consumer_contracts": 1,
+        "contracts": 10,
+        "coverage_contracts": 5,
+        "disposition_contracts": 7,
+        "evidence_contracts": 13,
+        "evidence_retraction": 6,
+        "graph_contracts": 6,
+        "parity": 1
+      }
+    },
+    "coverage_native_tests": {
+      "failed": 0,
+      "feature_set": "all",
+      "filtered": 0,
+      "ignored": 0,
+      "passed": 57,
+      "suites": {
+        "bridge_contracts": 8,
+        "consumer_contracts": 1,
+        "contracts": 10,
+        "coverage_contracts": 5,
+        "disposition_contracts": 7,
+        "evidence_contracts": 13,
+        "evidence_retraction": 6,
+        "graph_contracts": 6,
+        "parity": 1
+      }
+    },
+    "retained_reference_bridge_tests": 6,
+    "retained_reference_oracle": "Verified unchanged public reference source and all 256 disposition cases"
+  },
+  "runs": [
+    {
+      "id": 50563664582,
+      "name": "CI",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/align/actions/runs/50563664582",
+      "jobs": [
+        {
+          "id": 156019676288,
+          "name": "Deterministic assurance",
+          "conclusion": "success"
+        },
+        {
+          "id": 156020980413,
+          "name": "Submit measured Rust coverage",
+          "conclusion": "success"
+        },
+        {
+          "id": 156020980452,
+          "name": "Submit measured Python coverage",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 50563664551,
+      "name": "Privacy and secrets",
+      "conclusion": "success",
+      "job": 156019675973,
+      "url": "https://github.com/edithatogo/align/actions/runs/50563664551"
+    },
+    {
+      "id": 50563664553,
+      "name": "Conductor plan",
+      "conclusion": "success",
+      "job": 156019675904,
+      "url": "https://github.com/edithatogo/align/actions/runs/50563664553"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 17339914442,
+      "name": "align-assurance-50563664582-1",
+      "sha256": "a90a1f724a1f2cfa77b4bf555b9012d7b79695a2703b01141aae3e8b6b18d132",
+      "digest_matched_github_metadata": true,
+      "expires_at": "2026-12-27T01:17:32Z",
+      "url": "https://api.github.com/repos/edithatogo/align/actions/artifacts/17339914442"
+    },
+    {
+      "id": 17340910131,
+      "name": "align-rust-coverage-50563664582-1",
+      "sha256": "3ca025adc4d723792afb26d5b3526b6168ab0da439edc607ab8efc7f47586073",
+      "digest_matched_github_metadata": true,
+      "expires_at": "2026-12-27T01:17:35Z",
+      "url": "https://api.github.com/repos/edithatogo/align/actions/artifacts/17340910131"
+    },
+    {
+      "id": 17340696295,
+      "name": "align-python-coverage-50563664582-1",
+      "sha256": "3c228e2d1362b72fc79960a325343dc0f1d6e2b92f708ae0fea35c6fb590f677",
+      "digest_matched_github_metadata": true,
+      "expires_at": "2026-12-27T01:17:34Z",
+      "url": "https://api.github.com/repos/edithatogo/align/actions/artifacts/17340696295"
+    }
+  ],
+  "canonical_receipt_sha256": "a9be350e34de35b46e0c6202df6a43905730fb4295eee754f7956d618004aeb4",
+  "canonical_receipt": {
+    "artifacts": [
+      {
+        "path": "source-inventory.json",
+        "sha256": "6399807d5e7023b99557a5e3295699df99fbaca76cd3fd635450d42d59e7bc62"
+      },
+      {
+        "path": "00-python-toolchain.log",
+        "sha256": "585d6112e66cdcc99c5be6df30294c57bcbd9490e5b5f33056784852f68d8135"
+      },
+      {
+        "path": "01-plan-contracts.log",
+        "sha256": "5f43b14ff55846319666dd0144ea20c319c09a6239b6893e4a2e01a0ae23ec97"
+      },
+      {
+        "path": "02-python-test_native_assurance.log",
+        "sha256": "07481734e0d44909f1be5a749bc8b70c714227917fea890e0e034d5459f034be"
+      },
+      {
+        "path": "03-python-test_plan_assurance.log",
+        "sha256": "d74f966fdb39733e693d1e3a1ef336b4555ab8a4da0b6ca93a62017bb2f60593"
+      },
+      {
+        "path": "04-python-test_plan_contract.log",
+        "sha256": "1776f6252828c545cdc1ea2e0466ff910328d338625f206510f9df4dfec0b1b2"
+      },
+      {
+        "path": "05-python-test_plan_views.log",
+        "sha256": "84a1e52e9f2a97e4668de14e8efe1d2205b556a1050793554405e6b12e87a495"
+      },
+      {
+        "path": "06-python-test_verification_harness.log",
+        "sha256": "62c4694c63a599cd22fd86da8e6d96a184672b8a8873ccd30321c13435723343"
+      },
+      {
+        "path": "07-native-toolchain.log",
+        "sha256": "940f6cdb109acbbfd92f19f62e12e02859869f1d57933f44196a313a823e784a"
+      },
+      {
+        "path": "08-native-format.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "09-native-clippy.log",
+        "sha256": "838b5bd7d3351ef50a0a6d89765809f34918ed477cd7511561b225e1d9625849"
+      },
+      {
+        "path": "10-native-documentation.log",
+        "sha256": "fdca9ad3e54f8ecac843186a5885a6c0b04254bc458940ccdff3a67cfeb36e19"
+      },
+      {
+        "path": "11-native-suite-list.log",
+        "sha256": "b02af9247986d70fe2574e67ae941fddc90a6393d54450559cb4a600bbee1d45"
+      },
+      {
+        "path": "12-native-suite-inventory.log",
+        "sha256": "9c61430174484b7d4f1966764f9dd7250c85e7c6bd0732531d48912899ecd9aa"
+      },
+      {
+        "path": "native-suite-inventory.json",
+        "sha256": "f0e8eb53c2106bc9073148c1c563c5e959cc8ebc5a353574a3d2d33edfd1c29e"
+      },
+      {
+        "path": "13-native-tests-all.log",
+        "sha256": "19e8463d7d214910cbb22a5ef618536bf040b7975270b617b7d3f50d3b58822a"
+      },
+      {
+        "path": "14-native-results-all.log",
+        "sha256": "bb7da229e67e6d0731a9f00ba93729b103f49a57efdeae0497619b8e7f32b51f"
+      },
+      {
+        "path": "native-results-all.json",
+        "sha256": "ff02cbd54d0d3fb6036f275fef1388e7d74101c6248e8291797972df05ab3ff2"
+      },
+      {
+        "path": "15-native-tests-minimal.log",
+        "sha256": "deb1b215c64bb6294c5800f56c536ba2c08b7e7b804827b1aa010d5d2838693a"
+      },
+      {
+        "path": "16-native-results-minimal.log",
+        "sha256": "fcb436904204bc88732646063c998b5a4a42a3c3f932370a13dcf1a8fcde005a"
+      },
+      {
+        "path": "native-results-minimal.json",
+        "sha256": "4f64cbe39a874049535bc65d36ed65cd895187d386e8d30b2ef2703bfe7ec813"
+      },
+      {
+        "path": "17-reference-oracle.log",
+        "sha256": "bc682872d2ecd8aebdb9b62f09c482c3fde651e3fcd13c463c9c64122948e11f"
+      },
+      {
+        "path": "18-reference-bridge.log",
+        "sha256": "51aced185bee2cf0259d01be073be26856bbf620cf5e45359027f125d4da20e1"
+      },
+      {
+        "path": "19-reference-bridge-results.log",
+        "sha256": "4e3a82d1fe0d512bc417381c42eb23c9c6a62c0934674bc33299ed69fcaef25a"
+      },
+      {
+        "path": "reference-bridge-results.json",
+        "sha256": "19aa79cdb5e67addbe8cb9dcaa53b70861e27049fa05077c5ff353a2f63393fc"
+      },
+      {
+        "path": "20-coverage-toolchain.log",
+        "sha256": "35c027b707427b0becc406096c32bd507961068f5d869735d7997da10bf44fd7"
+      },
+      {
+        "path": "21-coverage-rust.log",
+        "sha256": "8d855eda9d772f80cedbefb9f4f60205b4fe6a483c839d8e4363105eca36a65d"
+      },
+      {
+        "path": "rust-raw-lcov.info",
+        "sha256": "a22e02cefa1f3628dbad8ae13497d85f28be78968b1f42e4d38bc92128847d77"
+      },
+      {
+        "path": "22-coverage-rust-tests.log",
+        "sha256": "bb7da229e67e6d0731a9f00ba93729b103f49a57efdeae0497619b8e7f32b51f"
+      },
+      {
+        "path": "coverage-rust-tests.json",
+        "sha256": "ff02cbd54d0d3fb6036f275fef1388e7d74101c6248e8291797972df05ab3ff2"
+      },
+      {
+        "path": "23-coverage-normalize.log",
+        "sha256": "f70a2cc5fb4f2ab45545681ef5bb140d12ddc3caa2ab83fd595ee3f63c061f04"
+      },
+      {
+        "path": "rust-lcov.info",
+        "sha256": "03f5a5fbd642f2c8746dde3c4dc171ef6f8cf7b942f5f7605f5ea26a75e2fe48"
+      },
+      {
+        "path": "rust-coverage-inventory.json",
+        "sha256": "8e89e9e52429d1c3e0081d2f6adef34dc292003cb83e302f2005693af91edc91"
+      },
+      {
+        "path": "24-dependency-toolchain.log",
+        "sha256": "3cd75b47c149922123edb570f05e4d92b87ca91e234e1fce94d8d966559a24cf"
+      },
+      {
+        "path": "25-dependency-policy.log",
+        "sha256": "f8bb812a121d6500affc4779885ce62ee1dbd1adf99c053991bca0f09523f45c"
+      },
+      {
+        "path": "26-privacy-source.log",
+        "sha256": "8ec2558d459adf2b9f4c9c08329648782483f7aeaa0425d2a67136eb8be7fd44"
+      },
+      {
+        "path": "manifest.json",
+        "sha256": "2fabcb357b8a3be64ab5c7aa65678fe384c48ced583055a7db9dfc56df456e50"
+      }
+    ],
+    "checks": [
+      {
+        "evidence": "manifest.json",
+        "name": "source/committed-candidate",
+        "reason": "clean committed source",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 0.07459804099994471,
+        "evidence": "00-python-toolchain.log",
+        "name": "python/toolchain",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 0.3731893949998266,
+        "evidence": "01-plan-contracts.log",
+        "name": "plan/contracts",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 0.2822872690001077,
+        "evidence": "02-python-test_native_assurance.log",
+        "name": "python/test_native_assurance",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 1.1355989549999777,
+        "evidence": "03-python-test_plan_assurance.log",
+        "name": "python/test_plan_assurance",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 0.38627299199993104,
+        "evidence": "04-python-test_plan_contract.log",
+        "name": "python/test_plan_contract",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 0.47127904700005274,
+        "evidence": "05-python-test_plan_views.log",
+        "name": "python/test_plan_views",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 5.042408346999991,
+        "evidence": "06-python-test_verification_harness.log",
+        "name": "python/test_verification_harness",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 0.10833112800014533,
+        "evidence": "07-native-toolchain.log",
+        "name": "native/toolchain",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 0.05651534999992691,
+        "evidence": "08-native-format.log",
+        "name": "native/format",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 4.355402486000003,
+        "evidence": "09-native-clippy.log",
+        "name": "native/clippy",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 0.19023968199985575,
+        "evidence": "10-native-documentation.log",
+        "name": "native/documentation",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 5.129879338000137,
+        "evidence": "11-native-suite-list.log",
+        "name": "native/suite-list",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 0.13489320700000462,
+        "evidence": "12-native-suite-inventory.log",
+        "name": "native/suite-inventory",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 0.6270096849998481,
+        "evidence": "13-native-tests-all.log",
+        "name": "native/tests-all",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 0.1337994460000118,
+        "evidence": "14-native-results-all.log",
+        "name": "native/results-all",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 2.4229796019999412,
+        "evidence": "15-native-tests-minimal.log",
+        "name": "native/tests-minimal",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 0.13541019700005563,
+        "evidence": "16-native-results-minimal.log",
+        "name": "native/results-minimal",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 0.1630325849998826,
+        "evidence": "17-reference-oracle.log",
+        "name": "reference/oracle",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 3.2746410929999,
+        "evidence": "18-reference-bridge.log",
+        "name": "reference/bridge",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 0.1307146480000938,
+        "evidence": "19-reference-bridge-results.log",
+        "name": "reference/bridge-results",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 0.10443579200000386,
+        "evidence": "20-coverage-toolchain.log",
+        "name": "coverage/toolchain",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 7.092859121000174,
+        "evidence": "21-coverage-rust.log",
+        "name": "coverage/rust",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 0.14004585999987285,
+        "evidence": "22-coverage-rust-tests.log",
+        "name": "coverage/rust-tests",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 0.13345647100004498,
+        "evidence": "23-coverage-normalize.log",
+        "name": "coverage/normalize",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 0.10306821800008947,
+        "evidence": "24-dependency-toolchain.log",
+        "name": "dependency/toolchain",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 0.5202529470000172,
+        "evidence": "25-dependency-policy.log",
+        "name": "dependency/policy",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 3.106595890000108,
+        "evidence": "26-privacy-source.log",
+        "name": "privacy/source",
+        "result": "pass"
+      },
+      {
+        "name": "source/unchanged",
+        "reason": "source identity unchanged",
+        "result": "pass"
+      }
+    ],
+    "generated_at": "2026-12-20T01:16:46.430791+00:00",
+    "repository": "edithatogo/align",
+    "result": "pass",
+    "revision": "9e0ef6107085e561ce6984076d1dcd9ba8c9e005",
+    "schema_version": 1,
+    "seed": 20261220
+  },
+  "independent_download_validation": {
+    "trusted_archive_digests": "GitHub Actions artifact metadata, verified against each downloaded ZIP before use",
+    "required_check_inventory": "29 checks independently specified from the reviewed implemented PR plan",
+    "freshness_cutoff": "2026-12-20T01:13:17Z",
+    "freshness_basis": "Observed PR6 creation and hosted checkout, independent of receipt timestamp",
+    "artifact_hashes_verified": 37,
+    "source_files_verified": 174,
+    "canonical_recheck_observed_at": "2026-12-20T01:22:18.554707+00:00",
+    "canonical_recheck_exit_code": 0,
+    "canonical_observed": {
+      "check_count": 29,
+      "mode": "offline_consistency_only",
+      "provenance_verified": false,
+      "required_check_count": 29,
+      "result": "pass",
+      "write_authorized": false
+    },
+    "retention": "Independent successful recheck and full source comparison observed before executor change; facts retained in tool transcript. Three original hosted ZIP archives redownloaded and all archive/artifact hashes reverified afterward.",
+    "scope": "Canonical schema/consistency and downloaded-byte/source checks; not a cryptographic execution attestation"
+  },
+  "coverage": {
+    "rust": {
+      "line_coverage_percent": 94.38202247191012,
+      "lines_found": 1157,
+      "lines_hit": 1092,
+      "sources": [
+        "src/bridge.rs",
+        "src/contracts.rs",
+        "src/evidence.rs",
+        "src/graph.rs"
+      ],
+      "lcov_sha256": "03f5a5fbd642f2c8746dde3c4dc171ef6f8cf7b942f5f7605f5ea26a75e2fe48",
+      "raw_lcov_sha256": "a22e02cefa1f3628dbad8ae13497d85f28be78968b1f42e4d38bc92128847d77"
+    },
+    "python": {
+      "branches_covered": 184,
+      "branches_valid": 228,
+      "coverage_bytes": 30113,
+      "coverage_sha256": "1f6e448b16aec2647519845484a47c13b77f1d613d26f4d61303b36d68d6afb9",
+      "file_count": 3,
+      "files": [
+        {
+          "branches_covered": 89,
+          "branches_valid": 98,
+          "git_blob_sha1": "a2fe6916ede0d74ac2cf9b4cf73bb8a39aff165f",
+          "lines_covered": 165,
+          "lines_valid": 173,
+          "path": "scripts/check_plan.py",
+          "sha256": "94cc24ad25ec200cbeae6dd3c99376395dae30519fb2ba3b4bf4bc82c4a101e1"
+        },
+        {
+          "branches_covered": 45,
+          "branches_valid": 58,
+          "git_blob_sha1": "69a5e28ebc3028016c4a03426b442418f03739fc",
+          "lines_covered": 94,
+          "lines_valid": 127,
+          "path": "scripts/native_assurance.py",
+          "sha256": "a953d6be9da9826fe4dee18c40f31663d2165fb79443d62e992d8f48487db320"
+        },
+        {
+          "branches_covered": 50,
+          "branches_valid": 72,
+          "git_blob_sha1": "58118759dc9d67ee374606db214e2a351d9d9dcc",
+          "lines_covered": 214,
+          "lines_valid": 259,
+          "path": "scripts/verify.py",
+          "sha256": "5a6a319e76740f1faa2eea7af19fc2a4a258174442bdf6e80d74c0e245f41537"
+        }
+      ],
+      "lines_covered": 473,
+      "lines_valid": 559,
+      "provider_ingestion_verified": false,
+      "raw_report_sha256": "95866c503bf489f76112c678fbc63f0573197ea7aa2af638f3befc300ee38e18",
+      "schema_version": 1,
+      "scope": "Python policy source under scripts/ only",
+      "source_sha": "9e0ef6107085e561ce6984076d1dcd9ba8c9e005",
+      "status": "validated",
+      "tested_commit_tree_verified": true
+    },
+    "normalizer_scope": "The original Python validator correctly records provider_ingestion_verified=false; later independent provider processing is recorded separately below."
+  },
+  "provider_observation": {
+    "submission": "Both isolated OIDC jobs succeeded and queued exactly one explicitly selected report each",
+    "processing": "independently verified complete; both flagged uploads MERGED",
+    "commit_state": "complete",
+    "provider_report_commit": "9e0ef6107085e561ce6984076d1dcd9ba8c9e005",
+    "provider_report_url": "https://app.codecov.io/github/edithatogo/align/commit/9e0ef6107085e561ce6984076d1dcd9ba8c9e005",
+    "commit_api": "https://api.codecov.io/api/v2/github/edithatogo/repos/align/commits/9e0ef6107085e561ce6984076d1dcd9ba8c9e005/",
+    "uploads_api": "https://api.codecov.io/api/v2/github/edithatogo/repos/align/commits/9e0ef6107085e561ce6984076d1dcd9ba8c9e005/uploads/",
+    "commit_response_sha256": "55b1dae4b7d524d72e89b879974bd022d2c6492aec838c4bf5d2bedec9fba476",
+    "uploads_response_sha256": "295d04daf4c9a34f43ef591417b2443a21d5aba778b348630258562eb9ecd132",
+    "responses_observed_at": "2026-12-20T01:27:40.010754+00:00",
+    "ci_passed": true,
+    "totals": {
+      "files": 7,
+      "lines": 1716,
+      "hits": 1543,
+      "misses": 151,
+      "partials": 22,
+      "coverage": 89.91,
+      "branches": 114,
+      "methods": 0,
+      "sessions": 2,
+      "complexity": 0.0,
+      "complexity_total": 0.0,
+      "complexity_ratio": 0,
+      "diff": 0
+    },
+    "uploads": [
+      {
+        "flag": "align-python-assurance",
+        "upload_object_id": "139ed6dc-f713-434d-bd70-fc6305b82692",
+        "state": "merged",
+        "state_name": "MERGED",
+        "state_id": 6,
+        "created_at": "2026-12-20 01:17:50.115307+00:00",
+        "updated_at": "2026-12-20 01:17:55.755566+00:00",
+        "build_url": "https://github.com/edithatogo/align/actions/runs/50563664582",
+        "artifact_id": 17340696295,
+        "submission_job": 156020980452
+      },
+      {
+        "flag": "rust-core",
+        "upload_object_id": "505cdf1c-52a9-46e0-9ace-f6b00cf4706e",
+        "state": "merged",
+        "state_name": "MERGED",
+        "state_id": 6,
+        "created_at": "2026-12-20 01:17:50.927629+00:00",
+        "updated_at": "2026-12-20 01:17:55.755570+00:00",
+        "build_url": "https://github.com/edithatogo/align/actions/runs/50563664582",
+        "artifact_id": 17340910131,
+        "submission_job": 156020980413
+      }
+    ],
+    "metric_scope": "Provider aggregate totals and normalized source report totals are retained separately; partial-line conventions are not equated.",
+    "github_observation": "Five check runs on the published head succeeded; no additional commit-status contexts or standalone Codecov check runs were returned for head or measured merge commit.",
+    "R06_status": "Measurement, exact report binding, separate OIDC submission and provider processing verified for this measured candidate"
+  },
+  "producer": {
+    "repository": "edithatogo/repository-standards",
+    "received_revision": "d88303bf133e887c68a05602c462b5f8fd3f894e",
+    "required_source_files_verified": 23,
+    "source_manifest": {
+      "path": "conductor/standards-source.sha256",
+      "sha256": "ab2b71a597056acb0a01b9b91c54b7ea70d42c618fae395d581b32b5cd83ce07"
+    },
+    "collector": {
+      "repository": "edithatogo/digitalequity",
+      "revision": "0abdd804f40105f76027c4324607b619c7006b44",
+      "sha256": "f86eca2f94909be153d823bff3926bfb9ad8a97a5aafa199b178ce1ed08ea918"
+    }
+  },
+  "retained_failed_attempts": [
+    {
+      "source": "2090fc696a6fcbdad732bb61ab1e496a11a981be",
+      "tree": "8ca1a7f11ddcb7452f4429f6b906cd68caeb9c90",
+      "generated_at": "2026-12-20T01:01:05.047885+00:00",
+      "result": "fail",
+      "failed_checks": [
+        "native/clippy",
+        "native/suite-list",
+        "dependency/toolchain",
+        "privacy/source"
+      ],
+      "skipped_checks": [
+        "native/suite-inventory",
+        "native/tests-all",
+        "native/results-all",
+        "native/tests-minimal",
+        "native/results-minimal",
+        "coverage/rust",
+        "coverage/rust-tests",
+        "coverage/normalize",
+        "dependency/policy"
+      ],
+      "observed_reasons": [
+        "Rust compiler processes ended with signal9/SIGKILL while compiling serde_derive and serde_core; Cargo exited101.",
+        "cargo-deny was absent; dependency/toolchain exited1 and policy remained skipped.",
+        "The privacy interpreter was unprovisioned; privacy/source could not start and exited127."
+      ],
+      "retention": "Exact source, result, check outcomes, exits and diagnostics survive in tool transcript. Original local receipt/raw-log files were lost with the previous executor; no unavailable hashes are invented.",
+      "disposition": "Retained as a failed local attempt; later hosted success does not relabel it."
+    }
+  ],
+  "independent_review": {
+    "public_record": "conductor/reviews/2026-12-20-core-local-qualification.json",
+    "record_sha256": "a75b02b8473b82d1d300aa45837d327c5331bd66fefb3436b6d9d095dd753657",
+    "reviewed_source": "e1a98e43fccfed2a4cefc35b1799e5aeaa5dc330",
+    "reviewed_tree": "9498d1b50db3b99a1bdf00a74ed1e2feecb9c696",
+    "review_findings": {
+      "core": "No unresolved material finding at the exact source. Reviewed bounded evidence assessment, authority transitions, graph/coverage and retained bridge.",
+      "verification": "All source/artifact hashes matched and canonical offline consistency passed. Required suite and LCOV inventories were genuine. Python version and expected-failure handling require the inherited A16 collector during integration."
+    },
+    "product_source_hashes": {
+      "src/bridge.rs": "ae042470b09b2216514c05887487c30fb3ccb9c9e7eef0c2bd889ae5970edd75",
+      "src/contracts.rs": "216f87c8dc64147e166f944b43c22d097728ffd776b37ff77848f49e5a3000a0",
+      "src/evidence.rs": "065108b3ee9ee433602696843892e0952d06968e464ec058c9761ee7d648da8d",
+      "src/graph.rs": "f422f84ca713cc2c7c022cfaaa40c6b7918ee98e40b7d98eb53010757c9fd94f",
+      "src/lib.rs": "91d3cfb6a5605954677b9c85e9a1c8e58f189cc39d9d3d5881ecc7b3ef1db68d"
+    },
+    "identical_product_source_files_verified_against_hosted_inventory": 5,
+    "scope": "Existing independent core review maps to identical product-source bytes; this index adds hosted-artifact and provider observation."
+  },
+  "received_parent_followup": {
+    "parent_head": "d5c0f612b8151cc323e6fef57c5886d0260bb33a",
+    "parent_receiving_commit": "7c3cb90bec9845a913174ec3faac32f79c604d0b",
+    "workflow_delta": "Assign source_status from git status before testing emptiness, preserving query failure under bash -e.",
+    "native_checks_and_provider_jobs_unchanged_in_that_delta": true,
+    "scope": "This later workflow/docs integration is not represented as executed by run50563664582."
+  },
+  "later_integrator_observations": {
+    "source": "Parent integrator observations; separate from independently downloaded first-candidate artifacts",
+    "candidate_head": "3da6471918b0ea64b54d334d77da4e227b8a2354",
+    "ci_run": 50564342144,
+    "three_workflows": "reported successful",
+    "main": "7c3cb90bec9845a913174ec3faac32f79c604d0b",
+    "main_protected": true,
+    "required_status_contexts": 3,
+    "enforcement": "everyone",
+    "additional_admin_protection_attributes": "unknown; administrative GET returned403"
+  },
+  "authority": {
+    "canonical_provenance_verified": false,
+    "receiving_main_verified": false,
+    "whole_track_acceptance": false,
+    "a16_complete": false,
+    "scientific_acceptance": false,
+    "release_acceptance": false,
+    "agentic_commissioning": false
+  }
+}

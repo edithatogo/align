@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "repository": "edithatogo/rcagent",
+  "revision": "379669bbe71495bae9542cd4afa04dbd3edf7afc",
+  "license": "Apache-2.0",
+  "source": {
+    "upstream_path": "tools/decision_model_contracts.py",
+    "local_path": "rcagent_dm02.py",
+    "git_blob_sha1": "9d2232a90a0a184fc84a3ae88daadebd3806d458",
+    "sha256": "0da967a05bb9c00f24beea2b5788dddfdafe72b1c86f3aba8bd61347f1f27118",
+    "bytes": 30229,
+    "modified": false
+  },
+  "license_file": {
+    "upstream_path": "LICENSE",
+    "local_path": "LICENSE-rcagent.txt",
+    "git_blob_sha1": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "bytes": 11358,
+    "modified": false
+  },
+  "execution_scope": {
+    "function": "gate_disposition",
+    "method": "Compile the unchanged function AST from the identity-checked complete source; supply all eight Boolean arguments explicitly.",
+    "cases": 256,
+    "whole_provider_module_qualified": false,
+    "historical_mapping_replay": false,
+    "explanation_reason_oracle": false
+  },
+  "upstream_root_notice_file": null,
+  "observation_date": "2026-12-20"
+}

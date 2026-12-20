@@ -4,6 +4,7 @@ PYTHON ?= python3
 STANDARDS_ROOT ?=
 DONOR_ROOT ?=
 ALIGN_EVIDENCE_ROOT ?=
+export CARGO_TARGET_DIR
 ASSURANCE = $(PYTHON) -I -B scripts/verify.py --standards-root "$(STANDARDS_ROOT)" --donor-root "$(DONOR_ROOT)" --output-dir "$(ALIGN_EVIDENCE_ROOT)"
 
 assurance-inputs:
@@ -28,8 +29,8 @@ verify-plan:
 
 verify-native:
 	$(PYTHON) -I -B -c 'from pathlib import Path; import sys; p = Path(sys.argv[1]); sys.exit(0 if p.is_absolute() and not p.resolve().is_relative_to(Path.cwd().resolve()) else "CARGO_TARGET_DIR must be absolute and outside the checkout")' "$(CARGO_TARGET_DIR)"
-	$(PYTHON) -I -B scripts/verify.py --check-bootstrap
 	cargo fmt --all --check
 	cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
 	cargo test --locked --all-features
+	cargo test --locked --no-default-features
 	RUSTDOCFLAGS="-D warnings" cargo doc --locked --no-deps
