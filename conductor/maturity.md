@@ -1,6 +1,6 @@
 # Hardening and maturity criteria
 
-Align is currently a planning/foundation candidate. The Rust package has no mapping engine. These are acceptance criteria, not claims of completed maturity.
+Align has a deterministic documentary core candidate. Its implementation does not close private historical replay, installed-consumer, hosted-provider or operating gates. These remain acceptance criteria, not claims of completed maturity.
 
 | Gate | Outcome | Required evidence | Tracks |
 |---|---|---|---|

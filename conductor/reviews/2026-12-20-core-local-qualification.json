@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "scope": "local public deterministic core qualification, before A16 integration",
+  "source_revision": "e1a98e43fccfed2a4cefc35b1799e5aeaa5dc330",
+  "source_tree": "9498d1b50db3b99a1bdf00a74ed1e2feecb9c696",
+  "result": "pass",
+  "canonical_receipt_sha256": "f26c137d9f14a2430af1404a622618947e3352a6f53e2008106ef2c649f3257a",
+  "canonical_receipt_checks": [
+    {
+      "name": "standards-source",
+      "result": "pass"
+    },
+    {
+      "name": "toolchain",
+      "result": "pass",
+      "duration_seconds": 0.050095,
+      "evidence": "toolchain.log"
+    },
+    {
+      "name": "cargo",
+      "result": "pass",
+      "duration_seconds": 0.056543,
+      "evidence": "cargo.log"
+    },
+    {
+      "name": "plan",
+      "result": "pass",
+      "duration_seconds": 0.851548,
+      "evidence": "plan.log"
+    },
+    {
+      "name": "python-contracts",
+      "result": "pass",
+      "duration_seconds": 1.563953,
+      "evidence": "python-contracts.log"
+    },
+    {
+      "name": "reference-oracle",
+      "result": "pass",
+      "duration_seconds": 0.533749,
+      "evidence": "reference-oracle.log"
+    },
+    {
+      "name": "reference-bridge",
+      "result": "pass",
+      "duration_seconds": 9.673868,
+      "evidence": "reference-bridge.log"
+    },
+    {
+      "name": "rust-suite-inventory",
+      "result": "pass",
+      "duration_seconds": 7.698183,
+      "evidence": "rust-suite-inventory.log"
+    },
+    {
+      "name": "native",
+      "result": "pass",
+      "duration_seconds": 19.517541,
+      "evidence": "native.log"
+    },
+    {
+      "name": "coverage-tool",
+      "result": "pass",
+      "duration_seconds": 0.074031,
+      "evidence": "coverage-tool.log"
+    },
+    {
+      "name": "rust-coverage",
+      "result": "pass",
+      "duration_seconds": 27.727897,
+      "evidence": "rust-coverage.log"
+    },
+    {
+      "name": "coverage-inventory",
+      "result": "pass",
+      "evidence": "coverage-inventory.json"
+    },
+    {
+      "name": "source-stability",
+      "result": "pass"
+    },
+    {
+      "name": "commit-identity",
+      "result": "pass",
+      "reason": "clean_tested_commit"
+    }
+  ],
+  "artifact_hashes": [
+    {
+      "path": "cargo.log",
+      "sha256": "ebd7bb0145f6e359952d668b58f92ead8ac3544ae7f40bb44a417c951f6c4889"
+    },
+    {
+      "path": "coverage-inventory.json",
+      "sha256": "7dc5c9967c27839876de0f40db8880ec580bc06153d9d6f9c70c0bd98671a902"
+    },
+    {
+      "path": "coverage-tool.log",
+      "sha256": "35c027b707427b0becc406096c32bd507961068f5d869735d7997da10bf44fd7"
+    },
+    {
+      "path": "execution.json",
+      "sha256": "52bc83b4a0727ced3d9cd146f2691cd39161ef4acacfbe80c52f25f0fa088f14"
+    },
+    {
+      "path": "lcov.info",
+      "sha256": "5e53650363482860f1bf3af4c176c88926c68e18c46bb2d29560c77418fdbae1"
+    },
+    {
+      "path": "native.log",
+      "sha256": "ad4dd7ef47f1fed9be6cc9efd99478c2ad0606f0f69f4042e69534f90a1c670b"
+    },
+    {
+      "path": "plan.log",
+      "sha256": "bc8c5e05eeeb7279e6c97addc07ddf0d715aa8a20c9663f51f1181c1a08750b5"
+    },
+    {
+      "path": "python-contracts.log",
+      "sha256": "a86189b8fc172c58bd23d799e7ccc64a71d68f98e167294ad56e3711dd748109"
+    },
+    {
+      "path": "raw-lcov.info",
+      "sha256": "659c2aed43e8182eb7de4c9bae5d5fc18263f37bb2f3d2578966ff7096446341"
+    },
+    {
+      "path": "reference-bridge.log",
+      "sha256": "0f951df6dfc9070970d3dd0fc7266626c0fa59fe097fa30a9f59a5001c6e58a7"
+    },
+    {
+      "path": "reference-oracle.log",
+      "sha256": "bc682872d2ecd8aebdb9b62f09c482c3fde651e3fcd13c463c9c64122948e11f"
+    },
+    {
+      "path": "rust-coverage.log",
+      "sha256": "f5c5d100cd73b9cac0ff615cc8a18fac2c93407bc44510ccbe74886ce77de2b6"
+    },
+    {
+      "path": "rust-suite-inventory.log",
+      "sha256": "e74610c765fcaf8d23b83e36566b6ae4fa2b550c858f8a568ecef6491a1263dd"
+    },
+    {
+      "path": "toolchain.log",
+      "sha256": "fe42589528a60ccc76afa988855ba06100ffea2da4b0ca92661d100f42268b1d"
+    }
+  ],
+  "toolchains": {
+    "rust": "1.100.1",
+    "python": "3.15.3",
+    "cargo_llvm_cov": "0.8.7"
+  },
+  "tests": {
+    "rust_all_features": 57,
+    "rust_no_default_features": 49,
+    "python_tooling": 11,
+    "python_retained_reference": 6,
+    "skipped": 0,
+    "failed": 0
+  },
+  "rust_line_coverage": {
+    "hit": 1092,
+    "found": 1157,
+    "percentage": 94.3820224719101,
+    "scope": "src/{bridge,contracts,evidence,graph}.rs"
+  },
+  "independent_reviews": {
+    "core": "No unresolved material finding at the exact source. Reviewed bounded evidence assessment, authority transitions, graph/coverage and retained bridge.",
+    "verification": "All source/artifact hashes matched and canonical offline consistency passed. Required suite and LCOV inventories were genuine. Python version and expected-failure handling require the inherited A16 collector during integration."
+  },
+  "resolved_findings": [
+    "Replace blocking bridge pipe threads with bounded nonblocking polling and direct-child/process-group cleanup.",
+    "Validate observed metadata before hashing; account per-assessment hashing/reference budgets and cache ranges without trusting another span digest.",
+    "Classify in-scope unavailable source premises as unresolved while retaining edition-query exclusion."
+  ],
+  "source_hashes": {
+    "src/bridge.rs": "ae042470b09b2216514c05887487c30fb3ccb9c9e7eef0c2bd889ae5970edd75",
+    "src/contracts.rs": "216f87c8dc64147e166f944b43c22d097728ffd776b37ff77848f49e5a3000a0",
+    "src/evidence.rs": "065108b3ee9ee433602696843892e0952d06968e464ec058c9761ee7d648da8d",
+    "src/graph.rs": "f422f84ca713cc2c7c022cfaaa40c6b7918ee98e40b7d98eb53010757c9fd94f",
+    "src/lib.rs": "91d3cfb6a5605954677b9c85e9a1c8e58f189cc39d9d3d5881ecc7b3ef1db68d"
+  },
+  "provenance_verified": false,
+  "provider_acceptance": "not observed by this local receipt",
+  "receiving_main": "not observed by this local receipt",
+  "remaining_holds": [
+    "Restricted historical replay permission and execution.",
+    "Actual external-consumer shadow/rollback and caller retirement.",
+    "Hosted coverage/provider acceptance and protected receiving-main evidence.",
+    "Full A16 assurance, distribution and operating maturity are separate gates."
+  ]
+}

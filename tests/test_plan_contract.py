@@ -19,6 +19,9 @@ class PlanContract(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         shutil.copytree(ROOT / "conductor", self.root / "conductor")
+        for name in ("docs", "examples", "src"):
+            if (ROOT / name).is_dir():
+                shutil.copytree(ROOT / name, self.root / name)
         for name in ("README.md", "AGENTS.md"):
             shutil.copyfile(ROOT / name, self.root / name)
         self.track = self.root / "conductor/tracks/A00-bootstrap-and-estate-admission"

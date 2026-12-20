@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "scope": "bounded deterministic graph full recomputation; no baseline comparison or speedup claim",
+  "tested_core_revision": "e1a98e43fccfed2a4cefc35b1799e5aeaa5dc330",
+  "started_at": "2026-12-20T00:47:31.558913+00:00",
+  "exit_code": 0,
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu_count": 9,
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "benchmark_sha256": "859032fbdd18c473aef643754892959ef3663f970bcdf0028e246217dc0c61df",
+  "binary_sha256": "49541bce0b296eb49f59190843c5160cd8d606f1456872160debaa6fe12b2dd4",
+  "resources": {
+    "wall_seconds": 0.059251546999803395,
+    "user_seconds": 0.054848999999999995,
+    "system_seconds": 0.003369,
+    "max_rss_kib": 11136,
+    "filesystem_input_blocks": 0,
+    "filesystem_output_blocks": 8,
+    "voluntary_context_switches": 1,
+    "involuntary_context_switches": 1,
+    "observed_peak_threads": 1
+  },
+  "thread_sampling_seconds": 0.001,
+  "thread_limitations": "Sampled peak can miss shorter-lived threads. Benchmark code launches no additional threads.",
+  "cache_policy": "one in-process warmup per fixture; 20 ordered full recomputations; no cache flushing",
+  "resource_policy": "100000 traversal work units, 512 output requirements, depth512, 2 seconds per iteration; memory/disk observed but not a cross-platform acceptance threshold",
+  "workloads": [
+    {
+      "assertions": 255,
+      "fixture_sha256": "2d891f68853892ca3496ce6a1d7ee6e613286a9c34e859d84fe901dc22c6c0c7",
+      "max_depth": 512,
+      "max_microseconds": 1071,
+      "max_requirements": 512,
+      "max_work": 100000,
+      "median_microseconds": 519,
+      "nodes": 256,
+      "repetitions": 20,
+      "wall_budget_seconds_per_iteration": 2,
+      "warmup": 1,
+      "workload": "sparse"
+    },
+    {
+      "assertions": 256,
+      "fixture_sha256": "571a13aa1a33811d49c32e0cd4720921f80d7fb880e95a794dc2a31c11a1af98",
+      "max_depth": 512,
+      "max_microseconds": 974,
+      "max_requirements": 512,
+      "max_work": 100000,
+      "median_microseconds": 405,
+      "nodes": 256,
+      "repetitions": 20,
+      "wall_budget_seconds_per_iteration": 2,
+      "warmup": 1,
+      "workload": "cyclic"
+    },
+    {
+      "assertions": 992,
+      "fixture_sha256": "4b81c8021ddef9594c3dd8b271f42c2d9d3bb6c590713e246544793ef80d939c",
+      "max_depth": 512,
+      "max_microseconds": 2033,
+      "max_requirements": 512,
+      "max_work": 100000,
+      "median_microseconds": 1147,
+      "nodes": 32,
+      "repetitions": 20,
+      "wall_budget_seconds_per_iteration": 2,
+      "warmup": 1,
+      "workload": "dense"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "2026-12-20-core-benchmark-workloads.jsonl",
+      "sha256": "c224f7414ea8073bf2cd77a4fa922e580ddc2c7cd4f42a9ed1c712575662b96e"
+    },
+    {
+      "path": "2026-12-20-core-benchmark-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "statistic": "median_microseconds is the upper median (sorted observation index10 of20), not the arithmetic mean of the two central observations",
+  "build_argv": [
+    "cargo",
+    "bench",
+    "--locked",
+    "--bench",
+    "recompute",
+    "--no-run",
+    "--message-format=json"
+  ],
+  "executable_relative_to_cargo_target": "release/build/align/4398013348b984aa/out/recompute-4398013348b984aa",
+  "execution_argv": [
+    "<CARGO_TARGET_DIR>/release/build/align/4398013348b984aa/out/recompute-4398013348b984aa"
+  ],
+  "resource_observer": "Python os.wait4 child rusage and /proc child status sampled at1ms"
+}

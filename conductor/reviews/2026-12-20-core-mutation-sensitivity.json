@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "scope": "predeclared bounded core-guard fault injection; not broad mutation-tool qualification",
+  "repository": "edithatogo/align",
+  "revision": "e1a98e43fccfed2a4cefc35b1799e5aeaa5dc330",
+  "declared_manifest_sha256": "fa9f18976c7128b3dd6480242fcf919ec9d2ff322d296277a0c48f2ff726026b",
+  "baseline_receipt_sha256": "f788dc49a0980e8f10f167f90320adc289b603943d51d9ec189cc1fb13ab224c",
+  "completed_at": "2026-12-20T00:51:01.001748+00:00",
+  "declared": 8,
+  "executed": 8,
+  "counts": {
+    "detected_by_assertion": 8,
+    "survived": 0,
+    "compile_error": 0,
+    "timeout": 0,
+    "execution_error_or_unclassified": 0
+  },
+  "cases": [
+    {
+      "id": "E01-privacy-forwarding",
+      "disposition": "detected_by_assertion",
+      "exit_code": 101,
+      "receipt_sha256": "0889ea7bfb0045098f3391abea3bc8a18b372b3c611165ede0e41c55215e9541",
+      "output_sha256": "9fc21049d806bf38acbc9b281007225f69a25380277b3f0f58de4e91567c56f3"
+    },
+    {
+      "id": "E02-trusted-reviewer",
+      "disposition": "detected_by_assertion",
+      "exit_code": 101,
+      "receipt_sha256": "c6e852938516a2103ef39ad747bf0d08ddd880809b905b38dcabf77c68de9c23",
+      "output_sha256": "b358729a3c0d83665d51eeff047e24ee44932d4dfd558aba67fa70c675e5fcb4"
+    },
+    {
+      "id": "E03-complete-reviewer-scope",
+      "disposition": "detected_by_assertion",
+      "exit_code": 101,
+      "receipt_sha256": "11c9c1471ee6ceed0bee6160bc661b4bb653fa843d1e7eade1ad6292e0ce1ca7",
+      "output_sha256": "b9a57049b70fa3ebc2476a7a6109ea0588b6ee8c950eba49a689512bbb0bea8b"
+    },
+    {
+      "id": "E04-source-revision",
+      "disposition": "detected_by_assertion",
+      "exit_code": 101,
+      "receipt_sha256": "16c2d7d13b25eedb80a224c67e098084c7bf7e9e3239239fb03a45c4cb3d8a37",
+      "output_sha256": "8aa5c412a47bce1b57e43c69265228ecfb709e6770f8fa497c9580cf4c833b99"
+    },
+    {
+      "id": "E05-complete-premises",
+      "disposition": "detected_by_assertion",
+      "exit_code": 101,
+      "receipt_sha256": "b42f1466a7b8a48d900768c04e1d5660ea7e1df5b26057f45c87c1cae7bb48c8",
+      "output_sha256": "f3322a12e9828e4d836b638dbb0763305383338c7af6b7fdba34dc921918b7bb"
+    },
+    {
+      "id": "E06-conflict-forwarding",
+      "disposition": "detected_by_assertion",
+      "exit_code": 101,
+      "receipt_sha256": "61850bc15e0f6d1d4fb294e46c454451f4ad3954cac213042ed76b98fb14187b",
+      "output_sha256": "830cfbadabeb04ea0a5b5cfb99ad2b26e62c3cebedc8f74804d2dbb276f77544"
+    },
+    {
+      "id": "E07-uncertainty-forwarding",
+      "disposition": "detected_by_assertion",
+      "exit_code": 101,
+      "receipt_sha256": "cb98fd597bbc7dd6bba455ada5288e6cf05bfac07a955edfbaf1873a6d768457",
+      "output_sha256": "808c81451e0218c08b6864faca2220235e1705a33276a21154a72aecc89af542"
+    },
+    {
+      "id": "E08-calibration-forwarding",
+      "disposition": "detected_by_assertion",
+      "exit_code": 101,
+      "receipt_sha256": "992d66d87cec0613dda7e888c918cc1ca5234f1314bd628b0c85b2bd45f241b6",
+      "output_sha256": "dc4edfaacdb4b4cbe0a10d54b3a3f9f193b9b2c9cb12f7fce4646d662e71c0d4"
+    }
+  ],
+  "limitations": [
+    "Eight predeclared guard mutations only; not a global mutation score.",
+    "No cargo-mutants/cargo-fuzz qualification or equivalent-mutant classification is claimed.",
+    "Provider implementation, hashes and crypto primitives were unchanged.",
+    "The main repository worktree was read only; committed snapshot excludes concurrent graph-test edits."
+  ],
+  "baseline_tests_passed": 20,
+  "record_origin": "Retained external local mutation evidence; per-case original receipts and logs remain in the private task evidence bundle, with public-safe summary only.",
+  "qualifications": [
+    "Every mutant compiled and its single selected native test failed at runtime with an assertion or expected-error mismatch.",
+    "The privacy-forwarding mutation changed the required explanation while another guard retained abstention.",
+    "The core source reviewed here was unchanged during A16 harness integration."
+  ],
+  "original_summary_sha256": "87017b9c978badcdd72a74f4cf45da91f4498df421da82028fbc86a42583096d"
+}

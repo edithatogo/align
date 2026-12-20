@@ -10,29 +10,29 @@ Owner: the selected work-package integrator; implementation has one writer, inde
 
 ## Phase 1: Algorithm selection
 
-- [ ] **A04.01 — Specify projections and denominators.**
+- [x] **A04.01 — Specify projections and denominators.**
   Deliver: Define which edge kinds and edition scopes enter each metric; distinguish unmatched, missing, inapplicable and zero-population results.
   Verify: R02(coverage_contracts): each metric has a hand-computable small oracle and an explicit denominator.
 
-- [ ] **A04.02 — Reuse a graph implementation selectively.**
+- [x] **A04.02 — Reuse a graph implementation selectively.**
   Deliver: Compare standard collections with petgraph for the actual traversal/graph operations; use an incidence graph for N:M assertions before a new hypergraph store.
   Verify: R11: record dependency features, order behavior and measured need; no generic graph database is invented.
 
 ## Phase 2: Implementation and correctness
 
-- [ ] **A04.03 — Implement bounded deterministic traversals.**
+- [x] **A04.03 — Implement bounded deterministic traversals.**
   Deliver: Cover typed direction, cycles, isolates, multiple edges, recursion/path limits, disconnected graphs and stable tie-breaking.
   Verify: R02(graph_contracts): finite bounded outputs agree with exhaustive small graphs; path existence never implies requirement equivalence.
 
-- [ ] **A04.04 — Implement coverage and gap summaries.**
+- [x] **A04.04 — Implement coverage and gap summaries.**
   Deliver: Return typed counts, partial coverage and missingness with exact source/edition filters; serialize stable JSON.
   Verify: R02(coverage_contracts): counts reconcile to source inventories and zero denominators remain explicit.
 
-- [ ] **A04.05 — Add valid metamorphic relations.**
+- [x] **A04.05 — Add valid metamorphic relations.**
   Deliver: Test label renaming, permissible input permutations and addition of irrelevant disconnected nodes, stating each precondition.
   Verify: R04: relation tests reject deliberately invalid transformations and preserve shrunk counterexamples/seeds.
 
-- [ ] **A04.06 — Establish a bounded reference workload.**
+- [x] **A04.06 — Establish a bounded reference workload.**
   Deliver: Add synthetic sparse/dense/cyclic cases and measure full recomputation under A20 budgets before introducing caches or parallelism.
   Verify: R07: correctness oracle passes first; measurements include fixture digest, toolchain and resource limits.
 
@@ -49,3 +49,9 @@ Owner: the selected work-package integrator; implementation has one writer, inde
 ## Evidence and stop conditions
 
 Every task uses the receipt contract in R10: exact source/candidate/receiving identities, actual argv or bounded observation procedure, timestamps, toolchain, inputs/configuration/seed, raw-output digests, pass/fail/skip/unknown and reviewer disposition. Keep private evidence in its authorised store with public-safe references. Unmet required criteria stay unchecked. Conditional research can be explicitly deferred; an unavailable required capability cannot be marked complete.
+
+## Recorded implementation evidence — 20 December 2026
+
+The checked implementation tasks are supported by the [source-bound local core qualification](../../reviews/2026-12-20-core-local-qualification.json), [bounded guard mutation record](../../reviews/2026-12-20-core-mutation-sensitivity.json), and [reference workload record](../../reviews/2026-12-20-core-benchmark.json), together with the linked implementation contracts. These records identify the exact pre-integration core source; native source identities remain unchanged while the compatible A16 harness is integrated. Candidate/receiving tasks and any historical-private, provider or consumer criteria remain open until their own evidence is observed. Whole-track status and prerequisites remain in progress.
+
+A04.05 uses deterministic finite fixtures and a connected-node negative control; no random generator or seed-dependent shrinking is claimed. A04.06 is a bounded local workload baseline with resource observations; it is not a cross-platform budget or comparative speedup claim.

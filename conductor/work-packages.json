@@ -75,52 +75,123 @@
     },
     {
       "id": "WP-A16-ASSURANCE",
-      "objective": "Receive the current implemented-surface deterministic assurance foundation requested by the user; preserve all missing domain/native/parity criteria and A16 prerequisites as required holds. This preparatory scope does not claim A16 readiness or completion.",
+      "objective": "Extend the compatible A16 assurance candidate with the public deterministic core through A00, A01, A02, A03, A04 and A07. One integration reservation reuses the pinned collector. Historical private replay, real consumer cutover, provider processing and full A16 acceptance remain distinct until observed.",
       "status": "active",
       "milestones": [
+        "A00",
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A07",
         "A16"
       ],
       "integrator": "maintainer",
-      "branch": "conductor/a16-assurance",
-      "pull_request": 5,
+      "branch": "feat/deterministic-core-20261220",
+      "pull_request": null,
       "acceptance": [
-        "Run actual current-surface checks with source-bound canonical receipts and external bounded evidence.",
-        "Reject missing/empty/skipped suites, false canonical success, unpinned producers, source drift and missing outputs; preserve failed attempts.",
-        "Obtain independent read-only review, ordinary hosted execution and receiving evidence for the exact owned scope.",
-        "Keep A00/A02/A03 prerequisites and domain/parity/property/mutation/fuzz/LLVM criteria open; no release or scientific acceptance."
+        "The existing foundation is reconciled with current GitHub observations; one integrator and exact-source native/plan/privacy/dependency evidence are retained.",
+        "Versioned bounded contracts, source-linked review, deterministic graph and coverage, and an explicitly selected retained-process bridge have independent tests.",
+        "Public provider parity and rollback are measured; restricted historical replay and actual downstream cutover remain separately held if unavailable.",
+        "Receiving-main acceptance and external controls are recorded only after actual review, integration and observation."
       ],
       "context": [
         "AGENTS.md",
-        "conductor/assurance.md",
+        "conductor/index.md",
+        "conductor/product.md",
+        "conductor/product-guidelines.md",
+        "conductor/tech-stack.md",
         "conductor/requirements.md",
         "conductor/design.md",
+        "conductor/dependencies-review.md",
+        "conductor/standards-applicability.md",
         "conductor/acceptance-recipes.md",
         "conductor/maturity.md",
-        "conductor/standards-applicability.md",
-        "conductor/standards-lock.json",
         "conductor/workflow.md",
+        "conductor/standards-lock.json",
+        "conductor/tracks/A00-bootstrap-and-estate-admission/plan.md",
+        "conductor/tracks/A01-reuse-rights-and-baselines/plan.md",
+        "conductor/tracks/A02-contracts-and-incremental-bridge/plan.md",
+        "conductor/tracks/A03-evidence-and-adjudication/plan.md",
+        "conductor/tracks/A04-graph-and-deterministic-analytics/plan.md",
+        "conductor/tracks/A07-migration-and-parity/plan.md",
+        "conductor/assurance.md",
         "conductor/tracks/A16-deterministic-assurance/plan.md"
       ],
       "writers": [
         {
           "owner": "integrator",
           "paths": [
-            "scripts/",
-            "tests/",
-            "Makefile",
-            ".coveragerc",
-            ".github/workflows/",
+            "Cargo.toml",
+            "Cargo.lock",
+            "deny.toml",
+            "conductor/",
             "README.md",
-            "conductor/"
+            "src/graph.rs",
+            "src/bridge.rs",
+            "tests/graph_contracts.rs",
+            "tests/coverage_contracts.rs",
+            "tests/bridge_contracts.rs",
+            "tests/parity.rs",
+            "tests/consumer_contracts.rs",
+            "benches/",
+            "examples/retained_bridge.rs",
+            "docs/graph.md",
+            "docs/bridge.md",
+            "docs/core-delivery.md",
+            "tests/test_plan_contract.py",
+            ".github/bootstrap-source.sha256",
+            ".github/community-bootstrap.json",
+            "scripts/check_plan.py"
+          ]
+        },
+        {
+          "owner": "core-contracts",
+          "paths": [
+            "src/contracts.rs",
+            "src/evidence.rs",
+            "src/lib.rs",
+            "tests/contracts.rs",
+            "tests/evidence_contracts.rs",
+            "tests/disposition_contracts.rs",
+            "tests/evidence_retraction.rs",
+            "tests/support/mod.rs",
+            "examples/documentary_map.rs",
+            "docs/contracts.md"
+          ]
+        },
+        {
+          "owner": "foundation-assurance",
+          "paths": [
+            "Makefile",
+            ".github/workflows/ci.yml",
+            ".github/workflows/coverage.yml",
+            "scripts/verify.py",
+            "tests/test_verification_harness.py",
+            "tests/test_plan_assurance.py",
+            ".coveragerc",
+            "scripts/native_assurance.py",
+            "tests/test_native_assurance.py"
+          ]
+        },
+        {
+          "owner": "reuse-review",
+          "paths": [
+            "docs/reuse-ledger.md",
+            "docs/migration.md",
+            "docs/dependency-admission.md",
+            "docs/rights.md",
+            "tests/fixtures/reference/"
           ]
         }
       ],
       "evidence": [],
       "exclusions": [
-        "src/ and Cargo runtime dependencies; mapping engine and private RACMA inputs",
-        "publication, licensing choices, new credentials/spend or settings bypass",
-        "A16 completion until its domain/native/parity prerequisites and acceptance are received",
-        "other repositories and autonomous agent commissioning"
+        "Private source identities, records, historical analyses and restricted receipts in public artifacts.",
+        "Package publication, new credentials or paid services, repository visibility and donor retirement.",
+        "Automatic scientific, clinical or institutional approval; unqualified controller activation.",
+        "Other repositories remain with their existing work-package owner.",
+        "A16 full-track completion remains separate from the received public implementation surface; the existing candidate PR5 is the integration base."
       ]
     }
   ]

@@ -3,6 +3,21 @@ name = "align"
 version = "0.1.0"
 edition = "2024"
 publish = false
-description = "Evidence-grounded framework alignment (planning-stage starter)"
+description = "Deterministic evidence-grounded framework alignment"
+
+[features]
+default = []
+process-bridge = ["dep:nix"]
 
 [dependencies]
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+sha2 = "0.11.3"
+evidence-gate = { git = "https://github.com/edithatogo/repository-standards.git", rev = "1fea75cea56f0a71a789c62422e32418aff5bcdb" }
+
+[target.'cfg(unix)'.dependencies]
+nix = { version = "0.32.0", features = ["signal", "fs"], optional = true }
+
+[[bench]]
+name = "recompute"
+harness = false
