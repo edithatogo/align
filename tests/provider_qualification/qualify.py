@@ -95,13 +95,17 @@ def main() -> int:
     target = collector.no_symlink_components(args.target_dir.absolute())
     if target.is_relative_to(ROOT):
         raise ValueError("Cargo output must remain outside the source checkout")
+    input_hashes_before = {
+        name: collector.digest(output / name) for name in ("Cargo.toml", "Cargo.lock")
+    }
     execution = collector.new_output_directory(ROOT, output / "execution")
     command = (
         "cargo", "test", "--manifest-path", str(output / "Cargo.toml"),
         "--locked", "--offline", "--lib", "--", "--test-threads=1", "--nocapture",
     )
     environment = (
-        ("RUSTUP_TOOLCHAIN", "1.100.1"), ("CARGO_TARGET_DIR", str(target)),
+        ("RUSTUP_TOOLCHAIN", "1.100.1"), ("RUSTUP_AUTO_INSTALL", "0"),
+        ("CARGO_TARGET_DIR", str(target)),
         ("CARGO_BUILD_JOBS", "1"), ("CARGO_PROFILE_DEV_DEBUG", "0"),
         ("CARGO_PROFILE_TEST_DEBUG", "0"), ("CARGO_INCREMENTAL", "0"),
         ("CARGO_NET_OFFLINE", "true"), ("ALIGN_PROVIDER_OUTPUT", str(execution)),
@@ -122,21 +126,39 @@ def main() -> int:
                             timeout_seconds=15),
             check,
         ])
+    binding_errors = []
+    try:
+        source_after = collector.source_identity(ROOT)
+    except Exception as error:
+        source_after = None
+        binding_errors.append(f"source:{type(error).__name__}")
+    input_hashes_after = {}
+    for name in input_hashes_before:
+        try:
+            input_hashes_after[name] = collector.digest(output / name)
+        except Exception as error:
+            input_hashes_after[name] = None
+            binding_errors.append(f"{name}:{type(error).__name__}")
+    bindings_unchanged = (not binding_errors and identity == source_after
+                          and input_hashes_before == input_hashes_after)
     compiler = (execution / "00-provider-rustc.log").read_text(errors="replace")
     log = execution / "02-citeweft-reference-contract.log"
     text = log.read_text(errors="replace") if log.is_file() else ""
     observed = re.findall(r"^test ([a-z0-9_]+) \.\.\. ok$", text, re.MULTILINE)
     summary = "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out;"
-    passed = (all(item["result"] == "pass" for item in records)
+    passed = (bindings_unchanged and all(item["result"] == "pass" for item in records)
               and compiler.startswith("rustc 1.100.1 ")
               and len(observed) == 5 and set(observed) == CASES and summary in text
               and not any(item.get("log_truncated") for item in commands))
     collector.write_json(execution / "qualification.json", {
         "schema_version": "align.provider-qualification-result.v1",
         "source": identity, "supplier": provenance["supplier"], "fixture": provenance["fixture"],
+        "source_after": source_after,
+        "input_bindings": {"unchanged": bindings_unchanged, "errors": binding_errors,
+                           "before": input_hashes_before, "after": input_hashes_after},
         "status": "passed" if passed else "failed", "executed_cases": observed,
-        "manifest_sha256": collector.digest(output / "Cargo.toml"),
-        "lock_sha256": collector.digest(output / "Cargo.lock"),
+        "manifest_sha256": input_hashes_before["Cargo.toml"],
+        "lock_sha256": input_hashes_before["Cargo.lock"],
         "collector_revision": adapter.DONOR_REVISION, "collector_sha256": adapter.DONOR_SHA256,
         "python": sys.version, "commands": commands, "checks": records,
         "artifact_sha256": {name: collector.digest(execution / name) for name in artifacts},

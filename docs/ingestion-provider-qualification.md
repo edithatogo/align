@@ -178,7 +178,10 @@ python -I -B tests/provider_qualification/qualify.py execute \
 
 Execution uses `--locked --offline`, one build job, no debug symbols or
 incremental compilation, a 300-second command limit, and the collector's bounded
-logs. The selected in-process callables have no HTTP/provider/model runtime.
+logs. Rustup automatic installation is disabled. Source identity and the external
+manifest and lock hashes must remain unchanged across execution; a mismatch or
+unreadable final binding is retained in a failed receipt. The selected in-process
+callables have no HTTP/provider/model runtime.
 The driver requires all five named cases, zero failed/ignored/filtered cases,
 an observed Rust 1.100.1 compiler, and all five report artifacts. Failed or
 unavailable execution remains failed; reruns require fresh evidence directories.
