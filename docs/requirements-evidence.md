@@ -18,7 +18,7 @@ New modules, locks and workflows require fresh hosted and receiving evidence.
 | M04 | `docs/security-model.md`, dependency policy, rights and distribution documents; owner-selected Apache-2.0 | Current privacy/scanner/contact observations and remaining distribution gates |
 | M05 | `docs/reuse-ledger.md`, pinned evidence-gate, optional PurRDF, retained bridge, isolated CiteWeft callable qualification | Exact provider/caller reception and received opportunistic upstream fixes |
 | M06 | `docs/migration.md`, private retained-reference receipt, canonical research envelope consumer | Actual consumer reception and qualified independent studies where claimed |
-| M07 | Retained callable, `tests/parity.rs`, per-slice comparison/rollback protocol | Current private consumer repair and native runtime reception |
+| M07 | Retained callable, `tests/parity.rs`, per-slice comparison/rollback protocol | Registered selected native check accepted with [separate receiving evidence](../conductor/reviews/2026-12-20-native-consumer-status.json); each later migration slice still requires its own comparison, caller, rollback and receiving evidence |
 | M08 | `contracts`, `interchange`, round-trip/invalid/loss fixtures | Current native feature and semantic projection reception |
 | M09 | `contracts`, `evidence`, disposition/evidence/retraction suites | Exact reviewed candidate and receiving evidence |
 | M10 | Resource-limited domain APIs, `resource_contracts`, model failure outcomes and bridge controls | Current feature/platform runs; external runtime deadlines belong to admitted adapters |
