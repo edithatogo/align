@@ -17,6 +17,8 @@ verification receipt.
 | Source byte identity | `sha2` 0.11.3 | Use SHA-256 for byte identity only. Do not implement a new digest or treat matching bytes as truth or permission. |
 | Optional process bridge | Standard `Command`/Unix process-group support plus optional `nix` 0.32 signal support | Keep subprocess handling behind `process-bridge`. The initial supported target is Linux/Unix; other platforms return unsupported explicitly. Capture the exact patch/features in the lock and execution receipt. |
 | Plan/ownership/receipt verification | Pinned `repository-standards` tools | Preserve one controller, schema and receipt contract. Do not duplicate central validators. |
+| Optional lexical retrieval and RDF/SSSOM/SHACL | `purrdf-core`, `purrdf-text`, `purrdf-shapes` exactly 5.1.2 | Reuse selected components behind `semantic`; avoid the larger facade, model downloads and custom RDF/text engines. Canonical Align JSON preserves information that a binary semantic projection cannot represent. |
+| Generated property cases | Development-only `proptest` exactly 1.12.0, `std` feature | Four meaningful domain properties with actual seeded case counts; no runtime dependency or empty-suite qualification. |
 
 No default inference, Python, network, database, PDF extraction, vector index,
 native solver or optional semantic engine is required by the typed deterministic
@@ -77,10 +79,32 @@ Align remains `publish = false` until its own package-name, license, rights,
 artifact and distribution decisions are resolved. The authored unpublished
 package exception does not exempt third-party dependencies from license checks.
 
+## Optional semantic licences and source closure
+
+The selected upstream Rust release is
+[`rust-v5.1.2`](https://github.com/Blackcat-Informatics/purrdf/tree/0192b0254d3ca6cac61b27516cff85705c2275d4).
+Its minimum Rust version is 1.98; Align keeps the separately qualified 1.100.1
+compiler. The narrow components still bring their own transitive graph/SPARQL/
+shape dependencies, which appear in the lockfile, SBOM and full-feature audit.
+An optional feature is not an exemption from licence or advisory policy.
+
+`purrdf-hash` 5.1.2 includes an attributed CC-BY-4.0 word alphabet, while
+`purrdf-lex` 5.1.2 retains BSD/Unicode/ICU text-data terms in addition to its
+code licence choices. The original licence and notice files are retained
+unchanged under [third-party](../third-party/manifest.json), with upstream
+paths and digests. `deny.toml` admits only those exact package/version/term
+combinations. It does not grant a repository-wide exception or exempt future
+versions. The test-only `libfuzzer-sys` 0.4.13 NCSA term is similarly scoped.
+
+Root and fuzz dependency audits both passed locally on 20 December 2026 with
+cargo-deny 0.22.2 after configuring the environment's trusted CA and correcting
+the CLI argument order. Hosted scans bind the same policy to the final source
+and fresh advisory database. No advisory is ignored by the policy.
+
 ## Deferred additions
 
-`petgraph`, search indexes, RDF/SHACL, columnar storage, model runtimes, Rayon,
-incremental caches and benchmark frameworks remain conditional. Admit one only
+`petgraph`, additional search indexes, columnar storage, model runtimes, Rayon,
+Salsa, persistent caches and benchmark frameworks remain conditional. Admit one only
 for a named consumer or measured problem, using the same source/license/native/
 contract/rollback record. Reuse upstream fixes through their existing owner and
 receive their exact revision before changing Align's pin.

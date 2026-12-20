@@ -2,7 +2,7 @@
   "schema_version": 1,
   "enabled": false,
   "repository": "edithatogo/align",
-  "track_id": "A00-bootstrap-and-estate-admission",
+  "track_id": "A16-deterministic-assurance",
   "unit": "phase",
   "phase": null,
   "package_manifest": "conductor/work-packages.json",

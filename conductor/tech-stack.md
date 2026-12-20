@@ -1,6 +1,6 @@
 # Technology stack
 
-Start with one Rust 2024 crate, an exact reviewed toolchain and Cargo.lock. Initially there are no runtime dependencies; add serde/serde_json/thiserror or other libraries only when a selected contract needs them. Keep publish=false until distribution, licensing and package qualification are received.
+Use one Rust 2024 crate, the exact reviewed Rust 1.100.1 toolchain and Cargo.lock. The Cargo package is `align-frame`, its library import is `align`, and authored code is Apache-2.0. The default runtime reuses Serde, serde_json, SHA-2 and the pinned shared evidence gate. Optional semantic and process features reuse the selected PurRDF components and Unix process controls; Proptest is development-only. Keep publish=false until distribution and package qualification are received.
 
 Retain useful existing implementations behind bounded adapters. Python/native references stay in their qualified environment. Optional research does not add mandatory Python, GPU, inference, database or network dependencies to the core. Test default/no-default/supported feature combinations separately.
 

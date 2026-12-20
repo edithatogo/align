@@ -1,0 +1,12 @@
+@prefix a: <urn:align:v1:> .
+<urn:align:document>
+    a:documentSha256 "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" ;
+    a:schemaVersion 1 ;
+    a:assertion <urn:align:assertion:synthetic> .
+<urn:align:assertion:synthetic> a a:Assertion ;
+    a:source <urn:align:requirement:left> ;
+    a:target <urn:align:requirement:right> ;
+    a:relation a:full ;
+    a:methodRevision "manual.v1" ;
+    a:configurationSha256 "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb" ;
+    a:reviewState "proposed" .

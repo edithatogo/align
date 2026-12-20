@@ -6,6 +6,13 @@
 
 #[cfg(feature = "process-bridge")]
 pub mod bridge;
+pub mod composition;
 pub mod contracts;
+pub mod evaluation;
 pub mod evidence;
 pub mod graph;
+pub mod ingestion;
+pub mod interchange;
+pub mod lineage;
+pub mod models;
+pub mod retrieval;

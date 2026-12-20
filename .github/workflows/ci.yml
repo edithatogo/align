@@ -16,8 +16,12 @@ concurrency:
   group: align-ci-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
+  portability:
+    uses: ./.github/workflows/portability.yml
+    permissions:
+      contents: read
   assurance:
-    name: Deterministic assurance
+    name: Linux deterministic assurance
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     outputs:
@@ -92,7 +96,17 @@ jobs:
         run: |
           unset LD_LIBRARY_PATH
           bash "$ALIGN_STANDARDS_ROOT/privacy/install.sh" "$PRIVACY_PYTHON" "$RUNNER_TEMP/align-privacy"
-      - name: Prove both private interpreters under the restricted environment
+      - name: Provision hash-locked semantic reference outside source
+        env:
+          SEMANTIC_BASE_PYTHON: ${{ steps.privacy-python.outputs.python-path }}
+        run: |
+          unset LD_LIBRARY_PATH
+          "$SEMANTIC_BASE_PYTHON" -m venv --copies "$RUNNER_TEMP/align-semantic-python"
+          "$RUNNER_TEMP/align-semantic-python/bin/python" -m pip install \
+            --disable-pip-version-check --only-binary=:all: --require-hashes \
+            --report "$RUNNER_TEMP/align-semantic-install.json" \
+            -r tests/requirements-semantic-reference.lock
+      - name: Prove all private interpreters under the restricted environment
         run: |
           unset LD_LIBRARY_PATH
           "$RUNNER_TEMP/align-assurance-python/bin/python" -I -B - <<'PY'
@@ -112,7 +126,7 @@ jobs:
               "    raise SystemExit('private interpreter isolation mismatch')",
               "print('isolated Python ' + actual + ': compiled stdlib imports passed')",
           ))
-          for relative, version in (("align-assurance-python", "3.15.3"), ("align-privacy/venv", "3.15.1")):
+          for relative, version in (("align-assurance-python", "3.15.3"), ("align-privacy/venv", "3.15.1"), ("align-semantic-python", "3.15.1")):
               prefix = root / relative
               subprocess.run([str(prefix / "bin/python"), "-I", "-B", "-c", probe, version, str(prefix)], env=clean, check=True, timeout=30)
           PY
@@ -125,15 +139,59 @@ jobs:
           CARGO_TARGET_DIR: ${{ runner.temp }}/align-tool-build
           CARGO_BUILD_JOBS: '2'
         run: |
-          cargo install --locked --version 0.22.2 --root "$RUNNER_TEMP/align-tools" cargo-deny
-          cargo install --locked --version 0.8.7 --root "$RUNNER_TEMP/align-tools" cargo-llvm-cov
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/align-tools/bin" "$RUNNER_TEMP/align-tool-downloads"
+          curl --fail --location --proto '=https' --tlsv1.2 \
+            https://github.com/EmbarkStudios/cargo-deny/releases/download/0.22.2/cargo-deny-0.22.2-x86_64-unknown-linux-musl.tar.gz \
+            --output "$RUNNER_TEMP/align-tool-downloads/deny.tar.gz"
+          curl --fail --location --proto '=https' --tlsv1.2 \
+            https://github.com/taiki-e/cargo-llvm-cov/releases/download/v0.8.7/cargo-llvm-cov-x86_64-unknown-linux-gnu.tar.gz \
+            --output "$RUNNER_TEMP/align-tool-downloads/llvm-cov.tar.gz"
+          printf '9f831cfb5d03a5093c0810091a7bd3b5e4724a1288cbe5718d8ce8cef2590adf  %s\n' "$RUNNER_TEMP/align-tool-downloads/deny.tar.gz" | sha256sum --check --strict -
+          printf '9a75fe29538d3800b3da57f6f6efb64cba5c720a257bf0cb8b51f39d495a9168  %s\n' "$RUNNER_TEMP/align-tool-downloads/llvm-cov.tar.gz" | sha256sum --check --strict -
+          "$RUNNER_TEMP/align-assurance-python/bin/python" -I -B - <<'PY'
+          import os
+          from pathlib import Path
+          import tarfile
+          root = Path(os.environ["RUNNER_TEMP"])
+          for archive, binary in (("deny", "cargo-deny"), ("llvm-cov", "cargo-llvm-cov")):
+              with tarfile.open(root / "align-tool-downloads" / (archive + ".tar.gz")) as source:
+                  members = [entry for entry in source.getmembers() if entry.isfile() and Path(entry.name).name == binary]
+                  if len(members) != 1:
+                      raise SystemExit("admitted tool archive has an unexpected executable inventory")
+                  with source.extractfile(members[0]) as stream:
+                      destination = root / "align-tools" / "bin" / binary
+                      with destination.open("xb") as output:
+                          output.write(stream.read())
+                      destination.chmod(0o755)
+          PY
           cargo fetch --locked
+          cargo fetch --locked --manifest-path fuzz/Cargo.toml
           printf '%s\n' "$RUNNER_TEMP/align-tools/bin" >> "$GITHUB_PATH"
+      - name: Provision bounded mutation and fuzz tools
+        env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/align-tool-build
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/align-deep-tools"
+          curl --fail --location --proto '=https' --tlsv1.2 \
+            https://github.com/sourcefrog/cargo-mutants/releases/download/v27.1.0/cargo-mutants-x86_64-unknown-linux-gnu.tar.gz \
+            --output "$RUNNER_TEMP/align-deep-tools/mutants.tar.gz"
+          curl --fail --location --proto '=https' --tlsv1.2 \
+            https://github.com/rust-fuzz/cargo-fuzz/releases/download/0.13.2/cargo-fuzz-0.13.2-x86_64-unknown-linux-musl.tar.gz \
+            --output "$RUNNER_TEMP/align-deep-tools/fuzz.tar.gz"
+          printf 'dfe6dc37d0342c891d2829b5a695aa57c2d0edecef7e7d0399a30cc6e206411e  %s\n' "$RUNNER_TEMP/align-deep-tools/mutants.tar.gz" | sha256sum --check --strict -
+          printf 'b5b704018b63e0f151c17a057ac53b5111e1db545d1b9f72fee79f08a545931c  %s\n' "$RUNNER_TEMP/align-deep-tools/fuzz.tar.gz" | sha256sum --check --strict -
+          tar -xzf "$RUNNER_TEMP/align-deep-tools/mutants.tar.gz" -C "$RUNNER_TEMP/align-tools/bin" cargo-mutants
+          tar -xzf "$RUNNER_TEMP/align-deep-tools/fuzz.tar.gz" -C "$RUNNER_TEMP/align-tools/bin" cargo-fuzz
+          rustup toolchain install nightly-2026-12-19 --profile minimal
+          cargo +nightly-2026-12-19 fetch --locked --manifest-path fuzz/Cargo.toml
       - name: Run complete implemented assurance surface
         env:
           ALIGN_PRIVACY_PYTHON: ${{ runner.temp }}/align-privacy/venv/bin/python
+          ALIGN_SEMANTIC_PYTHON: ${{ runner.temp }}/align-semantic-python/bin/python
           ALIGN_GITLEAKS: ${{ runner.temp }}/align-privacy/bin/gitleaks
-          ASSURANCE_LANE: ${{ (github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'release') && 'deep' || 'pr' }}
+          ASSURANCE_LANE: deep
         run: |
           unset LD_LIBRARY_PATH
           "$RUNNER_TEMP/align-assurance-python/bin/python" -I -B scripts/verify.py \
@@ -173,7 +231,8 @@ jobs:
             --receipt "$RUNNER_TEMP/align-coverage/coverage-validation.json" \
             --source-sha "$tested_sha" \
             --required-covered-file scripts/check_plan.py --required-covered-file scripts/verify.py \
-            --required-covered-file scripts/native_assurance.py
+            --required-covered-file scripts/native_assurance.py \
+            --required-covered-file scripts/assurance_effectiveness.py
           printf 'source-sha=%s\n' "$tested_sha" >> "$GITHUB_OUTPUT"
       - name: Retain bounded public-safe assurance and failure evidence
         if: ${{ always() }}
@@ -184,6 +243,15 @@ jobs:
             ${{ runner.temp }}/align-assurance/*.json
             ${{ runner.temp }}/align-assurance/*.log
             ${{ runner.temp }}/align-assurance/*.info
+            ${{ runner.temp }}/align-semantic-install.json
+            ${{ runner.temp }}/align-assurance/effectiveness-*/result.json
+            ${{ runner.temp }}/align-assurance/effectiveness-*/*.log
+            ${{ runner.temp }}/align-assurance/effectiveness-*/selected.json
+            ${{ runner.temp }}/align-assurance/effectiveness-*/mutants.out/**
+            ${{ runner.temp }}/align-assurance/effectiveness-*/fuzz-workspace/artifacts/**
+            ${{ runner.temp }}/align-assurance/effectiveness-*/corpus/**
+            !${{ runner.temp }}/align-assurance/**/cargo-target/**
+            !${{ runner.temp }}/align-assurance/**/tmp/**
           if-no-files-found: warn
           retention-days: 7
       - name: Retain validated measurement
@@ -206,6 +274,20 @@ jobs:
             ${{ runner.temp }}/align-assurance/rust-coverage-inventory.json
           if-no-files-found: error
           retention-days: 7
+  acceptance:
+    name: Deterministic assurance
+    needs: [assurance, portability]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Require every selected native qualification
+        env:
+          LINUX_RESULT: ${{ needs.assurance.result }}
+          PORTABILITY_RESULT: ${{ needs.portability.result }}
+        run: |
+          test "$LINUX_RESULT" = success
+          test "$PORTABILITY_RESULT" = success
   coverage:
     name: Submit measured Python coverage
     needs: assurance

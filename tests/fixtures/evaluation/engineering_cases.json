@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "provenance": "Public synthetic engineering fixture; no independently labeled population or executed model.",
+  "cases": [
+    {
+      "id": "d1",
+      "group_id": "group-development",
+      "source_family": "family-development",
+      "edition_id": "edition-development",
+      "source_text": "Synthetic documentary question d1.",
+      "partition": "development",
+      "label": "supported"
+    },
+    {
+      "id": "c1",
+      "group_id": "group-calibration",
+      "source_family": "family-calibration",
+      "edition_id": "edition-calibration",
+      "source_text": "Synthetic documentary question c1.",
+      "partition": "calibration",
+      "label": "supported"
+    },
+    {
+      "id": "c2",
+      "group_id": "group-calibration",
+      "source_family": "family-calibration",
+      "edition_id": "edition-calibration",
+      "source_text": "Synthetic documentary question c2.",
+      "partition": "calibration",
+      "label": "unsupported"
+    },
+    {
+      "id": "c3",
+      "group_id": "group-calibration",
+      "source_family": "family-calibration",
+      "edition_id": "edition-calibration",
+      "source_text": "Synthetic documentary question c3.",
+      "partition": "calibration",
+      "label": "unsupported"
+    },
+    {
+      "id": "c4",
+      "group_id": "group-calibration",
+      "source_family": "family-calibration",
+      "edition_id": "edition-calibration",
+      "source_text": "Synthetic documentary question c4.",
+      "partition": "calibration",
+      "label": "supported"
+    },
+    {
+      "id": "e-tp",
+      "group_id": "group-evaluation",
+      "source_family": "family-evaluation",
+      "edition_id": "edition-evaluation",
+      "source_text": "Synthetic documentary question e-tp.",
+      "partition": "evaluation",
+      "label": "supported"
+    },
+    {
+      "id": "e-fp",
+      "group_id": "group-evaluation",
+      "source_family": "family-evaluation",
+      "edition_id": "edition-evaluation",
+      "source_text": "Synthetic documentary question e-fp.",
+      "partition": "evaluation",
+      "label": "unsupported"
+    },
+    {
+      "id": "e-tn",
+      "group_id": "group-evaluation",
+      "source_family": "family-evaluation",
+      "edition_id": "edition-evaluation",
+      "source_text": "Synthetic documentary question e-tn.",
+      "partition": "evaluation",
+      "label": "unsupported"
+    },
+    {
+      "id": "e-fn",
+      "group_id": "group-evaluation",
+      "source_family": "family-evaluation",
+      "edition_id": "edition-evaluation",
+      "source_text": "Synthetic documentary question e-fn.",
+      "partition": "evaluation",
+      "label": "supported"
+    },
+    {
+      "id": "e-referral",
+      "group_id": "group-evaluation",
+      "source_family": "family-evaluation",
+      "edition_id": "edition-evaluation",
+      "source_text": "Synthetic documentary question e-referral.",
+      "partition": "evaluation",
+      "label": "supported"
+    },
+    {
+      "id": "e-timeout",
+      "group_id": "group-evaluation",
+      "source_family": "family-evaluation",
+      "edition_id": "edition-evaluation",
+      "source_text": "Synthetic documentary question e-timeout.",
+      "partition": "evaluation",
+      "label": "unsupported"
+    },
+    {
+      "id": "e-missing",
+      "group_id": "group-evaluation",
+      "source_family": "family-evaluation",
+      "edition_id": "edition-evaluation",
+      "source_text": "Synthetic documentary question e-missing.",
+      "partition": "evaluation",
+      "label": "missing"
+    },
+    {
+      "id": "e-disagree",
+      "group_id": "group-evaluation",
+      "source_family": "family-evaluation",
+      "edition_id": "edition-evaluation",
+      "source_text": "Synthetic documentary question e-disagree.",
+      "partition": "evaluation",
+      "label": "disagreement"
+    },
+    {
+      "id": "e-unknown",
+      "group_id": "group-evaluation",
+      "source_family": "family-evaluation",
+      "edition_id": "edition-evaluation",
+      "source_text": "Synthetic documentary question e-unknown.",
+      "partition": "evaluation",
+      "label": "unknown"
+    },
+    {
+      "id": "e-cancel",
+      "group_id": "group-evaluation",
+      "source_family": "family-evaluation",
+      "edition_id": "edition-evaluation",
+      "source_text": "Synthetic documentary question e-cancel.",
+      "partition": "evaluation",
+      "label": "supported"
+    }
+  ],
+  "calibration": [
+    {
+      "case_id": "c1",
+      "state": "predicted_support",
+      "confidence": 0.9,
+      "resources": {
+        "elapsed_millis": null,
+        "peak_memory_bytes": null,
+        "reviewer_millis": null
+      }
+    },
+    {
+      "case_id": "c2",
+      "state": "predicted_support",
+      "confidence": 0.6,
+      "resources": {
+        "elapsed_millis": null,
+        "peak_memory_bytes": null,
+        "reviewer_millis": null
+      }
+    },
+    {
+      "case_id": "c3",
+      "state": "predicted_no_support",
+      "confidence": 0.8,
+      "resources": {
+        "elapsed_millis": null,
+        "peak_memory_bytes": null,
+        "reviewer_millis": null
+      }
+    },
+    {
+      "case_id": "c4",
+      "state": "predicted_support",
+      "confidence": 0.7,
+      "resources": {
+        "elapsed_millis": null,
+        "peak_memory_bytes": null,
+        "reviewer_millis": null
+      }
+    }
+  ],
+  "evaluation": [
+    {
+      "case_id": "e-tp",
+      "state": "predicted_support",
+      "confidence": 0.9,
+      "resources": {
+        "elapsed_millis": null,
+        "peak_memory_bytes": null,
+        "reviewer_millis": null
+      }
+    },
+    {
+      "case_id": "e-fp",
+      "state": "predicted_support",
+      "confidence": 0.8,
+      "resources": {
+        "elapsed_millis": null,
+        "peak_memory_bytes": null,
+        "reviewer_millis": null
+      }
+    },
+    {
+      "case_id": "e-tn",
+      "state": "predicted_no_support",
+      "confidence": 0.7,
+      "resources": {
+        "elapsed_millis": null,
+        "peak_memory_bytes": null,
+        "reviewer_millis": null
+      }
+    },
+    {
+      "case_id": "e-fn",
+      "state": "predicted_no_support",
+      "confidence": 0.6,
+      "resources": {
+        "elapsed_millis": null,
+        "peak_memory_bytes": null,
+        "reviewer_millis": null
+      }
+    },
+    {
+      "case_id": "e-referral",
+      "state": "predicted_support",
+      "confidence": 0.4,
+      "resources": {
+        "elapsed_millis": null,
+        "peak_memory_bytes": null,
+        "reviewer_millis": null
+      }
+    },
+    {
+      "case_id": "e-timeout",
+      "state": "timed_out",
+      "confidence": null,
+      "resources": {
+        "elapsed_millis": null,
+        "peak_memory_bytes": null,
+        "reviewer_millis": null
+      }
+    },
+    {
+      "case_id": "e-missing",
+      "state": "predicted_support",
+      "confidence": 0.9,
+      "resources": {
+        "elapsed_millis": null,
+        "peak_memory_bytes": null,
+        "reviewer_millis": null
+      }
+    },
+    {
+      "case_id": "e-disagree",
+      "state": "abstained",
+      "confidence": null,
+      "resources": {
+        "elapsed_millis": null,
+        "peak_memory_bytes": null,
+        "reviewer_millis": null
+      }
+    },
+    {
+      "case_id": "e-unknown",
+      "state": "unavailable",
+      "confidence": null,
+      "resources": {
+        "elapsed_millis": null,
+        "peak_memory_bytes": null,
+        "reviewer_millis": null
+      }
+    },
+    {
+      "case_id": "e-cancel",
+      "state": "cancelled",
+      "confidence": null,
+      "resources": {
+        "elapsed_millis": null,
+        "peak_memory_bytes": null,
+        "reviewer_millis": null
+      }
+    }
+  ]
+}

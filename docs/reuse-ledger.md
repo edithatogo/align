@@ -36,9 +36,9 @@ provider's other functions or private historical mapping results.
 | Source discovery | [Searchright](https://github.com/edithatogo/searchright) neutral evidence-search contracts | Defer from the first typed-JSON core. Revisit when a named ingestion consumer needs discovery. |
 | Document extraction | [CiteWeft](https://github.com/edithatogo/citeweft) and an existing qualified extraction adapter | Retain supported extraction outside the core. Revisit only for an actual format, hierarchy or span-preservation gap. |
 | Source verification | [Sourceright](https://github.com/edithatogo/sourceright) | Reuse source/edition receipts where their semantics fit. Source verification does not establish correspondence truth or review authority. |
-| Indexes, retrieval and models | Existing exact/lexical/LSA baseline, then the candidates in the [dependency review](../conductor/dependencies-review.md) | Defer until a measured retrieval failure justifies A05/A10. No required network or inference runtime. |
-| Semantic storage and interchange | Versioned JSON; existing qualified adapters where needed | Defer RDF/SHACL, SSSOM and columnar engines until a named consumer needs that format. |
-| Parallelism, caching and incremental computation | Full deterministic recomputation | Defer until A20 finds a reproducible workload bottleneck. Full replay remains the correctness reference. |
+| Indexes, retrieval and models | Exact matching and optional PurRDF 5.1.2 lexical search | A05 adds a bounded candidate-search adapter; no replacement index or tokenizer. Retained TF-IDF/LSA comparison, labelled recall/review effort and real model admission still require their own datasets/execution. No required network or inference runtime. |
+| Semantic storage and interchange | Versioned JSON and optional PurRDF 5.1.2 components | A06 adds canonical-companion SSSOM/RDF projections and a fixed SHACL profile. Columnar engines, databases and general shape/query execution remain deferred until a named caller needs them. |
+| Parallelism, caching and incremental computation | Full deterministic replay and small process-local content caches | A12 adds bounded disposable memoisation with full replay as oracle and current authority checks on every hit. Existing uninstrumented benchmark compares both paths. Rayon, Salsa and external caches remain conditional on a measured unmet budget. |
 
 A linked provider is not an adopted dependency. Before adoption, inspect the
 exact current compatible release, license, required features, native surface,

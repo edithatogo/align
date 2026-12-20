@@ -1,6 +1,6 @@
 # Deterministic assurance
 
-This harness qualifies Align's implemented control surface and deterministic Rust core. The core supplies versioned mapping contracts, evidence review, bounded graph/coverage and independent public retained-function parity. Historical private replay, real-consumer cutover and the remaining deep-assurance criteria are separate holds. Passing the implemented-scope harness does not close A16 or confer scientific authority.
+This harness qualifies Align's implemented control surface and deterministic Rust capability contracts. It covers the documentary core, structural input/retrieval/interchange, evaluation/model-output boundaries, composition, lineage and focused test effectiveness. Real-consumer cutover, scientific results and operating maturity have separate gates. Passing the implemented-scope harness does not close A16 prerequisites or confer scientific authority.
 
 The [foundation candidate index](reviews/2026-12-20-a16-foundation.json) preserves
 earlier hosted attempts and review history. The [foundation receiving evidence](reviews/2026-12-20-a16-reception.json)
@@ -9,10 +9,11 @@ all 18 deep checks, 101 tests without skips and verified artifact digests.
 WP-A16-ASSURANCE and A16.01/A16.03/A16.07 are received for that implemented
 surface; the remaining A16 tasks retain their own gates.
 
-Core PR6 is owned by the distinct active WP-CORE-IMPLEMENTATION package.
-Its [hosted core evidence](reviews/2026-12-20-core-hosted-qualification.json)
-qualifies actual domain/native checks and provider processing separately
-from the earlier source-free foundation and future receiving-core evidence.
+Core PR6 was received on main; its [receiving observation](reviews/2026-12-20-core-receiving-observation.json)
+independently checks the actual run, receipt and artifact bytes. The same active
+WP-CORE-IMPLEMENTATION integrator owns the expanded capability candidate.
+Its new code requires fresh evidence; earlier core results are not reused as
+proof that the expanded features executed.
 
 ## Reuse and source identities
 
@@ -34,9 +35,13 @@ subject to the unchanged canonical exact-finding review process.
 |---|---|---|
 | Main Python | 3.15.3 | Hosted assurance and coverage |
 | Privacy Python | 3.15.1, isolated | Canonical scanner qualification |
+| Semantic reference Python | 3.15.1, separate isolated environment | RDFLib 7.6.0 / pySHACL 0.40.2 and their eight-package hash-locked closure |
 | Rust | 1.100.1 | Native core and its contract suites |
 | cargo-llvm-cov | 0.8.7 | Actual native source coverage |
-| cargo-deny | 0.22.2, locked source installation | Advisories, licences, bans and sources |
+| cargo-deny | 0.22.2, SHA-bound official release binary | Advisories, licences, bans and sources for both root and fuzz locks |
+| Proptest | 1.12.0, development only | Four native properties, 128 actual accepted cases each |
+| cargo-mutants / cargo-fuzz | 27.1.0 / 0.13.2, SHA-bound official binaries | Bounded product runs and real sensitivity/denominator controls |
+| Fuzz Rust | nightly-2026-12-19, explicit GNU target | Sanitized bounded parser round trips; no stable fallback |
 | coverage | 7.18.0, canonical hash lock | Actual Python source measurement |
 | fastjsonschema | 2.22.3, canonical hash lock | Existing receipt validator |
 | uv / Gitleaks | 0.13.10 / 8.30.1 | Canonical privacy provisioning |
@@ -47,7 +52,7 @@ migration belongs with A18 and must preserve receiving consumer tests.
 
 The assurance interpreter remains exactly Python 3.15.3. The canonical privacy guard and Conductor runtime are separately qualified on Python 3.15.1. The privacy wheel builder belongs to the mandatory source inventory. The controller remains disabled.
 
-CI provisions both Python versions without changing the ambient environment, uses their absolute executable paths, and clears inherited shared-library overrides for Python invocations. It checks compiled standard-library imports, exact versions and private prefixes before running the assurance command.
+CI provisions both Python versions without changing the ambient environment, uses their absolute executable paths, and clears inherited shared-library overrides for Python invocations. The assurance, privacy and semantic reference environments have separate prefixes. CI checks their compiled standard-library imports, exact versions and private prefixes before running the assurance command.
 
 ## Provision and run
 
@@ -72,6 +77,17 @@ export ALIGN_PRIVACY_PYTHON="$ALIGN_PRIVACY_ROOT/venv/bin/python"
 export ALIGN_GITLEAKS="$ALIGN_PRIVACY_ROOT/bin/gitleaks"
 ~~~
 
+For the deep lane, create the separate Python 3.15.1 reference environment from
+the same admitted base interpreter. Its RDFLib/pySHACL dependencies are test-only
+and do not enter the Rust library, privacy environment or application runtime:
+
+~~~sh
+"$PRIVACY_PYTHON" -m venv --copies "$ALIGN_SEMANTIC_ROOT"
+"$ALIGN_SEMANTIC_ROOT/bin/python" -m pip install --only-binary=:all: --require-hashes \
+  -r tests/requirements-semantic-reference.lock
+export ALIGN_SEMANTIC_PYTHON="$ALIGN_SEMANTIC_ROOT/bin/python"
+~~~
+
 All environment and output locations must be outside the Align checkout. The
 evidence directory must be new; an existing directory or symlink is rejected.
 
@@ -88,7 +104,7 @@ make verify \
 | make verify-plan | Plan/source pin/central ownership plus independent plan tests | Pass for a coherent source plan |
 | make verify-control | All implemented Python suites and canonical receipts | Pass for a clean current control surface |
 | make verify | Control surface, nonempty native suites and LLVM coverage, dependency policy and privacy | Pass for that implemented scope |
-| make verify-deep | Full implemented scope plus two additional real permutation corpora | Pass for that implemented scope |
+| make verify-deep | Full implemented scope, independent semantic comparison, two additional plan/property seeds, mutation and fuzz product/control runs | Pass for that implemented scope |
 | make verify-a16 | Deep checks plus Conductor prerequisites and task readiness | Partial/nonzero while A16 remains unfulfilled |
 
 For the last four targets provide the same three root/output arguments as in
@@ -98,7 +114,7 @@ they are not the qualified hosted Python execution.
 
 ## Check semantics
 
-Every discovered test_*.py suite is included, and the five required suites
+Every discovered test_*.py suite is included, and the mandatory tooling suites
 remain in the plan even if deleted. Missing files/tools, zero cases, skipped
 cases, expected failures, timeouts and absent required output cannot pass.
 There is no change-based selection: every candidate takes the full implemented
@@ -118,7 +134,32 @@ ownership to prove semantic sensitivity. Separate subprocesses use explicit
 Python hash seeds with -s and a clean environment; -I is not claimed to honor
 PYTHONHASHSEED. These relations apply only to unordered plan inventories.
 
-The empty-source bootstrap guard is removed. Nine named integration suites must be present and nonempty. The native lane requires actual all-feature and minimal-feature execution, warning-free format/lint/documentation, retained-reference replay and source-bound LLVM coverage. Missing targets, zero tests, skipped tests or an empty measured source denominator cannot pass.
+The empty-source bootstrap guard is removed. Twenty-six named integration targets
+must be present. Each feature set has its own actual collected inventory;
+the disabled bridge is the only permitted empty target in the minimal set.
+The native lane requires actual all-feature and minimal-feature execution,
+warning-free format/lint/documentation, retained-reference replay, canonical
+research-envelope consumption, both lockfile SBOMs and source-bound LLVM coverage.
+Missing targets, zero required tests, skipped tests or an empty measured source
+denominator cannot pass. Hosted PR, merge-group, main, manual, schedule and
+release observations all run deep; local `make verify` remains a development lane.
+
+The deep semantic comparison consumes the actual all-feature log and its complete
+collected native inventory. It compares the 22 fixed profile cases with independent
+RDFLib/pySHACL outcomes and both native RDF exports with the independently authored
+complete graph. Its eight reader controls run in the exact reference environment;
+missing runtime, dependencies, fixtures, native outcomes or source bindings fail.
+The comparison reuses the existing native execution and collector, adding no
+second build or runner. See [the bounded qualification](../docs/semantic-differential.md)
+for the supported profile, independent oracles and limits.
+
+Native properties emit their actual accepted/rejected case counts, seed and
+names. Four properties each execute 128 accepted cases, with zero rejects;
+deep runs add seeds 20261221 and 20261222. Mutation controls separately prove
+killed, survived, unviable and timeout handling. Product mutation is restricted
+to declared input/text/work guards. Fuzz execution uses the admitted nightly,
+explicit GNU target and fixed bounds. The [effectiveness contract](../docs/native-effectiveness.md)
+documents complete denominators, sanitizer failures and retained counterexamples.
 
 ## Receipt, coverage and retention
 
@@ -157,16 +198,16 @@ owner, expiry and separate replacement proof.
 | Criteria | Current implementation or required prerequisite |
 |---|---|
 | A16.01 | One-command adapter, canonical receipts and complete implemented-scope checks |
-| A16.02 | Independent plan/harness fixtures and public directions/conflict/missingness/denominator/retained-function cases exist; historical private mapping replay remains held |
-| A16.03 | Full PR lane; deep receiving-main, manual, weekly and release lanes; actual runtime retained |
-| A16.04 | Meaningful plan permutations/replay controls exist; native proptest requires real bounded domain structures |
-| A16.05 | Eight declared evidence/review guard mutations were detected; broader mutation and fuzz qualification remain open |
+| A16.02 | Independent documentary/reference, directions/conflict/missingness/denominator and domain fixtures; original private replay remains separately scoped |
+| A16.03 | Complete deep lane on every hosted event, with actual runtime and failures retained |
+| A16.04 | Native bounded graph/round-trip/coverage/replay Proptest plus independent invalid-relation controls and actual case counts |
+| A16.05 | Product mutation and four outcome controls; bounded sanitized fuzz and intentional failure control; actual hosted qualification required |
 | A16.06 | Source-bound Python and LLVM measurement are implemented; Codecov processing is a separate observation |
 | A16.07 | Real failure/timeout/skip/empty-suite controls, external bounded retention and zero retries |
 | A16.08 | Independent review and repairs bind to each exact candidate |
 | A16.09 | Receive the implemented work package; keep the unfulfilled track and its prerequisites open |
 
-Broader native property, mutation, fuzz and historical-parity commands require
+Native property, mutation, fuzz and historical-parity commands require
 nonempty named suites and independent oracles. Record killed, surviving,
 uncovered, equivalent, error and timeout counts separately; retain minimized
 counterexamples. Their absence is a required hold, not an optional deferral.

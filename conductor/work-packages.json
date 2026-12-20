@@ -144,7 +144,7 @@
     },
     {
       "id": "WP-CORE-IMPLEMENTATION",
-      "objective": "Receive the deterministic core through A00, A01, A02, A03, A04 and A07. Reuse the received A16 foundation and its single pinned collector; historical replay, actual consumer migration, provider and receiving evidence remain individually qualified.",
+      "objective": "Receive the requested A01-A16 engineering and their necessary hardening dependencies on the already merged core. Preserve actual historical, consumer, independent scientific, publication and sustained-operation acceptance as individually evidenced gates.",
       "status": "active",
       "milestones": [
         "A00",
@@ -152,11 +152,28 @@
         "A02",
         "A03",
         "A04",
-        "A07"
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20",
+        "A21",
+        "A22"
       ],
       "integrator": "maintainer",
-      "branch": "feat/deterministic-core-20261220",
-      "pull_request": 6,
+      "branch": "feat/align-capabilities-20261220",
+      "pull_request": 8,
       "acceptance": [
         "The existing foundation is reconciled with current GitHub observations; one integrator and exact-source native/plan/privacy/dependency evidence are retained.",
         "Versioned bounded contracts, source-linked review, deterministic graph and coverage, and an explicitly selected retained-process bridge have independent tests.",
@@ -184,57 +201,42 @@
         "conductor/tracks/A04-graph-and-deterministic-analytics/plan.md",
         "conductor/tracks/A07-migration-and-parity/plan.md",
         "conductor/assurance.md",
-        "conductor/tracks/A16-deterministic-assurance/plan.md"
+        "conductor/tracks/A16-deterministic-assurance/plan.md",
+        "conductor/tracks/A05-retrieval-and-structural-ingestion/plan.md",
+        "conductor/tracks/A06-semantic-and-storage-interoperability/plan.md",
+        "conductor/tracks/A08-production-engineering-and-release/plan.md",
+        "conductor/tracks/A09-independent-evaluation/plan.md",
+        "conductor/tracks/A10-model-challengers-and-selective-prediction/plan.md",
+        "conductor/tracks/A11-compositional-and-formal-alignment/plan.md",
+        "conductor/tracks/A12-edition-lineage-and-incremental-recomputation/plan.md",
+        "conductor/tracks/A13-downstream-and-upstream-cutover/plan.md",
+        "conductor/tracks/A14-frontier-and-beyond-frontier-evaluation/plan.md",
+        "conductor/tracks/A15-completion-and-maintenance/plan.md"
       ],
       "writers": [
         {
           "owner": "integrator",
           "paths": [
             ".coveragerc",
-            ".github/bootstrap-source.sha256",
-            ".github/community-bootstrap.json",
-            ".github/workflows/ci.yml",
-            ".github/workflows/coverage.yml",
+            ".editorconfig",
+            ".github/",
+            "AGENTS.md",
+            "CHANGELOG.md",
             "Cargo.lock",
             "Cargo.toml",
+            "LICENSE",
             "Makefile",
             "README.md",
             "benches/",
             "conductor/",
             "deny.toml",
-            "docs/bridge.md",
-            "docs/contracts.md",
-            "docs/core-delivery.md",
-            "docs/dependency-admission.md",
-            "docs/graph.md",
-            "docs/migration.md",
-            "docs/reuse-ledger.md",
-            "docs/rights.md",
-            "examples/documentary_map.rs",
-            "examples/retained_bridge.rs",
-            "scripts/check_plan.py",
-            "scripts/native_assurance.py",
-            "scripts/verify.py",
-            "src/bridge.rs",
-            "src/contracts.rs",
-            "src/evidence.rs",
-            "src/graph.rs",
-            "src/lib.rs",
-            "tests/bridge_contracts.rs",
-            "tests/consumer_contracts.rs",
-            "tests/contracts.rs",
-            "tests/coverage_contracts.rs",
-            "tests/disposition_contracts.rs",
-            "tests/evidence_contracts.rs",
-            "tests/evidence_retraction.rs",
-            "tests/fixtures/reference/",
-            "tests/graph_contracts.rs",
-            "tests/parity.rs",
-            "tests/support/mod.rs",
-            "tests/test_native_assurance.py",
-            "tests/test_plan_assurance.py",
-            "tests/test_plan_contract.py",
-            "tests/test_verification_harness.py"
+            "docs/",
+            "examples/",
+            "fuzz/",
+            "scripts/",
+            "src/",
+            "tests/",
+            "third-party/"
           ]
         }
       ],
@@ -244,6 +246,12 @@
           "path": "conductor/reviews/2026-12-20-core-hosted-qualification.json",
           "sha256": "437d1e8c2decf28a8232809530bf9860b852d02e4c84ead41552a4a3f29afc36",
           "source_sha": "9e0ef6107085e561ce6984076d1dcd9ba8c9e005"
+        },
+        {
+          "kind": "execution",
+          "path": "conductor/reviews/2026-12-20-core-receiving-observation.json",
+          "sha256": "aa22e7814c146fd9e3aa2c47bbb9782497ee1354750f4e94df1c1aeba4ec0503",
+          "source_sha": "4ab26f80a05d21df46787f27cf74ebd2e4ede407"
         }
       ],
       "exclusions": [
@@ -251,7 +259,7 @@
         "Package publication, new credentials or paid services, repository visibility and donor retirement.",
         "Automatic scientific, clinical or institutional approval; unqualified controller activation.",
         "Other repositories remain with their existing work-package owner.",
-        "The A16 foundation package remains received and immutable. This package owns core PR6; full A16 acceptance remains with its separate authoritative plan."
+        "The received A16 foundation remains historical evidence. PR6 is merged at 4ab26f80a05d21df46787f27cf74ebd2e4ede407; this compatible package continues its outstanding acceptance and the expanded user-requested engineering. Subagents contribute disjoint files; only the integrator writes shared acceptance and integration state."
       ]
     }
   ]

@@ -1,0 +1,293 @@
+{
+  "fixture_version": 1,
+  "cases": [
+    {
+      "id": "valid_baseline",
+      "expected": "conforming",
+      "edits": []
+    },
+    {
+      "id": "explicit_string_datatype",
+      "expected": "conforming",
+      "edits": [
+        {
+          "old": "a:methodRevision \"manual.v1\" ;",
+          "new": "a:methodRevision \"manual.v1\"^^<http://www.w3.org/2001/XMLSchema#string> ;"
+        }
+      ]
+    },
+    {
+      "id": "multiple_sources_and_targets",
+      "expected": "conforming",
+      "edits": [
+        {
+          "old": "a:source <urn:align:requirement:left> ;",
+          "new": "a:source <urn:align:requirement:left>, <urn:align:requirement:second-left> ;"
+        },
+        {
+          "old": "a:target <urn:align:requirement:right> ;",
+          "new": "a:target <urn:align:requirement:right>, <urn:align:requirement:second-right> ;"
+        }
+      ]
+    },
+    {
+      "id": "document_without_assertions",
+      "expected": "conforming",
+      "input": "@prefix a: <urn:align:v1:> .\n<urn:align:document> a:documentSha256 \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\" ; a:schemaVersion 1 .\n"
+    },
+    {
+      "id": "missing_document_digest",
+      "expected": "nonconforming",
+      "edits": [
+        {
+          "old": "a:documentSha256 \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\" ;",
+          "new": ""
+        }
+      ],
+      "required_result": {
+        "focus": "urn:align:document",
+        "path": "urn:align:v1:documentSha256",
+        "component": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      }
+    },
+    {
+      "id": "uppercase_document_digest",
+      "expected": "nonconforming",
+      "edits": [
+        {
+          "old": "\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"",
+          "new": "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\""
+        }
+      ],
+      "required_result": {
+        "focus": "urn:align:document",
+        "path": "urn:align:v1:documentSha256",
+        "component": "http://www.w3.org/ns/shacl#PatternConstraintComponent"
+      }
+    },
+    {
+      "id": "document_digest_wrong_datatype",
+      "expected": "nonconforming",
+      "edits": [
+        {
+          "old": "\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"",
+          "new": "123"
+        }
+      ],
+      "required_result": {
+        "focus": "urn:align:document",
+        "path": "urn:align:v1:documentSha256",
+        "component": "http://www.w3.org/ns/shacl#DatatypeConstraintComponent"
+      }
+    },
+    {
+      "id": "schema_wrong_datatype",
+      "expected": "nonconforming",
+      "edits": [
+        {
+          "old": "a:schemaVersion 1",
+          "new": "a:schemaVersion \"one\""
+        }
+      ],
+      "required_result": {
+        "focus": "urn:align:document",
+        "path": "urn:align:v1:schemaVersion",
+        "component": "http://www.w3.org/ns/shacl#DatatypeConstraintComponent"
+      }
+    },
+    {
+      "id": "schema_wrong_value",
+      "expected": "nonconforming",
+      "edits": [
+        {
+          "old": "a:schemaVersion 1",
+          "new": "a:schemaVersion 2"
+        }
+      ],
+      "required_result": {
+        "focus": "urn:align:document",
+        "path": "urn:align:v1:schemaVersion",
+        "component": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      }
+    },
+    {
+      "id": "source_is_literal",
+      "expected": "nonconforming",
+      "edits": [
+        {
+          "old": "a:source <urn:align:requirement:left> ;",
+          "new": "a:source \"urn:align:requirement:left\" ;"
+        }
+      ],
+      "required_result": {
+        "focus": "urn:align:assertion:synthetic",
+        "path": "urn:align:v1:source",
+        "component": "http://www.w3.org/ns/shacl#NodeKindConstraintComponent"
+      }
+    },
+    {
+      "id": "target_is_blank_node",
+      "expected": "nonconforming",
+      "edits": [
+        {
+          "old": "a:target <urn:align:requirement:right> ;",
+          "new": "a:target [] ;"
+        }
+      ],
+      "required_result": {
+        "focus": "urn:align:assertion:synthetic",
+        "path": "urn:align:v1:target",
+        "component": "http://www.w3.org/ns/shacl#NodeKindConstraintComponent"
+      }
+    },
+    {
+      "id": "missing_method",
+      "expected": "nonconforming",
+      "edits": [
+        {
+          "old": "a:methodRevision \"manual.v1\" ;",
+          "new": ""
+        }
+      ],
+      "required_result": {
+        "focus": "urn:align:assertion:synthetic",
+        "path": "urn:align:v1:methodRevision",
+        "component": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      }
+    },
+    {
+      "id": "empty_method",
+      "expected": "nonconforming",
+      "edits": [
+        {
+          "old": "a:methodRevision \"manual.v1\" ;",
+          "new": "a:methodRevision \"\" ;"
+        }
+      ],
+      "required_result": {
+        "focus": "urn:align:assertion:synthetic",
+        "path": "urn:align:v1:methodRevision",
+        "component": "http://www.w3.org/ns/shacl#MinLengthConstraintComponent"
+      }
+    },
+    {
+      "id": "multiple_methods",
+      "expected": "nonconforming",
+      "edits": [
+        {
+          "old": "a:methodRevision \"manual.v1\" ;",
+          "new": "a:methodRevision \"manual.v1\", \"manual.v2\" ;"
+        }
+      ],
+      "required_result": {
+        "focus": "urn:align:assertion:synthetic",
+        "path": "urn:align:v1:methodRevision",
+        "component": "http://www.w3.org/ns/shacl#MaxCountConstraintComponent"
+      }
+    },
+    {
+      "id": "forced_skos_exact_match",
+      "expected": "nonconforming",
+      "edits": [
+        {
+          "old": "a:relation a:full",
+          "new": "a:relation <http://www.w3.org/2004/02/skos/core#exactMatch>"
+        }
+      ],
+      "required_result": {
+        "focus": "urn:align:assertion:synthetic",
+        "path": "urn:align:v1:relation",
+        "component": "http://www.w3.org/ns/shacl#InConstraintComponent"
+      }
+    },
+    {
+      "id": "multiple_relations",
+      "expected": "nonconforming",
+      "edits": [
+        {
+          "old": "a:relation a:full",
+          "new": "a:relation a:full, a:partial"
+        }
+      ],
+      "required_result": {
+        "focus": "urn:align:assertion:synthetic",
+        "path": "urn:align:v1:relation",
+        "component": "http://www.w3.org/ns/shacl#MaxCountConstraintComponent"
+      }
+    },
+    {
+      "id": "unknown_review_state",
+      "expected": "nonconforming",
+      "edits": [
+        {
+          "old": "a:reviewState \"proposed\"",
+          "new": "a:reviewState \"accepted\""
+        }
+      ],
+      "required_result": {
+        "focus": "urn:align:assertion:synthetic",
+        "path": "urn:align:v1:reviewState",
+        "component": "http://www.w3.org/ns/shacl#InConstraintComponent"
+      }
+    },
+    {
+      "id": "configuration_digest_invalid",
+      "expected": "nonconforming",
+      "edits": [
+        {
+          "old": "\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"",
+          "new": "\"not-a-digest\""
+        }
+      ],
+      "required_result": {
+        "focus": "urn:align:assertion:synthetic",
+        "path": "urn:align:v1:configurationSha256",
+        "component": "http://www.w3.org/ns/shacl#PatternConstraintComponent"
+      }
+    },
+    {
+      "id": "untyped_linked_assertion_missing_target",
+      "expected": "nonconforming",
+      "edits": [
+        {
+          "old": "<urn:align:assertion:synthetic> a a:Assertion ;",
+          "new": "<urn:align:assertion:synthetic>"
+        },
+        {
+          "old": "a:target <urn:align:requirement:right> ;",
+          "new": ""
+        }
+      ],
+      "required_result": {
+        "focus": "urn:align:assertion:synthetic",
+        "path": "urn:align:v1:target",
+        "component": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      }
+    },
+    {
+      "id": "unrelated_graph",
+      "expected": "nonconforming",
+      "input": "<urn:unrelated> <urn:property> <urn:value> .\n",
+      "required_result": {
+        "focus": "urn:align:document",
+        "path": "urn:align:v1:documentSha256",
+        "component": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      }
+    },
+    {
+      "id": "empty_graph",
+      "expected": "nonconforming",
+      "input": "# No statements, but the explicit document focus still applies.\n",
+      "required_result": {
+        "focus": "urn:align:document",
+        "path": "urn:align:v1:documentSha256",
+        "component": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      }
+    },
+    {
+      "id": "malformed_turtle",
+      "expected": "parse_error",
+      "input": "<malformed"
+    }
+  ]
+}

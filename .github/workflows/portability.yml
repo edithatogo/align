@@ -1,0 +1,283 @@
+name: Native portability
+on:
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: align-portability-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  native:
+    name: Native portability (${{ matrix.platform }}, ${{ matrix.architecture }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Standard public runners; these are native hosts, not cross targets.
+          - runner: macos-15
+            platform: macos
+            architecture: aarch64
+            runner_os: macOS
+            runner_arch: ARM64
+            python_arch: arm64
+            rust_host: aarch64-apple-darwin
+          - runner: windows-2025
+            platform: windows
+            architecture: x86_64
+            runner_os: Windows
+            runner_arch: X64
+            python_arch: x64
+            rust_host: x86_64-pc-windows-msvc
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      LC_ALL: C
+      ALIGN_ASSURANCE_SEED: '20261220'
+      ALIGN_EXPECTED_PLATFORM: ${{ matrix.platform }}
+      ALIGN_EXPECTED_ARCHITECTURE: ${{ matrix.architecture }}
+      ALIGN_EXPECTED_RUNNER_OS: ${{ matrix.runner_os }}
+      ALIGN_EXPECTED_RUNNER_ARCH: ${{ matrix.runner_arch }}
+      ALIGN_EXPECTED_RUST_HOST: ${{ matrix.rust_host }}
+      ALIGN_RUNNER_LABEL: ${{ matrix.runner }}
+      CARGO_BUILD_JOBS: '2'
+      CARGO_INCREMENTAL: '0'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_PROFILE_TEST_DEBUG: '0'
+      CARGO_NET_RETRY: '0'
+      CARGO_TERM_COLOR: never
+      RUSTUP_TOOLCHAIN: '1.100.1'
+      RUSTUP_AUTO_INSTALL: '0'
+    steps:
+      - name: Prepare external paths and versioned source line endings
+        run: |
+          printf 'ALIGN_PORTABILITY_OUTPUT=%s/align-portability\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+          printf 'CARGO_TARGET_DIR=%s/align-portability-target\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+          git config --global core.autocrlf false
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            # Keep dependency checkouts short and permit long working-tree paths.
+            printf 'CARGO_HOME=%s/c\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+            git config --global core.longpaths true
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        id: python
+        with:
+          python-version: '3.15.3'
+          architecture: ${{ matrix.python_arch }}
+          update-environment: false
+      - name: Record candidate and hosted execution identity
+        id: source_before
+        env:
+          QUALIFICATION_PYTHON: ${{ steps.python.outputs.python-path }}
+        run: |
+          set -euo pipefail
+          "$QUALIFICATION_PYTHON" -I -B - <<'PY'
+          from datetime import datetime, timezone
+          import json
+          import os
+          from pathlib import Path
+          import sys
+          root = Path(os.environ["GITHUB_WORKSPACE"]).resolve()
+          output = Path(os.environ["ALIGN_PORTABILITY_OUTPUT"])
+          target = Path(os.environ["CARGO_TARGET_DIR"])
+          if any(path.resolve().is_relative_to(root) or path.is_symlink() for path in (output, target)):
+              raise SystemExit("portability outputs must be outside source")
+          output.mkdir(mode=0o700)
+          if (os.environ["RUNNER_OS"] != os.environ["ALIGN_EXPECTED_RUNNER_OS"]
+                  or os.environ["RUNNER_ARCH"] != os.environ["ALIGN_EXPECTED_RUNNER_ARCH"]
+                  or sys.implementation.name != "cpython" or sys.version_info[:3] != (3, 15, 3)):
+              raise SystemExit("unexpected native runner or evidence interpreter")
+          inventory_arguments = [argument for path in sorted(root.glob("tests/*.rs"))
+                                 for argument in ("--test", path.stem)]
+          record = {
+              "schema_version": 1,
+              "authority": "candidate native execution; canonical Linux and receiving evidence remain separate",
+              "started_at": datetime.now(timezone.utc).isoformat(),
+              "repository": os.environ["GITHUB_REPOSITORY"],
+              "source_commit": os.environ["GITHUB_SHA"],
+              "workflow_ref": os.environ["GITHUB_WORKFLOW_REF"],
+              "workflow_sha": os.environ["GITHUB_WORKFLOW_SHA"],
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "event": os.environ["GITHUB_EVENT_NAME"],
+              "runner_label": os.environ["ALIGN_RUNNER_LABEL"],
+              "runner_os": os.environ["RUNNER_OS"],
+              "runner_architecture": os.environ["RUNNER_ARCH"],
+              "image_os": os.environ.get("ImageOS"),
+              "image_version": os.environ.get("ImageVersion"),
+              "platform": os.environ["ALIGN_EXPECTED_PLATFORM"],
+              "architecture": os.environ["ALIGN_EXPECTED_ARCHITECTURE"],
+              "rust_host": os.environ["ALIGN_EXPECTED_RUST_HOST"],
+              "python": sys.version,
+              "cargo_home": os.environ.get("CARGO_HOME"),
+              "seed": int(os.environ["ALIGN_ASSURANCE_SEED"]),
+              "job_timeout_minutes": 25,
+              "commands": [
+                  ["cargo", "test", "--locked", "--offline", flag, *arguments]
+                  for flag in ("--all-features", "--no-default-features")
+                  for arguments in ((*inventory_arguments, "--", "--list"),
+                                    ("--", "--nocapture", "--test-threads=1"))
+              ],
+          }
+          (output / "run.json").write_text(json.dumps(record, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+          PY
+          git rev-parse HEAD > "$ALIGN_PORTABILITY_OUTPUT/source-commit.before.txt"
+          git rev-parse 'HEAD^{tree}' > "$ALIGN_PORTABILITY_OUTPUT/source-tree.before.txt"
+          git status --porcelain=v1 --untracked-files=all > "$ALIGN_PORTABILITY_OUTPUT/source-status.before.txt"
+          test "$(cat "$ALIGN_PORTABILITY_OUTPUT/source-commit.before.txt")" = "$GITHUB_SHA"
+          test ! -s "$ALIGN_PORTABILITY_OUTPUT/source-status.before.txt"
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1
+        with:
+          toolchain: '1.100.1'
+      - name: Verify the actual native compiler host
+        id: toolchain
+        env:
+          QUALIFICATION_PYTHON: ${{ steps.python.outputs.python-path }}
+        run: |
+          set -euo pipefail
+          rustc -vV > "$ALIGN_PORTABILITY_OUTPUT/rustc-version.log"
+          cargo -V > "$ALIGN_PORTABILITY_OUTPUT/cargo-version.log"
+          "$QUALIFICATION_PYTHON" -I -B - <<'PY'
+          import os
+          from pathlib import Path
+          root = Path(os.environ["ALIGN_PORTABILITY_OUTPUT"])
+          observed = dict(line.split(": ", 1) for line in (root / "rustc-version.log").read_text(encoding="utf-8").splitlines() if ": " in line)
+          cargo = (root / "cargo-version.log").read_text(encoding="utf-8")
+          if (observed.get("release") != "1.100.1"
+                  or observed.get("host") != os.environ["ALIGN_EXPECTED_RUST_HOST"]
+                  or not cargo.startswith("cargo 1.100.1 ")):
+              raise SystemExit("native compiler release or host mismatch")
+          PY
+      - name: Fetch the committed native dependency closure
+        id: dependencies
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          set +e
+          cargo fetch --locked 2>&1 | tee "$ALIGN_PORTABILITY_OUTPUT/dependency-fetch.log"
+          statuses=("${PIPESTATUS[@]}")
+          set -e
+          printf '%s\n' "${statuses[0]}" > "$ALIGN_PORTABILITY_OUTPUT/dependency-fetch.exit.txt"
+          test "${statuses[0]}" -eq 0
+          test "${statuses[1]}" -eq 0
+      - name: Collect and execute both complete native feature sets
+        id: native
+        timeout-minutes: 18
+        env:
+          QUALIFICATION_PYTHON: ${{ steps.python.outputs.python-path }}
+          ALIGN_REFERENCE_PYTHON: ${{ steps.python.outputs.python-path }}
+        run: |
+          set -euo pipefail
+          inventory_arguments=()
+          for source in tests/*.rs; do
+            suite="${source#tests/}"
+            inventory_arguments+=(--test "${suite%.rs}")
+          done
+          set +e
+          cargo test --locked --offline --all-features "${inventory_arguments[@]}" -- --list 2>&1 | tee "$ALIGN_PORTABILITY_OUTPUT/all-inventory.log"
+          statuses=("${PIPESTATUS[@]}")
+          set -e
+          printf '%s\n' "${statuses[0]}" > "$ALIGN_PORTABILITY_OUTPUT/all-inventory.exit.txt"
+          test "${statuses[0]}" -eq 0
+          test "${statuses[1]}" -eq 0
+          "$QUALIFICATION_PYTHON" -I -B scripts/native_assurance.py inventory \
+            --input "$ALIGN_PORTABILITY_OUTPUT/all-inventory.log" --output "$ALIGN_PORTABILITY_OUTPUT/all-inventory.json" \
+            --platform "$ALIGN_EXPECTED_PLATFORM" --architecture "$ALIGN_EXPECTED_ARCHITECTURE"
+          set +e
+          cargo test --locked --offline --all-features -- --nocapture --test-threads=1 2>&1 | tee "$ALIGN_PORTABILITY_OUTPUT/all-tests.log"
+          statuses=("${PIPESTATUS[@]}")
+          set -e
+          printf '%s\n' "${statuses[0]}" > "$ALIGN_PORTABILITY_OUTPUT/all-tests.exit.txt"
+          test "${statuses[0]}" -eq 0
+          test "${statuses[1]}" -eq 0
+          "$QUALIFICATION_PYTHON" -I -B scripts/native_assurance.py rust-tests \
+            --input "$ALIGN_PORTABILITY_OUTPUT/all-tests.log" --inventory "$ALIGN_PORTABILITY_OUTPUT/all-inventory.json" \
+            --output "$ALIGN_PORTABILITY_OUTPUT/all-results.json" \
+            --platform "$ALIGN_EXPECTED_PLATFORM" --architecture "$ALIGN_EXPECTED_ARCHITECTURE"
+          "$QUALIFICATION_PYTHON" -I -B scripts/native_assurance.py properties \
+            --input "$ALIGN_PORTABILITY_OUTPUT/all-tests.log" --output "$ALIGN_PORTABILITY_OUTPUT/all-properties.json" --seed "$ALIGN_ASSURANCE_SEED"
+          set +e
+          cargo test --locked --offline --no-default-features "${inventory_arguments[@]}" -- --list 2>&1 | tee "$ALIGN_PORTABILITY_OUTPUT/minimal-inventory.log"
+          statuses=("${PIPESTATUS[@]}")
+          set -e
+          printf '%s\n' "${statuses[0]}" > "$ALIGN_PORTABILITY_OUTPUT/minimal-inventory.exit.txt"
+          test "${statuses[0]}" -eq 0
+          test "${statuses[1]}" -eq 0
+          "$QUALIFICATION_PYTHON" -I -B scripts/native_assurance.py inventory --minimal \
+            --input "$ALIGN_PORTABILITY_OUTPUT/minimal-inventory.log" --output "$ALIGN_PORTABILITY_OUTPUT/minimal-inventory.json" \
+            --platform "$ALIGN_EXPECTED_PLATFORM" --architecture "$ALIGN_EXPECTED_ARCHITECTURE"
+          set +e
+          cargo test --locked --offline --no-default-features -- --nocapture --test-threads=1 2>&1 | tee "$ALIGN_PORTABILITY_OUTPUT/minimal-tests.log"
+          statuses=("${PIPESTATUS[@]}")
+          set -e
+          printf '%s\n' "${statuses[0]}" > "$ALIGN_PORTABILITY_OUTPUT/minimal-tests.exit.txt"
+          test "${statuses[0]}" -eq 0
+          test "${statuses[1]}" -eq 0
+          "$QUALIFICATION_PYTHON" -I -B scripts/native_assurance.py rust-tests --minimal \
+            --input "$ALIGN_PORTABILITY_OUTPUT/minimal-tests.log" --inventory "$ALIGN_PORTABILITY_OUTPUT/minimal-inventory.json" \
+            --output "$ALIGN_PORTABILITY_OUTPUT/minimal-results.json" \
+            --platform "$ALIGN_EXPECTED_PLATFORM" --architecture "$ALIGN_EXPECTED_ARCHITECTURE"
+          "$QUALIFICATION_PYTHON" -I -B scripts/native_assurance.py properties \
+            --input "$ALIGN_PORTABILITY_OUTPUT/minimal-tests.log" --output "$ALIGN_PORTABILITY_OUTPUT/minimal-properties.json" --seed "$ALIGN_ASSURANCE_SEED"
+      - name: Observe source after native execution
+        id: source_after
+        if: ${{ always() && steps.source_before.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD > "$ALIGN_PORTABILITY_OUTPUT/source-commit.after.txt"
+          git rev-parse 'HEAD^{tree}' > "$ALIGN_PORTABILITY_OUTPUT/source-tree.after.txt"
+          git status --porcelain=v1 --untracked-files=all > "$ALIGN_PORTABILITY_OUTPUT/source-status.after.txt"
+          cmp "$ALIGN_PORTABILITY_OUTPUT/source-commit.before.txt" "$ALIGN_PORTABILITY_OUTPUT/source-commit.after.txt"
+          cmp "$ALIGN_PORTABILITY_OUTPUT/source-tree.before.txt" "$ALIGN_PORTABILITY_OUTPUT/source-tree.after.txt"
+          test ! -s "$ALIGN_PORTABILITY_OUTPUT/source-status.after.txt"
+      - name: Bind outcomes to retained artifacts
+        if: ${{ always() && steps.source_before.outcome == 'success' }}
+        env:
+          QUALIFICATION_PYTHON: ${{ steps.python.outputs.python-path }}
+          ALIGN_TOOLCHAIN_OUTCOME: ${{ steps.toolchain.outcome }}
+          ALIGN_DEPENDENCIES_OUTCOME: ${{ steps.dependencies.outcome }}
+          ALIGN_NATIVE_OUTCOME: ${{ steps.native.outcome }}
+          ALIGN_SOURCE_OUTCOME: ${{ steps.source_after.outcome }}
+        run: |
+          "$QUALIFICATION_PYTHON" -I -B - <<'PY'
+          from datetime import datetime, timezone
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          root = Path(os.environ["ALIGN_PORTABILITY_OUTPUT"])
+          record = json.loads((root / "run.json").read_text(encoding="utf-8"))
+          outcomes = {name: os.environ["ALIGN_" + name.upper() + "_OUTCOME"] for name in ("toolchain", "dependencies", "native", "source")}
+          artifacts = {}
+          for path in sorted(root.iterdir()):
+              if not path.is_file() or path.is_symlink() or path.stat().st_size > 8 * 1024 * 1024:
+                  raise SystemExit("unexpected or oversized portability evidence")
+              with path.open("rb") as stream:
+                  artifacts[path.name] = {"sha256": hashlib.file_digest(stream, "sha256").hexdigest(), "bytes": path.stat().st_size}
+          record.update(finished_at=datetime.now(timezone.utc).isoformat(), outcomes=outcomes, artifacts=artifacts,
+                        result="pass" if all(value == "success" for value in outcomes.values()) else "fail")
+          with (root / "qualification.json").open("x", encoding="utf-8") as stream:
+              json.dump(record, stream, indent=2, sort_keys=True, allow_nan=False)
+              stream.write("\n")
+          if record["result"] != "pass":
+              raise SystemExit("native portability was not qualified; failure evidence is retained")
+          PY
+      - name: Retain native results and failure evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: align-native-${{ matrix.platform }}-${{ matrix.architecture }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/align-portability/*.json
+            ${{ runner.temp }}/align-portability/*.log
+            ${{ runner.temp }}/align-portability/*.txt
+          if-no-files-found: error
+          retention-days: 7

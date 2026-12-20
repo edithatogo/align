@@ -51,3 +51,5 @@ The [maturity criteria](maturity.md) separate foundation, core, hardening, relea
 | W03 | Won't | Build a generic parser, solver, graph/vector database, package manager or competing maintenance orchestrator without a demonstrated gap | Excluded | None |
 
 M15 is scientific validation; M27 is software consumer validation. Neither substitutes for the other. The release core may be useful while optional scientific studies are deferred. All 43 requirements trace to tracks or explicitly excluded scope.
+
+The [requirement-to-evidence map](../docs/requirements-evidence.md) links every ID to the implemented artifact or check and its remaining observation/owner. It preserves the task plans and stage-specific gates as the acceptance authority.
