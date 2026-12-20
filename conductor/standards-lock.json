@@ -6,30 +6,6 @@
   "canonical_python": "3.15.3",
   "conductor_lock_path": "tooling/conductor-lock.json",
   "enrollment_issue": "https://github.com/edithatogo/repository-standards/issues/565",
-  "source_files_sha256": {
-    "scripts/work_packages.py": "0db1a37e166485437ac2081fae237b7a84276fb6677bc98e7be7c0d2dc7f4c1f",
-    "scripts/conductor_cycle.py": "ca15863de9259817ab7ed408f06b95c73b3c49ec20e942ae000bba665e33967d",
-    "scripts/conductor_cycle_runtime.py": "9aaf29dab642da0639673f865ff613e546155ce4717e5ff91ace32bb793efe7d",
-    "scripts/conductor_runtime.py": "1c3f534b55c2f2118e46798c88972e1ce05fa3dce9a516f5c5ac805454e68358",
-    "schemas/work-package-v1.schema.json": "e58dc5df60f21e2b1a37500940663db51bd666676eeb5a96dca9843f088709c4",
-    "schemas/conductor-cycle-config-v1.schema.json": "d8ec5f350d93a9839c88cf294128ac04c27c804e455e46faf176a8726b1b8b79",
-    "scripts/verify_receipt.py": "292110b543c676f7812d32e2961a321b5f9f19df26f7a80582367e7fedb3643e",
-    "scripts/coverage_report.py": "5fd3ec477d2f9210df1e9f6cc50c6388bc9fc31bb76a6019d83495940e69f390",
-    "schemas/verification-receipt.schema.json": "ec2b6902a68328527b1d65e008a98874ca4103015a7535fda989a173b60d6c2e",
-    "tooling/coverage-requirements.txt": "ad94a9aab8616ffc059490a333f99e36f3233e705088b5fe8a1c53464499e947",
-    "tooling/estate-evidence-requirements.txt": "3e66e34227e918ef76e97f9b3494b526e11abb049a9d884c6e85146bbd9f70b4",
-    "privacy/install.sh": "135faf50fa255569828e603cd2e4c0c90e53a857451685c601f7186df0d4eb62",
-    "privacy/requirements.lock": "ef97c7145cabfe4fc1c9b170e885fd4aab58adc6648e0ca5b40ca5e6523f8cd1",
-    "privacy/build-requirements.lock": "ce050323fbcce580de7c1bf25e4ac88833aaec79789cbeeb8460ee037d523cef",
-    "privacy/gitleaks.toml": "5af3992cf320cebbc933af0680ca9fee2053967c909d11c41b3e77f3c358e330",
-    "privacy/reviewed-findings.json": "ecb3403c3f407778cf0f2726414bd08960ef4e1f1429cabfff02acbdffb628f2",
-    "privacy/reviewed-privacy-findings.json": "5322822bce11a72987369ffecfda9c4dfcb8c08293cfdb78d6e209a3fcc0551c",
-    "privacy/licenses/presidio-MIT.txt": "f3e86ee59a49bcfb0d9a9547484d55224ea7b2d04f95b1947b4d18d17f6de535",
-    "scripts/privacy_guard.py": "e2ab2ecb706afc6052e79d1304262810840b11b64739cffae82d6ca7f80b8150",
-    "scripts/privacy_scan.py": "de38d36f1af8cccc31d2c105f2d6fef30c36c16dda24a246115db66ac8f17fd9",
-    "scripts/secrets_scan.py": "a64465d41bb1337da4f1948b7a7e0d8c5a7a672d75bcfcbe0f6a19fc65c54924",
-    "scripts/build_privacy_wheels.py": "150e7a72bbcd00215a0b26e5a5fa5020f467e72e98b0819fa836b4401426987c",
-    "scripts/install_gitleaks.py": "5995885e3d1e39da26680ebe5e18cf32f03a2a28ffdaeb37ccad6c1a9f29c711"
-  },
-  "update_policy": "Review current canonical sources, retain local context and requalify before changing this pin. This lock is source identity, not deployment or native execution evidence."
+  "update_policy": "Review current canonical sources, retain local context and requalify before changing this pin. This lock is source identity, not deployment or native execution evidence.",
+  "source_manifest": "conductor/standards-source.sha256"
 }

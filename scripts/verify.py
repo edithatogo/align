@@ -24,6 +24,9 @@ import tomllib
 
 
 ROOT = Path(__file__).resolve().parents[1]
+_PLAN_SPEC = importlib.util.spec_from_file_location("align_plan_sources", ROOT / "scripts/check_plan.py")
+PLAN_CONTRACTS = importlib.util.module_from_spec(_PLAN_SPEC)
+_PLAN_SPEC.loader.exec_module(PLAN_CONTRACTS)
 REPOSITORY = "edithatogo/align"
 DONOR_REVISION = "0abdd804f40105f76027c4324607b619c7006b44"
 DONOR_SHA256 = "f86eca2f94909be153d823bff3926bfb9ad8a97a5aafa199b178ce1ed08ea918"
@@ -31,13 +34,9 @@ CANONICAL_FILES = {
     "scripts/verify_receipt.py": "292110b543c676f7812d32e2961a321b5f9f19df26f7a80582367e7fedb3643e",
     "schemas/verification-receipt.schema.json": "ec2b6902a68328527b1d65e008a98874ca4103015a7535fda989a173b60d6c2e",
 }
-PRIVACY_FILES = {
-    "scripts/privacy_guard.py": "e2ab2ecb706afc6052e79d1304262810840b11b64739cffae82d6ca7f80b8150",
-    "scripts/privacy_scan.py": "de38d36f1af8cccc31d2c105f2d6fef30c36c16dda24a246115db66ac8f17fd9",
-    "scripts/secrets_scan.py": "a64465d41bb1337da4f1948b7a7e0d8c5a7a672d75bcfcbe0f6a19fc65c54924",
-    "privacy/gitleaks.toml": "5af3992cf320cebbc933af0680ca9fee2053967c909d11c41b3e77f3c358e330",
-    "privacy/reviewed-findings.json": "ecb3403c3f407778cf0f2726414bd08960ef4e1f1429cabfff02acbdffb628f2",
-    "privacy/reviewed-privacy-findings.json": "5322822bce11a72987369ffecfda9c4dfcb8c08293cfdb78d6e209a3fcc0551c",
+PRIVACY_REQUIRED = {
+    "scripts/privacy_guard.py", "scripts/privacy_scan.py", "scripts/secrets_scan.py",
+    "privacy/gitleaks.toml", "privacy/reviewed-findings.json", "privacy/reviewed-privacy-findings.json",
 }
 SEED = 20261220
 MINIMUM_SUITES = (
@@ -81,17 +80,12 @@ def read_standards_lock(root: Path) -> dict:
     if not isinstance(lock, dict):
         raise ValueError("standards lock must be an object")
     revision = lock.get("revision")
-    sources = lock.get("source_files_sha256")
+    source_manifest = lock.get("source_manifest")
     if (type(lock.get("schema_version")) is not int or lock["schema_version"] != 1
             or lock.get("repository") != "edithatogo/repository-standards"
             or not isinstance(revision, str) or not re.fullmatch(r"[0-9a-f]{40}", revision)
-            or not isinstance(sources, dict) or not sources):
+            or source_manifest != "conductor/standards-source.sha256"):
         raise ValueError("standards lock has invalid identity or source inventory")
-    for relative, digest in sources.items():
-        if (not isinstance(relative, str) or not relative or Path(relative).is_absolute()
-                or ".." in Path(relative).parts or not isinstance(digest, str)
-                or not re.fullmatch(r"[0-9a-f]{64}", digest)):
-            raise ValueError("standards lock has invalid source path or digest")
     return lock
 
 
@@ -276,8 +270,11 @@ def validate_receipt(collector, standards: Path, output: Path, receipt: dict, cu
                "--repository", REPOSITORY, "--revision", receipt["revision"], "--not-before", cutoff]
     for check in receipt["checks"]:
         command.extend(("--require-check", check["name"]))
-    validation = collector.run_command(collector.Check("receipt/consistency", tuple(command), timeout_seconds=30),
-                                       ROOT, output / "receipt-validation.log")
+    # The producer is outside Align's measured source. Keep its machine-readable
+    # response free of inherited instrumentation and credential variables.
+    with limited_environment():
+        validation = collector.run_command(collector.Check("receipt/consistency", tuple(command), timeout_seconds=30),
+                                           ROOT, output / "receipt-validation.log")
     try:
         report = json.loads((output / "receipt-validation.log").read_text())
     except (OSError, ValueError):
@@ -299,6 +296,7 @@ def verify(collector, root: Path, output: Path, standards: Path, donor: Path,
     records, commands, artifacts = [], [], []
     readiness = {"status": "unknown"}
     standards_revision = None
+    source_manifest_identity = None
     try:
         before = collector.source_identity(root)
         collector.write_json(output / "source-inventory.json", source_inventory(collector, root))
@@ -308,13 +306,15 @@ def verify(collector, root: Path, output: Path, standards: Path, donor: Path,
                         "evidence": "manifest.json"})
         lock = read_standards_lock(root)
         standards_revision = lock["revision"]
-        for relative, expected in lock["source_files_sha256"].items():
+        sources = PLAN_CONTRACTS.source_pins(root, lock)
+        if not CANONICAL_FILES.keys() <= sources.keys() or (lane != "control" and not PRIVACY_REQUIRED <= sources.keys()):
+            raise ValueError("required canonical source closure is absent from the manifest")
+        source_manifest_identity = {"path": lock["source_manifest"],
+                                    "sha256": collector.digest(root / lock["source_manifest"])}
+        for relative, expected in sources.items():
             pinned_file(standards, relative, expected)
         for relative, expected in CANONICAL_FILES.items():
             pinned_file(standards, relative, expected)
-        if lane != "control":
-            for relative, expected in PRIVACY_FILES.items():
-                pinned_file(standards, relative, expected)
         checks = build_plan(collector, root, output, standards, donor, lane, seed, privacy_python, gitleaks)
         with limited_environment():
             results, commands, check_artifacts = collector.run_checks(root, output, checks)
@@ -335,7 +335,7 @@ def verify(collector, root: Path, output: Path, standards: Path, donor: Path,
                 "commands": commands, "seed": seed, "selection": "full implemented test inventory; no diff selection",
                 "a16_readiness": readiness, "native_scope": "unchanged bootstrap only; zero behavior tests are not qualification",
                 "donor": {"repository": "edithatogo/digitalequity", "revision": DONOR_REVISION, "sha256": DONOR_SHA256},
-                "canonical_source_sha256": {**CANONICAL_FILES, **(PRIVACY_FILES if lane != "control" else {})},
+                "canonical_source_manifest": source_manifest_identity,
                 "standards_revision": standards_revision,
                 "runtime": {"python": sys.version, "system": platform.system(), "machine": platform.machine()},
                 "retention": {"log_bytes_per_command": collector.MAX_LOG_BYTES, "retries": 0,

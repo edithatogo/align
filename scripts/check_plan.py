@@ -12,6 +12,29 @@ import subprocess
 import sys
 
 
+def source_pins(root: Path, lock: dict) -> dict[str, str]:
+    """Read ordinary sha256sum records without interpreting paths or shell text."""
+    relative = "conductor/standards-source.sha256"
+    if not isinstance(lock, dict) or lock.get("source_manifest") != relative:
+        raise ValueError("invalid standards source manifest reference")
+    path = root / relative
+    if path.resolve(strict=True) != path.absolute():
+        raise ValueError("linked standards source manifest")
+    pins = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        match = re.fullmatch(r"([0-9a-f]{64})  ([A-Za-z0-9_./-]+)", line)
+        if not match:
+            raise ValueError("invalid standards source manifest record")
+        digest, name = match.groups()
+        parts = name.split("/")
+        if any(part in {"", ".", ".."} for part in parts) or name in pins:
+            raise ValueError("invalid or duplicate standards source path")
+        pins[name] = digest
+    if "scripts/work_packages.py" not in pins:
+        raise ValueError("canonical validator source identity is not pinned")
+    return pins
+
+
 def check_contracts(root: Path) -> dict:
     conductor = root / "conductor"
     requirements = (conductor / "requirements.md").read_text()
@@ -100,9 +123,7 @@ def main() -> int:
         standards_root = args.standards_root.absolute()
         if standards_root.resolve(strict=True) != standards_root:
             raise ValueError("linked standards source directory")
-        if "scripts/work_packages.py" not in lock["source_files_sha256"]:
-            raise ValueError("canonical validator source identity is not pinned")
-        for relative, expected in lock["source_files_sha256"].items():
+        for relative, expected in source_pins(root, lock).items():
             path = standards_root / relative
             if (not path.resolve(strict=True).is_relative_to(standards_root)
                     or path.resolve(strict=True) != path

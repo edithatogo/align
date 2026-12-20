@@ -82,7 +82,7 @@
       ],
       "integrator": "maintainer",
       "branch": "conductor/a16-assurance",
-      "pull_request": null,
+      "pull_request": 5,
       "acceptance": [
         "Run actual current-surface checks with source-bound canonical receipts and external bounded evidence.",
         "Reject missing/empty/skipped suites, false canonical success, unpinned producers, source drift and missing outputs; preserve failed attempts.",

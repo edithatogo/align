@@ -29,7 +29,6 @@ jobs:
       ALIGN_DONOR_ROOT: ${{ github.workspace }}/.repo-tools/digitalequity
       ALIGN_STANDARDS_ROOT: ${{ github.workspace }}/.repo-tools/repository-standards
       ALIGN_COVERAGE_SOURCE: ${{ github.workspace }}/scripts
-      ALIGN_COVERAGE_DATA: ${{ runner.temp }}/align-coverage/.coverage
     steps:
       - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
@@ -59,6 +58,7 @@ jobs:
           python-version: '3.15.3'
       - name: Verify producer source before provisioning
         run: |
+          printf 'ALIGN_COVERAGE_DATA=%s/align-coverage/.coverage\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
           test "$(git -C "$ALIGN_STANDARDS_ROOT" rev-parse HEAD)" = 1fea75cea56f0a71a789c62422e32418aff5bcdb
           test "$(git -C "$ALIGN_DONOR_ROOT" rev-parse HEAD)" = 0abdd804f40105f76027c4324607b619c7006b44
           python -I -B scripts/check_plan.py --standards-root "$ALIGN_STANDARDS_ROOT"

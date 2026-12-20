@@ -20,7 +20,11 @@ producer revision. The receipt schema/verifier, coverage normalizer and tooling
 locks are byte-identical at the standards main observed on 20 December 2026
 (fbaba1cfa805bdb6c22875b2809c163aa4e3b70d). Updating a pin requires reviewing and
 requalifying the changed contract. Source hashes cover the consumed privacy
-wrappers, policy registries, configuration, installer and dependency locks.
+wrappers, policy registries, configuration, installer and dependency locks. The
+full cleartext digests use the standard sha256sum layout in
+[standards-source.sha256](standards-source.sha256); parsing rejects malformed,
+duplicate, escaping or missing entries. Historical scanner findings remain
+subject to the unchanged canonical exact-finding review process.
 
 | Tool | Admitted version or identity | Use |
 |---|---|---|

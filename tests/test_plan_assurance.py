@@ -286,11 +286,14 @@ class ProducerAndInvocation(PlanFixture, unittest.TestCase):
         self.producer.parent.mkdir(parents=True)
         producer_bytes = b"# Synthetic identity fixture, never executed.\n"
         self.producer.write_bytes(producer_bytes)
+        self.source_digest = hashlib.sha256(producer_bytes).hexdigest()
+        self.source_manifest = self.conductor / "standards-source.sha256"
+        self.source_manifest.write_text(
+            f"{self.source_digest}  scripts/work_packages.py\n", encoding="utf-8"
+        )
         (self.conductor / "standards-lock.json").write_text(json.dumps({
             "revision": "0123456789abcdef0123456789abcdef01234567",
-            "source_files_sha256": {
-                "scripts/work_packages.py": hashlib.sha256(producer_bytes).hexdigest(),
-            },
+            "source_manifest": "conductor/standards-source.sha256",
         }), encoding="utf-8")
 
     def invoke(self, stdout=None, side_effect=None):
@@ -343,10 +346,69 @@ class ProducerAndInvocation(PlanFixture, unittest.TestCase):
         self.assertEqual((code, stdout, calls), (1, "", 0))
 
     def test_validator_without_identity_pin_is_not_executed(self):
+        (self.producer.parent / "other.py").write_bytes(self.producer.read_bytes())
+        self.source_manifest.write_text(
+            f"{self.source_digest}  scripts/other.py\n", encoding="utf-8"
+        )
+        code, stdout, _, calls = self.invoke()
+        self.assertEqual((code, stdout, calls), (1, "", 0))
+
+    def test_empty_source_manifest_is_not_accepted(self):
+        self.source_manifest.write_text("", encoding="utf-8")
+        code, stdout, _, calls = self.invoke()
+        self.assertEqual((code, stdout, calls), (1, "", 0))
+
+    def test_missing_source_manifest_is_not_accepted(self):
+        self.source_manifest.unlink()
+        code, stdout, _, calls = self.invoke()
+        self.assertEqual((code, stdout, calls), (1, "", 0))
+
+    def test_manifest_path_cannot_be_replaced(self):
         lock_path = self.conductor / "standards-lock.json"
         lock = json.loads(lock_path.read_text(encoding="utf-8"))
-        lock["source_files_sha256"] = {}
-        lock_path.write_text(json.dumps(lock), encoding="utf-8")
+        for name in ("../outside.sha256", str(self.base / "outside.sha256"), "conductor/other.sha256"):
+            with self.subTest(name=name):
+                lock["source_manifest"] = name
+                lock_path.write_text(json.dumps(lock), encoding="utf-8")
+                code, stdout, _, calls = self.invoke()
+                self.assertEqual((code, stdout, calls), (1, "", 0))
+
+    def test_source_manifest_requires_full_lowercase_digest_and_two_spaces(self):
+        for line in (
+            "invalid manifest line",
+            f"{self.source_digest[:-1]}  scripts/work_packages.py",
+            f"{self.source_digest.upper()}  scripts/work_packages.py",
+            f"{self.source_digest} scripts/work_packages.py",
+            f"{'g' * 64}  scripts/work_packages.py",
+        ):
+            with self.subTest(line=line):
+                self.source_manifest.write_text(line + "\n", encoding="utf-8")
+                code, stdout, _, calls = self.invoke()
+                self.assertEqual((code, stdout, calls), (1, "", 0))
+
+    def test_duplicate_source_pins_are_rejected(self):
+        line = self.source_manifest.read_text(encoding="utf-8")
+        self.source_manifest.write_text(line + line, encoding="utf-8")
+        code, stdout, _, calls = self.invoke()
+        self.assertEqual((code, stdout, calls), (1, "", 0))
+
+    def test_source_pin_paths_must_be_plain_relative_paths(self):
+        valid = self.source_manifest.read_text(encoding="utf-8")
+        for relative in (
+            "/scripts/other.py", "../scripts/other.py", "scripts/../other.py",
+            "scripts/./other.py", "scripts//other.py", "scripts\\other.py",
+        ):
+            with self.subTest(relative=relative):
+                self.source_manifest.write_text(
+                    valid + f"{self.source_digest}  {relative}\n", encoding="utf-8"
+                )
+                code, stdout, _, calls = self.invoke()
+                self.assertEqual((code, stdout, calls), (1, "", 0))
+
+    def test_source_manifest_symlink_is_rejected(self):
+        outside = self.base / "outside.sha256"
+        self.source_manifest.rename(outside)
+        self.source_manifest.symlink_to(outside)
         code, stdout, _, calls = self.invoke()
         self.assertEqual((code, stdout, calls), (1, "", 0))
 

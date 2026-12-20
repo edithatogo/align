@@ -90,7 +90,10 @@ class VerificationHarnessTests(unittest.TestCase):
         self.assertIn("could not start", result["reason"])
 
     def test_timeout_is_not_pass_or_retry(self):
-        result = self.run_check(self.command("import time; print('started', flush=True); time.sleep(10)", timeout_seconds=0.15))
+        # This child contains only a timing control, not measured Align code.
+        # Isolate instrumentation startup and allow a bounded process start.
+        with VERIFY.limited_environment():
+            result = self.run_check(self.command("import time; print('started', flush=True); time.sleep(10)", timeout_seconds=1))
         self.assertNotEqual(result["exit_code"], 0)
         self.assertIn("time limit", result["reason"])
         self.assertLess(result["duration_seconds"], 3)
@@ -267,12 +270,12 @@ class VerificationHarnessTests(unittest.TestCase):
         self.init_git()
         (self.root / "conductor").mkdir()
         valid = {"schema_version": 1, "repository": "edithatogo/repository-standards",
-                 "revision": "1" * 40, "source_files_sha256": dict(VERIFY.CANONICAL_FILES)}
+                 "revision": "1" * 40, "source_manifest": "conductor/standards-source.sha256"}
         cases = [[], None, True, 4, "text", {},
-                 {**valid, "source_files_sha256": []}, {**valid, "source_files_sha256": {}},
+                 {**valid, "source_manifest": []}, {**valid, "source_manifest": {}},
                  {**valid, "revision": None}, {**valid, "schema_version": True},
-                 {**valid, "source_files_sha256": {"scripts/example.py": False}},
-                 {**valid, "source_files_sha256": {"../outside.py": "1" * 64}}]
+                 {**valid, "source_manifest": False},
+                 {**valid, "source_manifest": "../outside.sha256"}]
         for index, value in enumerate(cases):
             with self.subTest(value=value):
                 (self.root / "conductor/standards-lock.json").write_text(json.dumps(value))
@@ -297,8 +300,12 @@ class VerificationHarnessTests(unittest.TestCase):
         (self.root / "conductor/standards-lock.json").write_text(json.dumps({
             "schema_version": 1, "repository": "edithatogo/repository-standards",
             "revision": "1fea75cea56f0a71a789c62422e32418aff5bcdb",
-            "source_files_sha256": dict(VERIFY.CANONICAL_FILES),
+            "source_manifest": "conductor/standards-source.sha256",
         }))
+        actual_pins = VERIFY.PLAN_CONTRACTS.source_pins(ROOT, VERIFY.read_standards_lock(ROOT))
+        fixture_pins = {**VERIFY.CANONICAL_FILES, "scripts/work_packages.py": actual_pins["scripts/work_packages.py"]}
+        (self.root / "conductor/standards-source.sha256").write_text(
+            "".join(digest + "  " + name + "\n" for name, digest in sorted(fixture_pins.items())))
         (self.root / "conductor/dependencies.json").write_text(json.dumps({"milestones": [
             {"id": "A02", "status": "planned", "requires": []},
             {"id": "A16", "status": "in_progress", "requires": ["A02"]},
@@ -322,6 +329,27 @@ class VerificationHarnessTests(unittest.TestCase):
                 self.assertEqual(manifest["source_before"], manifest["source_after"])
                 for artifact in receipt["artifacts"]:
                     self.assertEqual(artifact["sha256"], self.collector.digest(output / artifact["path"]))
+        required_privacy = (
+            "scripts/privacy_guard.py", "scripts/privacy_scan.py", "scripts/secrets_scan.py",
+            "privacy/gitleaks.toml", "privacy/reviewed-findings.json", "privacy/reviewed-privacy-findings.json",
+        )
+        for index, missing in enumerate(required_privacy):
+            with self.subTest(missing_privacy_pin=missing):
+                incomplete = {name: digest for name, digest in actual_pins.items() if name != missing}
+                (self.root / "conductor/standards-source.sha256").write_text(
+                    "".join(digest + "  " + name + "\n" for name, digest in sorted(incomplete.items())))
+                self.git("add", "conductor/standards-source.sha256")
+                self.git("commit", "-qm", "Missing privacy producer pin fixture " + str(index))
+                output = self.output / ("missing-privacy-" + str(index))
+                output.mkdir()
+                with patch.object(VERIFY, "build_plan") as selected:
+                    receipt, validation = VERIFY.verify(self.collector, self.root, output, standards,
+                                                         self.donor_root, "pr", VERIFY.SEED)
+                    selected.assert_not_called()
+                self.assertEqual(receipt["result"], "fail")
+                self.assertTrue(validation["valid"])
+                self.assertTrue(any("required canonical source closure" in row.get("reason", "")
+                                    for row in receipt["checks"]))
 
 
 if __name__ == "__main__":
