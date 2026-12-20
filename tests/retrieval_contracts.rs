@@ -378,3 +378,102 @@ fn actual_bm25_finds_casefolded_evidence_and_keeps_no_overlap_empty() {
         .is_empty()
     );
 }
+
+#[cfg(feature = "semantic")]
+#[test]
+fn actual_bm25_ranks_multiple_verified_records_with_stable_top_k() {
+    use align::contracts::source_digest;
+
+    let (mut document, mut texts) = support::fixture();
+    document.assertions.clear();
+    let excerpts = [
+        ("requirement-b", "assess kidney function"),
+        ("requirement-b-family", "assess family context"),
+        ("requirement-b-equipment", "inspect equipment"),
+    ];
+    let text = excerpts
+        .iter()
+        .map(|(_, t)| *t)
+        .collect::<Vec<_>>()
+        .join("\n");
+    let digest = source_digest(text.as_bytes());
+    let source = document
+        .sources
+        .iter_mut()
+        .find(|s| s.id == "source-b")
+        .unwrap();
+    source.byte_len = text.len() as u64;
+    source.sha256 = digest.clone();
+    let requirement = document.requirements[1].clone();
+    let evidence = document.evidence[1].clone();
+    document
+        .requirements
+        .retain(|r| r.edition_id != "edition-b");
+    document.evidence.retain(|e| e.edition_id != "edition-b");
+    let mut offset = 0;
+    for (id, excerpt) in excerpts {
+        let mut item = requirement.clone();
+        item.id = id.into();
+        document.requirements.push(item);
+        let mut span = evidence.clone();
+        span.id = format!("evidence-{id}");
+        span.requirement_id = id.into();
+        span.start = offset;
+        span.end = offset + excerpt.len() as u64;
+        span.source_sha256 = digest.clone();
+        span.span_sha256 = source_digest(excerpt.as_bytes());
+        offset = span.end + 1;
+        document.evidence.push(span);
+    }
+    texts.insert("source-b".into(), text);
+    let context = support::context(&texts);
+    let query = RetrievalRequest {
+        method: RetrievalMethod::Bm25,
+        query: "assess kidney".into(),
+        ..request()
+    };
+    let first = retrieve(
+        &document,
+        &context,
+        &query,
+        RetrievalLimits::default(),
+        &stop(),
+    )
+    .unwrap();
+    assert_eq!(first.inventory, 3);
+    assert_eq!(
+        first
+            .candidates
+            .iter()
+            .map(|c| c.requirement_id.as_str())
+            .collect::<Vec<_>>(),
+        ["requirement-b", "requirement-b-family"]
+    );
+    assert_eq!(first.candidates[0].evidence_ids, ["evidence-requirement-b"]);
+    assert!(
+        first.candidates[0].score.parse::<f64>().unwrap()
+            > first.candidates[1].score.parse::<f64>().unwrap()
+    );
+    document.requirements.reverse();
+    document.evidence.reverse();
+    assert_eq!(
+        retrieve(
+            &document,
+            &context,
+            &query,
+            RetrievalLimits::default(),
+            &stop()
+        )
+        .unwrap(),
+        first
+    );
+    let one = retrieve(
+        &document,
+        &context,
+        &RetrievalRequest { top_k: 1, ..query },
+        RetrievalLimits::default(),
+        &stop(),
+    )
+    .unwrap();
+    assert_eq!(one.candidates, first.candidates[..1]);
+}

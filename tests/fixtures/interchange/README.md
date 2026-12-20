@@ -2,8 +2,9 @@
 
 All content in this directory was created for Align contract testing. It contains
 no real clinical records, private framework text, production labels or review
-authority. The fixtures may be used and redistributed with the repository's
-tests; no third-party source text is embedded.
+authority. No third-party source text is embedded. The repository owner's
+license and distribution choice still governs reuse of these authored fixtures;
+synthetic provenance does not select that license.
 
 `valid.ttl` is an independently handwritten data fixture for Align's fixed
 documentary SHACL shape, not output captured from the implementation under test.

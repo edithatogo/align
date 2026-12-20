@@ -17,10 +17,12 @@ institutional or operational authority.
 | `inspect_sssom` | Explicit backend-unavailable error | Native parse, validation, normalization and predicate inspection |
 | `validate_documentary_rdf` | Explicit backend-unavailable error | Native SHACL report for fixed Align documentary shapes |
 
-`NotIncluded`, `BackendUnavailable` and `VerifiedCorrespondence` refer to the
+`NotIncluded`, `BackendUnavailable`, `UnsupportedBackend` and `VerifiedCorrespondence` refer to the
 projection check. Even a matching re-derived projection authenticates neither
-its author nor the exported review claim. Removing an optional backend does not
-make the canonical JSON unreadable.
+its author nor the exported review claim. Removing an optional backend or
+encountering a different recorded backend revision does not make the canonical
+JSON unreadable. An unsupported revision is recovered with explicit status and
+integrity checks, without interpreting its projection.
 
 ## Relations and preservation
 
@@ -29,7 +31,7 @@ Core `Full` is directional documentary coverage. Its projection uses
 are `partial`, `related` and `contradicts` in the same namespace. Incoming SSSOM
 predicates, including supplied SKOS mappings, are retained by the upstream codec
 and are not converted into trusted core assertions. Inspection reports whether
-the ordinary SKOS exact-match spelling is present; it does not validate the
+the SKOS exact-match IRI is present, including declared CURIE aliases; it does not validate the
 claim's scientific meaning.
 
 SSSOM represents binary mappings. Compound N:M assertions are explicitly omitted
@@ -50,7 +52,7 @@ explicitly, in addition to upstream structural validation.
 
 All bundle schemas reject unknown fields. Recovery checks the normalized JSON,
 document digest, loss report, review-claim membership and projection digests.
-With the backend installed it re-derives the entire projection from the
+With the recorded backend installed it re-derives the entire projection from the
 companion, including review provenance, and rejects a mismatch. A caller should
 use the recovered document's ordinary evidence and review gates before relying
 on it. Export never fetches source content, contacts a service or publishes data.

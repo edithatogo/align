@@ -372,18 +372,17 @@ impl ExtractedDocument {
                 return Err(failure("duplicate_extraction_unit"));
             }
             budget.range(&unit.span, material.text)?;
-            if let Some(page) = &unit.page_box {
-                if page.page == 0
+            if let Some(page) = &unit.page_box
+                && (page.page == 0
                     || [page.x, page.y, page.width, page.height]
                         .iter()
                         .any(|v| !v.is_finite() || !(0.0..=1.0).contains(v))
                     || page.width == 0.0
                     || page.height == 0.0
                     || page.x + page.width > 1.0
-                    || page.y + page.height > 1.0
-                {
-                    return Err(failure("invalid_page_coordinates"));
-                }
+                    || page.y + page.height > 1.0)
+            {
+                return Err(failure("invalid_page_coordinates"));
             }
             if unit
                 .ocr_confidence
@@ -391,6 +390,10 @@ impl ExtractedDocument {
             {
                 return Err(failure("invalid_ocr_confidence"));
             }
+        }
+        for id in &self.reading_order {
+            budget.spend(1)?;
+            identifier(id)?;
         }
         let order: BTreeSet<_> = self.reading_order.iter().map(String::as_str).collect();
         if order.len() != self.units.len() || order != units.keys().copied().collect() {

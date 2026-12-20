@@ -199,6 +199,23 @@ fn projection_integrity_is_checked_even_without_a_semantic_backend() {
         .code(),
         "interchange_projection_mismatch"
     );
+    let projection = bundle.projection.as_mut().unwrap();
+    projection.backend_revision = "previous-codec.v1".into();
+    projection.sssom_sha256 = source_digest(projection.sssom_tsv.as_bytes());
+    let recovered = recover_bundle(
+        &bundle.to_json(InterchangeLimits::default()).unwrap(),
+        InterchangeLimits::default(),
+        &stop(),
+    )
+    .unwrap();
+    assert_eq!(
+        recovered.document.normalized_json().unwrap(),
+        document.normalized_json().unwrap()
+    );
+    assert_eq!(
+        recovered.projection_verification,
+        ProjectionVerification::UnsupportedBackend
+    );
 }
 
 #[cfg(not(feature = "semantic"))]
@@ -300,6 +317,48 @@ fn real_sssom_codec_preserves_direction_and_rdf_provenance() {
 
 #[cfg(feature = "semantic")]
 #[test]
+fn tied_mapping_rows_and_negative_zero_round_trip_from_the_canonical_companion() {
+    let (mut document, _) = support::fixture();
+    let mut tied = document.assertions[0].clone();
+    tied.id = "map-a-b-z".into();
+    tied.method_revision = "manual.v2".into();
+    tied.confidence = Some(-0.0);
+    document.assertions.insert(0, tied);
+    let bundle =
+        export_bundle(&document, None, true, InterchangeLimits::default(), &stop()).unwrap();
+    let recovered = recover_bundle(
+        &bundle.to_json(InterchangeLimits::default()).unwrap(),
+        InterchangeLimits::default(),
+        &stop(),
+    )
+    .unwrap();
+    assert_eq!(
+        recovered.document.normalized_json().unwrap(),
+        document.normalized_json().unwrap()
+    );
+    assert_eq!(
+        recovered.projection_verification,
+        ProjectionVerification::VerifiedCorrespondence
+    );
+    document.assertions.reverse();
+    assert_eq!(
+        export_bundle(&document, None, true, InterchangeLimits::default(), &stop()).unwrap(),
+        bundle
+    );
+    document
+        .assertions
+        .iter_mut()
+        .find(|a| a.id == "map-a-b-z")
+        .unwrap()
+        .confidence = Some(0.0);
+    assert_eq!(
+        export_bundle(&document, None, true, InterchangeLimits::default(), &stop()).unwrap(),
+        bundle
+    );
+}
+
+#[cfg(feature = "semantic")]
+#[test]
 fn compound_assertions_are_not_flattened_into_independent_binary_matches() {
     let (mut document, _) = support::fixture();
     let mut requirement = document.requirements[0].clone();
@@ -347,6 +406,36 @@ fn imported_skos_predicates_extras_and_blank_confidence_stay_distinct() {
     assert_eq!(inspected.mapping_count, 1);
     assert!(inspected.normalized_tsv.contains("skos:exactMatch"));
     assert!(inspected.normalized_tsv.contains("ext_note"));
+    let alias = input.replace("skos:", "equivalence:");
+    assert!(
+        inspect_sssom(&alias, InterchangeLimits::default(), &stop())
+            .unwrap()
+            .contains_exact_match_claim
+    );
+    let different_namespace = input.replace(
+        "http://www.w3.org/2004/02/skos/core#",
+        "https://example.org/non-skos/",
+    );
+    assert!(
+        !inspect_sssom(&different_namespace, InterchangeLimits::default(), &stop())
+            .unwrap()
+            .contains_exact_match_claim
+    );
+    let absolute_iri = input
+        .replace(
+            "#   skos: http://www.w3.org/2004/02/skos/core#",
+            "#   alias: http:",
+        )
+        .replace(
+            "skos:exactMatch",
+            "alias://www.w3.org/2004/02/skos/core#exactMatch",
+        );
+    let absolute = inspect_sssom(&absolute_iri, InterchangeLimits::default(), &stop()).unwrap();
+    assert!(!absolute.contains_exact_match_claim);
+    assert_eq!(
+        absolute.predicates,
+        ["alias://www.w3.org/2004/02/skos/core#exactMatch"]
+    );
     assert_eq!(
         inspect_sssom(
             &inspected.normalized_tsv,

@@ -104,6 +104,42 @@ fn table_hierarchy_and_reading_order_survive_storage_reordering() {
             .code(),
         "invalid_table_cell"
     );
+    extracted.units[0].structure = UnitKind::TableCell {
+        row: 0,
+        column: 0,
+        row_span: 1,
+        column_span: 1,
+    };
+    let mut duplicate = extracted.units[0].clone();
+    duplicate.id = "overlapping-cell".into();
+    extracted.units.push(duplicate);
+    extracted.reading_order.push("overlapping-cell".into());
+    assert_eq!(
+        extracted
+            .validate(&document, &context, IngestionLimits::default(), &stop())
+            .unwrap_err()
+            .code(),
+        "overlapping_table_cells"
+    );
+    extracted.units.pop();
+    extracted.reading_order.pop();
+    extracted.units[2].structure = UnitKind::Table {
+        rows: 1,
+        columns: 1_000_000,
+    };
+    extracted.units[0].structure = UnitKind::TableCell {
+        row: 0,
+        column: 0,
+        row_span: 1,
+        column_span: 1_000_000,
+    };
+    assert_eq!(
+        extracted
+            .validate(&document, &context, IngestionLimits::default(), &stop())
+            .unwrap_err()
+            .code(),
+        "ingestion_work_limit"
+    );
 }
 
 #[test]

@@ -123,7 +123,7 @@ fn prepare(
     if request.top_k == 0 || request.top_k > limits.max_records {
         return Err(error("invalid_top_k"));
     }
-    if request.query.trim().is_empty() || request.query.len() > limits.max_query_bytes {
+    if request.query.len() > limits.max_query_bytes || request.query.trim().is_empty() {
         return Err(error("invalid_retrieval_query"));
     }
     identifier(&request.target_edition_id)?;
@@ -337,11 +337,11 @@ impl RetrievalCache {
         cancelled: &AtomicBool,
     ) -> Result<RetrievalResult, ContractError> {
         let mut prepared = prepare(document, context, request, limits, cancelled)?;
-        if let Some(result) = &self.result {
-            if result.snapshot_sha256 == prepared.result.snapshot_sha256 {
-                check_cancelled(cancelled)?;
-                return Ok(result.clone());
-            }
+        if let Some(result) = &self.result
+            && result.snapshot_sha256 == prepared.result.snapshot_sha256
+        {
+            check_cancelled(cancelled)?;
+            return Ok(result.clone());
         }
         execute(&mut prepared, request, cancelled)?;
         self.result = Some(prepared.result.clone());

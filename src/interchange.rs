@@ -77,6 +77,8 @@ pub enum ProjectionVerification {
     NotIncluded,
     /// Integrity is checked but the optional codec is not present to rederive it.
     BackendUnavailable,
+    /// The carrier records a different backend; canonical JSON is still recoverable.
+    UnsupportedBackend,
     /// Re-derived from the JSON companion; this does not authenticate its author.
     VerifiedCorrespondence,
 }
@@ -133,11 +135,11 @@ fn check_input(
     if cancelled.load(Ordering::Relaxed) {
         return Err(error("interchange_cancelled"));
     }
-    if input.trim().is_empty() {
-        return Err(error("empty_interchange_input"));
-    }
     if input.len() > limits.max_bytes {
         return Err(error("interchange_byte_limit"));
+    }
+    if input.trim().is_empty() {
+        return Err(error("empty_interchange_input"));
     }
     Ok(())
 }
@@ -180,11 +182,15 @@ pub fn export_bundle(
     cancelled: &AtomicBool,
 ) -> Result<InterchangeBundle, ContractError> {
     limits_valid(limits)?;
+    if cancelled.load(Ordering::Relaxed) {
+        return Err(error("interchange_cancelled"));
+    }
     if document.assertions.len() > limits.max_mappings {
         return Err(error("interchange_mapping_limit"));
     }
     let canonical_json = document.normalized_json()?;
     check_input(&canonical_json, limits, cancelled)?;
+    let canonical_document = AlignmentDocument::from_json(&canonical_json)?;
     let claims = reviewed
         .map(|r| r.checked_ids_for(document))
         .transpose()?
@@ -192,7 +198,7 @@ pub fn export_bundle(
     let document_sha256 = source_digest(canonical_json.as_bytes());
     let projection = if include_semantic {
         Some(project(
-            document,
+            &canonical_document,
             &claims,
             &document_sha256,
             limits,
@@ -207,7 +213,7 @@ pub fn export_bundle(
         canonical_json,
         reviewed_assertion_claims: claims.into_iter().collect(),
         projection,
-        losses: losses(document, include_semantic),
+        losses: losses(&canonical_document, include_semantic),
     };
     bundle.to_json(limits)?;
     Ok(bundle)
@@ -216,6 +222,44 @@ pub fn export_bundle(
 impl InterchangeBundle {
     pub fn to_json(&self, limits: InterchangeLimits) -> Result<String, ContractError> {
         limits_valid(limits)?;
+        if self.reviewed_assertion_claims.len() > limits.max_mappings
+            || self.losses.len() > limits.max_mappings + 3
+        {
+            return Err(error("interchange_mapping_limit"));
+        }
+        // Public typed values can be constructed without parsing. Bound their
+        // raw field bytes before asking Serde to allocate escaped JSON.
+        let mut size = 0_usize;
+        let mut admit = |text: &str| -> Result<(), ContractError> {
+            size = size
+                .checked_add(text.len())
+                .ok_or(error("interchange_byte_limit"))?;
+            if size > limits.max_bytes {
+                return Err(error("interchange_byte_limit"));
+            }
+            Ok(())
+        };
+        admit(&self.document_sha256)?;
+        admit(&self.canonical_json)?;
+        for claim in &self.reviewed_assertion_claims {
+            admit(claim)?;
+        }
+        for loss in &self.losses {
+            if let Some(id) = &loss.assertion_id {
+                admit(id)?;
+            }
+        }
+        if let Some(projection) = &self.projection {
+            for value in [
+                &projection.backend_revision,
+                &projection.sssom_tsv,
+                &projection.sssom_sha256,
+                &projection.rdf_turtle,
+                &projection.rdf_sha256,
+            ] {
+                admit(value)?;
+            }
+        }
         let result = serde_json::to_string(self).map_err(|_| error("serialization_failed"))?;
         if result.len() > limits.max_bytes {
             return Err(error("interchange_byte_limit"));
@@ -256,29 +300,35 @@ pub fn recover_bundle(
     }
     let mut verification = ProjectionVerification::NotIncluded;
     if let Some(projection) = bundle.projection {
-        if projection.backend_revision != SEMANTIC_BACKEND_REVISION
+        if projection.backend_revision.is_empty()
+            || projection.backend_revision.len() > 128
+            || projection.backend_revision.chars().any(char::is_control)
             || source_digest(projection.sssom_tsv.as_bytes()) != projection.sssom_sha256
             || source_digest(projection.rdf_turtle.as_bytes()) != projection.rdf_sha256
         {
             return Err(error("interchange_projection_mismatch"));
         }
-        #[cfg(feature = "semantic")]
-        {
-            let expected = project(
-                &document,
-                &claims,
-                &bundle.document_sha256,
-                limits,
-                cancelled,
-            )?;
-            if expected != projection {
-                return Err(error("interchange_projection_mismatch"));
+        if projection.backend_revision != SEMANTIC_BACKEND_REVISION {
+            verification = ProjectionVerification::UnsupportedBackend;
+        } else {
+            #[cfg(feature = "semantic")]
+            {
+                let expected = project(
+                    &document,
+                    &claims,
+                    &bundle.document_sha256,
+                    limits,
+                    cancelled,
+                )?;
+                if expected != projection {
+                    return Err(error("interchange_projection_mismatch"));
+                }
+                verification = ProjectionVerification::VerifiedCorrespondence;
             }
-            verification = ProjectionVerification::VerifiedCorrespondence;
-        }
-        #[cfg(not(feature = "semantic"))]
-        {
-            verification = ProjectionVerification::BackendUnavailable;
+            #[cfg(not(feature = "semantic"))]
+            {
+                verification = ProjectionVerification::BackendUnavailable;
+            }
         }
     }
     Ok(RecoveredDocument {
@@ -365,9 +415,21 @@ fn native_inspect_sssom(
         .iter()
         .map(|m| m.predicate_id.clone())
         .collect();
-    let contains_exact_match_claim = predicates
-        .iter()
-        .any(|p| p == "skos:exactMatch" || p == "http://www.w3.org/2004/02/skos/core#exactMatch");
+    const EXACT_MATCH: &str = "http://www.w3.org/2004/02/skos/core#exactMatch";
+    let contains_exact_match_claim = predicates.iter().any(|predicate| {
+        predicate == EXACT_MATCH
+            || predicate.split_once(':').is_some_and(|(prefix, local)| {
+                !prefix.is_empty()
+                    && !local.starts_with("//")
+                    && mappings
+                        .meta
+                        .curie_map
+                        .get(prefix)
+                        .is_some_and(|namespace| {
+                            EXACT_MATCH.strip_prefix(namespace.as_str()) == Some(local)
+                        })
+            })
+    });
     Ok(SssomInspection {
         mapping_count: mappings.mappings.len(),
         normalized_tsv,
