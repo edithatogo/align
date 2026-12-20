@@ -191,6 +191,12 @@
           "path": "conductor/reviews/2026-12-20-a16-foundation.json",
           "sha256": "92696549446b252433289cc8efb3597a52a0e6a179617d4f36f8aaf76995de0c",
           "source_sha": "cd2bf2d9aa893c6a5f0225a7e84a04806bc5e96b"
+        },
+        {
+          "kind": "execution",
+          "path": "conductor/reviews/2026-12-20-core-hosted-qualification.json",
+          "sha256": "437d1e8c2decf28a8232809530bf9860b852d02e4c84ead41552a4a3f29afc36",
+          "source_sha": "9e0ef6107085e561ce6984076d1dcd9ba8c9e005"
         }
       ],
       "exclusions": [

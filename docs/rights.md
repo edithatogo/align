@@ -50,11 +50,11 @@ If a required historical runtime or permitted data location is unavailable,
 record a held replay with its exact missing prerequisite privately. Do not
 replace it with a new implementation and call that historical parity.
 
-This candidate's private historical replay is held for explicit permission to
-materialize the retained source package in a private verification workspace.
-The hold applies to that source-bound operation, not to the public synthetic
-implementation or the rights-cleared public disposition reference. No private
-source identity or restricted result is included in this repository.
+The owner authorized work across the required repositories on 20 December
+2026, including materializing the retained source in a private verification
+workspace. Historical replay and consumer migration require their own retained
+execution and comparison receipts. This authorization does not permit public
+redistribution of private source, identities or restricted results.
 
 ## Preservation and changes
 

@@ -32,7 +32,7 @@ Owner: the selected work-package integrator; implementation has one writer, inde
   Deliver: Provide examples/documentary_map.rs using only synthetic fixtures; show proposed versus reviewed records and the receipt references.
   Verify: R01/R08: example builds and docs execute against the public API without live services.
 
-- [ ] **A02.06 — Replace bootstrap-only coverage handling.**
+- [x] **A02.06 — Replace bootstrap-only coverage handling.**
   Deliver: When the first executable Rust function lands, remove the exact-source empty guard and connect locked LLVM measurement, retained report and separate OIDC processing via the existing canonical consumer pattern.
   Verify: R04/R06: nonzero source/line inventory and actual tests are observed; no bootstrap exemption survives executable source.
 
@@ -53,3 +53,7 @@ Every task uses the receipt contract in R10: exact source/candidate/receiving id
 ## Recorded implementation evidence — 20 December 2026
 
 The checked implementation tasks are supported by the [source-bound local core qualification](../../reviews/2026-12-20-core-local-qualification.json), [bounded guard mutation record](../../reviews/2026-12-20-core-mutation-sensitivity.json), and [reference workload record](../../reviews/2026-12-20-core-benchmark.json), together with the linked implementation contracts. These records identify the exact pre-integration core source; native source identities remain unchanged while the compatible A16 harness is integrated. Candidate/receiving tasks and any historical-private, provider or consumer criteria remain open until their own evidence is observed. Whole-track status and prerequisites remain in progress.
+
+## Hosted qualification — 20 December 2026
+
+The [source-bound hosted evidence](../../reviews/2026-12-20-core-hosted-qualification.json) records the tested merge commit, complete suite inventories, unpublished-source dependency policy, privacy checks, retained LLVM/Python reports, and separately observed provider processing. The [control observation](../../reviews/2026-12-20-core-control-observation.json) records the real candidate and required-check enforcement. These observations support the checked execution tasks; exact final review and receiving tasks remain open until recorded.
