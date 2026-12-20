@@ -5,7 +5,7 @@
     {
       "id": "WP-A00",
       "objective": "Receive the public Align planning/foundation candidate, with executable Conductor context and standards-complete delivery through maturity. This package does not implement the future library.",
-      "status": "active",
+      "status": "received",
       "milestones": [
         "A00"
       ],
@@ -51,13 +51,76 @@
           ]
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "kind": "acceptance",
+          "path": "conductor/reviews/2026-12-20-bootstrap-reception.json",
+          "sha256": "14b2189188f4445fcbf51ced0bbcaf08270e16f07c2e443164c0fb6c30124b23",
+          "source_sha": "9b45681f8fd0e4b08311b39eb9161ff9f246a6b2"
+        },
+        {
+          "kind": "receiving",
+          "path": "conductor/reviews/2026-12-20-bootstrap-reception.json",
+          "sha256": "14b2189188f4445fcbf51ced0bbcaf08270e16f07c2e443164c0fb6c30124b23",
+          "source_sha": "94d529ae7209f74cc756174f910f6fd3387d3ae8"
+        }
+      ],
       "exclusions": [
         "private source identities, records, historical analyses and restricted receipts",
         "future src/ implementation and model/assets/downloads",
         "release publication, secrets, new paid services, visibility and branch deletion",
         "controller-protected acceptance markers and external settings during an implementation cycle",
         "other repositories: handoff through their existing owning work package"
+      ]
+    },
+    {
+      "id": "WP-A16-ASSURANCE",
+      "objective": "Receive the current implemented-surface deterministic assurance foundation requested by the user; preserve all missing domain/native/parity criteria and A16 prerequisites as required holds. This preparatory scope does not claim A16 readiness or completion.",
+      "status": "active",
+      "milestones": [
+        "A16"
+      ],
+      "integrator": "maintainer",
+      "branch": "conductor/a16-assurance",
+      "pull_request": null,
+      "acceptance": [
+        "Run actual current-surface checks with source-bound canonical receipts and external bounded evidence.",
+        "Reject missing/empty/skipped suites, false canonical success, unpinned producers, source drift and missing outputs; preserve failed attempts.",
+        "Obtain independent read-only review, ordinary hosted execution and receiving evidence for the exact owned scope.",
+        "Keep A00/A02/A03 prerequisites and domain/parity/property/mutation/fuzz/LLVM criteria open; no release or scientific acceptance."
+      ],
+      "context": [
+        "AGENTS.md",
+        "conductor/assurance.md",
+        "conductor/requirements.md",
+        "conductor/design.md",
+        "conductor/acceptance-recipes.md",
+        "conductor/maturity.md",
+        "conductor/standards-applicability.md",
+        "conductor/standards-lock.json",
+        "conductor/workflow.md",
+        "conductor/tracks/A16-deterministic-assurance/plan.md"
+      ],
+      "writers": [
+        {
+          "owner": "integrator",
+          "paths": [
+            "scripts/",
+            "tests/",
+            "Makefile",
+            ".coveragerc",
+            ".github/workflows/",
+            "README.md",
+            "conductor/"
+          ]
+        }
+      ],
+      "evidence": [],
+      "exclusions": [
+        "src/ and Cargo runtime dependencies; mapping engine and private RACMA inputs",
+        "publication, licensing choices, new credentials/spend or settings bypass",
+        "A16 completion until its domain/native/parity prerequisites and acceptance are received",
+        "other repositories and autonomous agent commissioning"
       ]
     }
   ]

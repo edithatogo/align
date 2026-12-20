@@ -95,17 +95,34 @@ def main() -> int:
     parser.add_argument("--standards-root", required=True, type=Path)
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
-    lock = json.loads((root / "conductor/standards-lock.json").read_text())
     try:
+        lock = json.loads((root / "conductor/standards-lock.json").read_text())
+        standards_root = args.standards_root.absolute()
+        if standards_root.resolve(strict=True) != standards_root:
+            raise ValueError("linked standards source directory")
+        if "scripts/work_packages.py" not in lock["source_files_sha256"]:
+            raise ValueError("canonical validator source identity is not pinned")
         for relative, expected in lock["source_files_sha256"].items():
-            path = args.standards_root / relative
-            if path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+            path = standards_root / relative
+            if (not path.resolve(strict=True).is_relative_to(standards_root)
+                    or path.resolve(strict=True) != path
+                    or hashlib.sha256(path.read_bytes()).hexdigest() != expected):
                 raise ValueError(f"standards source identity mismatch: {relative}")
         counts = check_contracts(root)
         command = [sys.executable, "-I", "-B", str(args.standards_root / "scripts/work_packages.py"), "--root", str(root), "--manifest", "conductor/work-packages.json", "--dag", "conductor/dependencies.json", "validate"]
         result = subprocess.run(command, check=True, capture_output=True, text=True, timeout=90)
         report = json.loads(result.stdout)
-        if report.get("errors"):
+        authority = {"write_authorized": False, "scientific_acceptance": False,
+                     "remote_state_verified": False, "status_mutation": False}
+        if (not isinstance(report, dict)
+                or set(report) != {"errors", "authority"}
+                or not isinstance(report["errors"], list)
+                or any(not isinstance(item, str) for item in report["errors"])
+                or not isinstance(report["authority"], dict)
+                or set(report["authority"]) != set(authority)
+                or any(report["authority"][key] is not False for key in authority)):
+            raise ValueError("invalid canonical work-package validation response")
+        if report["errors"]:
             raise ValueError("canonical work-package validation failed")
         print(json.dumps({"result": "pass", **counts, "standards_revision": lock["revision"], "runtime": sys.version.split()[0], "scope": "source-contract-only", "remote_state_verified": False}))
         return 0

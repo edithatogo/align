@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-18",
+  "updated_on": "2026-12-20",
   "interpretation": "Only milestone prerequisite readiness. Plans own tasks; metadata and track table are derived views. Core release excludes optional research unless a feature is explicitly included. External evidence, source rights, publication and runtime commissioning are separately accepted.",
   "milestones": [
     {
@@ -151,7 +151,7 @@
     },
     {
       "id": "A16",
-      "status": "planned",
+      "status": "blocked",
       "requires": [
         "A00",
         "A02",

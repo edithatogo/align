@@ -1,0 +1,34 @@
+{
+  "observed_on": "2026-12-20",
+  "scope": "WP-A00 planning/bootstrap candidate only; A00 estate admission remains unfinished",
+  "repository": "edithatogo/align",
+  "source_sha": "9b45681f8fd0e4b08311b39eb9161ff9f246a6b2",
+  "pull_request": 1,
+  "merged": true,
+  "receiving_sha": "94d529ae7209f74cc756174f910f6fd3387d3ae8",
+  "merged_at": "2026-12-19T07:20:57Z",
+  "observed_main": "dacf17d9e99b1895edcb6464b35cb94e9215e012",
+  "observations": [
+    {
+      "name": "Privacy and secrets",
+      "run_id": 50266721968,
+      "conclusion": "success"
+    },
+    {
+      "name": "Conductor plan",
+      "run_id": 50266722042,
+      "conclusion": "success"
+    },
+    {
+      "name": "CI",
+      "run_id": 50266722627,
+      "conclusion": "success"
+    }
+  ],
+  "review_path": "conductor/reviews/2026-12-18-maturity-plan.md",
+  "evidence_source": "GitHub connector GET pull request1 and source-head pull_request workflow runs; remote main source tree materialized and exact Git object identity verified",
+  "limitations": [
+    "No mapping behavior, scientific acceptance, estate enrollment or commissioned agent runtime asserted.",
+    "No human review or new operating observation is inferred."
+  ]
+}

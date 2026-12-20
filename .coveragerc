@@ -1,0 +1,13 @@
+[run]
+branch = true
+parallel = true
+source = ${ALIGN_COVERAGE_SOURCE}
+data_file = ${ALIGN_COVERAGE_DATA}
+concurrency = multiprocessing
+patch =
+    fork
+    _exit
+sigterm = true
+
+[report]
+show_missing = true

@@ -1,6 +1,6 @@
 # Executable acceptance recipes
 
-These recipes bind each task's output to a command or a bounded observation. **Only R00 and the native starter portion of R01 exist now.** Other suites, artifacts and integrations are implementation deliverables of their owning tracks. Create the named suite before using its recipe; a missing target, zero selected tests, unavailable tool or empty result is not acceptance. Commands use the qualified runtime and actual pinned tool versions, not whatever happens to be installed.
+These recipes bind each task's output to a command or a bounded observation. **R00, the native starter portion of R01 and implemented-surface A16 assurance are available.** See [the assurance guide](assurance.md) for exact provisioning, scope and remaining holds. Other suites, artifacts and integrations are implementation deliverables of their owning tracks. Create the named suite before using its recipe; a missing target, zero selected tests, unavailable tool or empty result is not acceptance. Commands use the qualified runtime and actual pinned tool versions, not whatever happens to be installed.
 
 Execute only the operation named by a task, not every operation grouped under a recipe. Baseline read-only observations and tabletop exercises do not require a commissioned agent runtime. Use an authorised checkout and an evidence directory outside it. `STANDARDS_ROOT` identifies the reviewed canonical checkout; `ALIGN_EVIDENCE_ROOT` is a private external output directory. Actual argv, values, toolchain, fixture hashes and exits belong in the receipt. Paths/variables below are operator-supplied locations, never model-selected shell commands.
 
@@ -27,10 +27,10 @@ Cycle planning requires a real branch/remote/commit matching the declared packag
 Available starter checks:
 
 ```sh
-make verify-native
+make verify-native CARGO_TARGET_DIR="$ALIGN_EVIDENCE_ROOT/native-target"
 ```
 
-This runs format, locked Clippy, locked tests and documentation with warnings denied. A16 extends `make verify` to all applicable local gates and canonical receipts. For implemented supported feature sets, run:
+This runs format, locked Clippy, locked tests and documentation with warnings denied. The A16 adapter extends `make verify` to implemented local gates and canonical receipts; provide the producer/tool/output arguments documented in the assurance guide. For implemented supported feature sets, run:
 
 ```sh
 cargo test --locked --no-default-features
@@ -62,7 +62,7 @@ Bind each paired run to identical input/edition/rights and exact old/new methods
 
 ## R04 — Effective assurance
 
-A16 first implements `make verify-deep` with admitted tools and bounded settings; it is not currently available. Reuse native tests/proptest, cargo-mutants and cargo-fuzz only for justified targets. Freeze exact tool versions, operator/target corpus, workers, timeouts and seeds. Include a meaningful known-failing control and preserve minimized counterexamples.
+The `make verify-deep` target runs the complete implemented surface and additional recorded permutation corpora. Native property/mutation/fuzz qualification is still blocked until real targets exist. Reuse native tests/proptest, cargo-mutants and cargo-fuzz only for justified targets. Freeze exact tool versions, operator/target corpus, workers, timeouts and seeds. Include a meaningful known-failing control and preserve minimized counterexamples.
 
 Run the full affected suite and meaningful property/metamorphic corpus. Report coverage, generated/executed/selected tests, mutation killed/surviving/equivalent/uncovered/error/timeout counts and fuzz failures separately. Quarantine has an owner/expiry. No skipped/timeout result is counted as a killed mutant or a successful proof. Performance measurement runs separately from these instruments.
 
