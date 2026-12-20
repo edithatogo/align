@@ -34,13 +34,10 @@ CANONICAL_FILES = {
     "scripts/verify_receipt.py": "292110b543c676f7812d32e2961a321b5f9f19df26f7a80582367e7fedb3643e",
     "schemas/verification-receipt.schema.json": "ec2b6902a68328527b1d65e008a98874ca4103015a7535fda989a173b60d6c2e",
 }
-PRIVACY_REQUIRED = {
-    "scripts/privacy_guard.py", "scripts/privacy_scan.py", "scripts/secrets_scan.py",
-    "privacy/gitleaks.toml", "privacy/reviewed-findings.json", "privacy/reviewed-privacy-findings.json",
-}
+PRIVACY_REQUIRED = PLAN_CONTRACTS.REQUIRED_STANDARDS_SOURCES
 SEED = 20261220
 MINIMUM_SUITES = (
-    "test_plan_contract.py", "test_plan_assurance.py", "test_verification_harness.py",
+    "test_plan_contract.py", "test_plan_assurance.py", "test_plan_views.py", "test_verification_harness.py",
 )
 ENVIRONMENT_ALLOWLIST = (
     "PATH", "HOME", "TMPDIR", "TEMP", "TMP", "SYSTEMROOT", "CARGO_HOME", "RUSTUP_HOME",

@@ -20,7 +20,7 @@ python3 -I -B "$STANDARDS_ROOT/scripts/work_packages.py" --root . --manifest con
 python3 -B "$STANDARDS_ROOT/scripts/conductor_cycle.py" plan --root . --config conductor/cycle.json
 ```
 
-Cycle planning requires a real branch/remote/commit matching the declared package. It runs no model and grants no authority. Actual execution needs the separately qualified canonical Python 3.15.3, official Conductor lock, isolated runtime and A18 commissioning. Record local source-only interpreter checks accurately if that qualified runtime is unavailable.
+Cycle planning requires a real branch/remote/commit matching the declared package. It runs no model and grants no authority. Actual execution needs the separately qualified canonical Python 3.15.1, official Conductor lock, isolated runtime and A18 commissioning. Align's assurance checks use Python 3.15.3 separately; source-only compatibility is not Conductor commissioning. Record local source-only interpreter checks accurately if the qualified runtime is unavailable.
 
 ## R01 — Native library checks
 

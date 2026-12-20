@@ -41,7 +41,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: edithatogo/repository-standards
-          ref: 1fea75cea56f0a71a789c62422e32418aff5bcdb
+          ref: d88303bf133e887c68a05602c462b5f8fd3f894e
           path: .repo-tools/repository-standards
           persist-credentials: false
           submodules: false
@@ -56,15 +56,22 @@ jobs:
         id: python
         with:
           python-version: '3.15.3'
+          update-environment: false
       - name: Verify producer source before provisioning
+        env:
+          ASSURANCE_PYTHON: ${{ steps.python.outputs.python-path }}
         run: |
+          unset LD_LIBRARY_PATH
           printf 'ALIGN_COVERAGE_DATA=%s/align-coverage/.coverage\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
-          test "$(git -C "$ALIGN_STANDARDS_ROOT" rev-parse HEAD)" = 1fea75cea56f0a71a789c62422e32418aff5bcdb
+          test "$(git -C "$ALIGN_STANDARDS_ROOT" rev-parse HEAD)" = d88303bf133e887c68a05602c462b5f8fd3f894e
           test "$(git -C "$ALIGN_DONOR_ROOT" rev-parse HEAD)" = 0abdd804f40105f76027c4324607b619c7006b44
-          python -I -B scripts/check_plan.py --standards-root "$ALIGN_STANDARDS_ROOT"
+          "$ASSURANCE_PYTHON" -I -B scripts/check_plan.py --standards-root "$ALIGN_STANDARDS_ROOT"
       - name: Provision private hash-locked assurance Python
+        env:
+          ASSURANCE_PYTHON: ${{ steps.python.outputs.python-path }}
         run: |
-          python -m venv --copies "$RUNNER_TEMP/align-assurance-python"
+          unset LD_LIBRARY_PATH
+          "$ASSURANCE_PYTHON" -m venv --copies "$RUNNER_TEMP/align-assurance-python"
           "$RUNNER_TEMP/align-assurance-python/bin/python" -m pip install \
             --disable-pip-version-check --only-binary=:all: --require-hashes \
             -r "$ALIGN_STANDARDS_ROOT/tooling/estate-evidence-requirements.txt" \
@@ -72,7 +79,8 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         id: privacy-python
         with:
-          python-version: '3.15.2'
+          python-version: '3.15.1'
+          update-environment: false
       - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e
         with:
           version: '0.13.10'
@@ -80,11 +88,33 @@ jobs:
       - name: Provision canonical privacy scanner outside source
         env:
           PRIVACY_PYTHON: ${{ steps.privacy-python.outputs.python-path }}
-        run: bash "$ALIGN_STANDARDS_ROOT/privacy/install.sh" "$PRIVACY_PYTHON" "$RUNNER_TEMP/align-privacy"
-      - name: Restore the assurance interpreter and shared-library environment
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: '3.15.3'
+        run: |
+          unset LD_LIBRARY_PATH
+          bash "$ALIGN_STANDARDS_ROOT/privacy/install.sh" "$PRIVACY_PYTHON" "$RUNNER_TEMP/align-privacy"
+      - name: Prove both private interpreters under the restricted environment
+        run: |
+          unset LD_LIBRARY_PATH
+          "$RUNNER_TEMP/align-assurance-python/bin/python" -I -B - <<'PY'
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+          root = Path(os.environ["RUNNER_TEMP"])
+          if Path(sys.prefix).resolve() != (root / "align-assurance-python").resolve():
+              raise SystemExit("assurance interpreter is outside its private environment")
+          clean = {key: os.environ[key] for key in ("PATH", "HOME", "TMPDIR", "TEMP", "TMP", "SYSTEMROOT") if key in os.environ}
+          probe = "\n".join((
+              "import _posixsubprocess, os, sqlite3, ssl, subprocess, sys",
+              "from pathlib import Path",
+              "actual = '.'.join(map(str, sys.version_info[:3]))",
+              "if sys.implementation.name != 'cpython' or actual != sys.argv[1] or Path(sys.prefix).resolve() != Path(sys.argv[2]).resolve() or 'LD_LIBRARY_PATH' in os.environ:",
+              "    raise SystemExit('private interpreter isolation mismatch')",
+              "print('isolated Python ' + actual + ': compiled stdlib imports passed')",
+          ))
+          for relative, version in (("align-assurance-python", "3.15.3"), ("align-privacy/venv", "3.15.1")):
+              prefix = root / relative
+              subprocess.run([str(prefix / "bin/python"), "-I", "-B", "-c", probe, version, str(prefix)], env=clean, check=True, timeout=30)
+          PY
       - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1
         with:
           toolchain: '1.100.1'
@@ -100,13 +130,15 @@ jobs:
         env:
           ALIGN_PRIVACY_PYTHON: ${{ runner.temp }}/align-privacy/venv/bin/python
           ALIGN_GITLEAKS: ${{ runner.temp }}/align-privacy/bin/gitleaks
-          ASSURANCE_LANE: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'release') && 'deep' || 'pr' }}
+          ASSURANCE_LANE: ${{ (github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'release') && 'deep' || 'pr' }}
         run: |
+          unset LD_LIBRARY_PATH
           "$RUNNER_TEMP/align-assurance-python/bin/python" -I -B scripts/verify.py \
             --standards-root "$ALIGN_STANDARDS_ROOT" --donor-root "$ALIGN_DONOR_ROOT" \
             --output-dir "$RUNNER_TEMP/align-assurance" --lane "$ASSURANCE_LANE"
       - name: Measure current Python surface including isolated children
         run: |
+          unset LD_LIBRARY_PATH
           mkdir -m 700 "$RUNNER_TEMP/align-coverage"
           "$RUNNER_TEMP/align-assurance-python/bin/python" -I -B - <<'PY'
           import os
@@ -125,9 +157,10 @@ jobs:
       - name: Validate coverage against the actually tested commit
         id: coverage
         run: |
+          unset LD_LIBRARY_PATH
           tested_sha="$(git rev-parse HEAD)"
           test "$tested_sha" = "$GITHUB_SHA"
-          git diff --no-ext-diff --no-textconv --quiet HEAD -- scripts
+          test -z "$(git status --porcelain=v1 --untracked-files=all)"
           "$RUNNER_TEMP/align-assurance-python/bin/python" -m coverage combine
           "$RUNNER_TEMP/align-assurance-python/bin/python" -m coverage xml -o "$RUNNER_TEMP/align-coverage/raw.xml"
           "$RUNNER_TEMP/align-assurance-python/bin/python" -I -B "$ALIGN_STANDARDS_ROOT/scripts/coverage_report.py" \

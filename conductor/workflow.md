@@ -1,6 +1,6 @@
 # Delivery and maintenance workflow
 
-Use the revision in [standards-lock.json](standards-lock.json), its [work-package resolver](https://github.com/edithatogo/repository-standards/blob/1fea75cea56f0a71a789c62422e32418aff5bcdb/docs/work-package-standard.md), [Conductor cycle](https://github.com/edithatogo/repository-standards/blob/1fea75cea56f0a71a789c62422e32418aff5bcdb/docs/conductor-cycle.md) and [cumulative maintenance](https://github.com/edithatogo/repository-standards/blob/1fea75cea56f0a71a789c62422e32418aff5bcdb/docs/cumulative-maintenance.md). No parallel orchestrator, account-wide writer, evidence store or update bot.
+Use the revision in [standards-lock.json](standards-lock.json), its [work-package resolver](https://github.com/edithatogo/repository-standards/blob/d88303bf133e887c68a05602c462b5f8fd3f894e/docs/work-package-standard.md), [Conductor cycle](https://github.com/edithatogo/repository-standards/blob/d88303bf133e887c68a05602c462b5f8fd3f894e/docs/conductor-cycle.md) and [cumulative maintenance](https://github.com/edithatogo/repository-standards/blob/d88303bf133e887c68a05602c462b5f8fd3f894e/docs/cumulative-maintenance.md). No parallel orchestrator, account-wide writer, evidence store or update bot.
 
 ## Select a coherent unit
 

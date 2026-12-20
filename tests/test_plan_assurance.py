@@ -106,13 +106,26 @@ class PlanFixture:
             }), encoding="utf-8")
             requirement_ids = "M01, M02" if code == "A00" else "M01"
             (folder / "plan.md").write_text(
-                f"# {code} — Synthetic track\n\nRequirements: {requirement_ids}.\n\n"
+                f"# {code} — Synthetic track\n\nGate: Foundation. Requirements: {requirement_ids}.\n\n"
                 "## Phase 1: Authored example\n\n"
                 f"- [ ] **{code}.01 — Verify one independently specified rule.**\n"
                 "  Deliver: A synthetic artifact.\n"
                 "  Verify: R00: Reject the explicitly invalid control.\n",
                 encoding="utf-8",
             )
+        (self.conductor / "tracks.md").write_text(
+            "# Synthetic summary\n\n"
+            "| Track | Outcome | Prerequisites | Gate | Tasks | Requirements |\n"
+            "|---|---|---|---|---:|---|\n"
+            + "".join(
+                f"| [{code}](tracks/{code}-synthetic/plan.md) | Synthetic track | "
+                f"{', '.join(prerequisites[code]) or 'None'} | Foundation | 1 | "
+                f"{'M01, M02' if code == 'A00' else 'M01'} |\n"
+                for code in TRACKS
+            )
+            + "\n**Total: 5 tracks and 5 acceptance tasks.**\n",
+            encoding="utf-8",
+        )
 
     def track(self, code):
         return self.conductor / "tracks" / f"{code}-synthetic"
@@ -279,17 +292,48 @@ class SyntheticPlan(PlanFixture, unittest.TestCase):
 class ProducerAndInvocation(PlanFixture, unittest.TestCase):
     """CLI failure paths use a synthetic producer; they attest no real execution."""
 
+    # This independently authored inventory must not shrink automatically if a
+    # required input is accidentally removed from the production guard.
+    PRODUCER_PATHS = (
+        "privacy/build-requirements.lock",
+        "privacy/gitleaks.toml",
+        "privacy/install.sh",
+        "privacy/licenses/presidio-MIT.txt",
+        "privacy/requirements.lock",
+        "privacy/reviewed-findings.json",
+        "privacy/reviewed-privacy-findings.json",
+        "schemas/conductor-cycle-config-v1.schema.json",
+        "schemas/verification-receipt.schema.json",
+        "schemas/work-package-v1.schema.json",
+        "scripts/build_privacy_guard_wheels.py",
+        "scripts/conductor_cycle.py",
+        "scripts/conductor_cycle_runtime.py",
+        "scripts/conductor_runtime.py",
+        "scripts/coverage_report.py",
+        "scripts/install_gitleaks.py",
+        "scripts/privacy_guard.py",
+        "scripts/privacy_scan.py",
+        "scripts/secrets_scan.py",
+        "scripts/verify_receipt.py",
+        "scripts/work_packages.py",
+        "tooling/coverage-requirements.txt",
+        "tooling/estate-evidence-requirements.txt",
+    )
+
     def setUp(self):
         super().setUp()
         self.standards = self.base / "standards"
         self.producer = self.standards / "scripts/work_packages.py"
-        self.producer.parent.mkdir(parents=True)
         producer_bytes = b"# Synthetic identity fixture, never executed.\n"
-        self.producer.write_bytes(producer_bytes)
+        for relative in self.PRODUCER_PATHS:
+            path = self.standards / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(producer_bytes)
         self.source_digest = hashlib.sha256(producer_bytes).hexdigest()
         self.source_manifest = self.conductor / "standards-source.sha256"
         self.source_manifest.write_text(
-            f"{self.source_digest}  scripts/work_packages.py\n", encoding="utf-8"
+            "".join(f"{self.source_digest}  {relative}\n" for relative in self.PRODUCER_PATHS),
+            encoding="utf-8",
         )
         (self.conductor / "standards-lock.json").write_text(json.dumps({
             "revision": "0123456789abcdef0123456789abcdef01234567",
@@ -347,9 +391,7 @@ class ProducerAndInvocation(PlanFixture, unittest.TestCase):
 
     def test_validator_without_identity_pin_is_not_executed(self):
         (self.producer.parent / "other.py").write_bytes(self.producer.read_bytes())
-        self.source_manifest.write_text(
-            f"{self.source_digest}  scripts/other.py\n", encoding="utf-8"
-        )
+        self.replace(self.source_manifest, "scripts/work_packages.py", "scripts/other.py")
         code, stdout, _, calls = self.invoke()
         self.assertEqual((code, stdout, calls), (1, "", 0))
 
@@ -373,7 +415,21 @@ class ProducerAndInvocation(PlanFixture, unittest.TestCase):
                 code, stdout, _, calls = self.invoke()
                 self.assertEqual((code, stdout, calls), (1, "", 0))
 
+    def test_every_required_source_omission_stops_before_subprocess(self):
+        complete = self.source_manifest.read_text(encoding="utf-8")
+        for relative in self.PRODUCER_PATHS:
+            with self.subTest(missing_source=relative):
+                line = f"{self.source_digest}  {relative}\n"
+                self.assertEqual(complete.count(line), 1)
+                self.source_manifest.write_text(complete.replace(line, ""), encoding="utf-8")
+                code, stdout, stderr, calls = self.invoke()
+                self.assertEqual((code, stdout, calls), (1, "", 0))
+                self.assertIn("required canonical source closure", stderr)
+                self.assertIn(relative, stderr)
+
     def test_source_manifest_requires_full_lowercase_digest_and_two_spaces(self):
+        complete = self.source_manifest.read_text(encoding="utf-8")
+        valid_line = f"{self.source_digest}  scripts/work_packages.py\n"
         for line in (
             "invalid manifest line",
             f"{self.source_digest[:-1]}  scripts/work_packages.py",
@@ -382,7 +438,7 @@ class ProducerAndInvocation(PlanFixture, unittest.TestCase):
             f"{'g' * 64}  scripts/work_packages.py",
         ):
             with self.subTest(line=line):
-                self.source_manifest.write_text(line + "\n", encoding="utf-8")
+                self.source_manifest.write_text(complete.replace(valid_line, line + "\n"), encoding="utf-8")
                 code, stdout, _, calls = self.invoke()
                 self.assertEqual((code, stdout, calls), (1, "", 0))
 

@@ -15,11 +15,11 @@ It reuses command deadlines, process-group termination, bounded logs, check
 dependencies, source identities and fresh external evidence directories. It
 does not copy the donor implementation or infer a distribution licence.
 
-The [standards lock](standards-lock.json) retains the previously reviewed
-producer revision. The receipt schema/verifier, coverage normalizer and tooling
-locks are byte-identical at the standards main observed on 20 December 2026
-(fbaba1cfa805bdb6c22875b2809c163aa4e3b70d). Updating a pin requires reviewing and
-requalifying the changed contract. Source hashes cover the consumed privacy
+The [standards lock](standards-lock.json) identifies the consumed producer.
+Updating that pin requires reviewing and requalifying the changed contract.
+The receipt schema/verifier, coverage normalizer and tooling locks remained
+byte-identical in the 20 December review; privacy and Conductor source changes
+require their separate compatibility checks. Source hashes cover the consumed privacy
 wrappers, policy registries, configuration, installer and dependency locks. The
 full cleartext digests use the standard sha256sum layout in
 [standards-source.sha256](standards-source.sha256); parsing rejects malformed,
@@ -29,7 +29,7 @@ subject to the unchanged canonical exact-finding review process.
 | Tool | Admitted version or identity | Use |
 |---|---|---|
 | Main Python | 3.15.3 | Hosted assurance and coverage |
-| Privacy Python | 3.15.2, isolated | Canonical scanner qualification |
+| Privacy Python | 3.15.1, isolated | Canonical scanner qualification |
 | Rust | 1.100.1 | Existing bootstrap toolchain |
 | cargo-deny | 0.22.2, locked source installation | Advisories, licences, bans and sources |
 | coverage | 7.18.0, canonical hash lock | Actual Python source measurement |
@@ -40,6 +40,20 @@ No additional runtime dependency is added to the library. Reusable collector
 improvements should eventually move to the existing standards owner; that
 migration belongs with A18 and must preserve receiving consumer tests.
 
+The primary assurance interpreter remains 3.15.3. The canonical privacy guard
+has a separately qualified CPython 3.15.1 builder; its new builder source is
+part of the mandatory inventory. The producer's older offline-image builder
+does not select this consumer's privacy runtime. The Conductor cycle stays
+disabled: source adoption does not commission the newer hosted agent adapter.
+
+CI provisions both Python versions with `update-environment: false` and uses
+their absolute executable paths. Each explicit provisioning or Python shell
+unsets `LD_LIBRARY_PATH`; restricted child environments also exclude loader
+variables. A preflight imports compiled standard-library modules with each
+private interpreter and checks its exact version and prefix before native
+tooling is installed. This prevents one patch release's shared library from
+being loaded by the other interpreter.
+
 ## Provision and run
 
 Use a clean committed checkout. Obtain producer sources at the exact revisions
@@ -47,14 +61,16 @@ above; the commands below assume their absolute paths have already been set.
 Install the canonical hash-locked Python tooling in a separate environment:
 
 ~~~sh
-python3 -m venv --copies "$ALIGN_TOOLS"
+unset LD_LIBRARY_PATH
+"$ASSURANCE_PYTHON" -m venv --copies "$ALIGN_TOOLS"
 "$ALIGN_TOOLS/bin/python" -m pip install --only-binary=:all: --require-hashes \
   -r "$STANDARDS_ROOT/tooling/estate-evidence-requirements.txt" \
   -r "$STANDARDS_ROOT/tooling/coverage-requirements.txt"
 ~~~
 
 Provision the pinned Rust toolchain and cargo-deny 0.22.2. The canonical privacy
-installer needs Python 3.15.2 and uv 0.13.10:
+installer needs Python 3.15.1 and uv 0.13.10; `ASSURANCE_PYTHON` is the absolute
+Python 3.15.3 path for the hosted qualification:
 
 ~~~sh
 bash "$STANDARDS_ROOT/privacy/install.sh" "$PRIVACY_PYTHON" "$ALIGN_PRIVACY_ROOT"
@@ -88,7 +104,7 @@ they are not the qualified hosted Python execution.
 
 ## Check semantics
 
-Every discovered test_*.py suite is included, and the three required suites
+Every discovered test_*.py suite is included, and the four required suites
 remain in the plan even if deleted. Missing files/tools, zero cases, skipped
 cases, expected failures, timeouts and absent required output cannot pass.
 There is no change-based selection: every candidate takes the full implemented
@@ -101,12 +117,20 @@ links, transitive dependencies, producer integrity and malformed canonical
 responses. Canonical authority fields must be explicitly false; an empty
 object cannot be mistaken for successful validation.
 
+The six-column track summary and its totals are checked against the plans,
+DAG and requirement ownership. A plausible but incorrect task count, missing
+row, duplicate prerequisite or changed requirement cannot silently pass.
+
 The primary permutation seed is 20261220. Deep runs additionally use 20261221
 and 20261222. Each actual corpus records its seed, round and normalized digest.
 A positive control demonstrates replay, and a negative control changes
 ownership to prove semantic sensitivity. Separate subprocesses use explicit
 Python hash seeds with -s and a clean environment; -I is not claimed to honor
 PYTHONHASHSEED. These relations apply only to unordered plan inventories.
+
+PRs run the complete implemented surface. Receiving-main pushes, manual runs,
+the weekly schedule and releases also run the two additional permutation
+corpora. Selection and command durations are retained in each manifest.
 
 The unchanged empty-Rust source guard is retained. Adding executable Rust,
 integration targets or Cargo-discoverable ignored sources fails it until the
@@ -137,6 +161,10 @@ processing must be observed independently; submission alone is not acceptance.
 Uncovered critical branches receive review rather than an arbitrary universal
 percentage target.
 
+The post-measurement cleanliness check covers the complete tracked and
+untracked source inventory, including tests, coverage configuration and
+producer manifests. Ignored external-tool checkouts remain excluded.
+
 The public runner keeps bounded JSON/log artifacts for seven days. Cargo
 outputs, scanner environments, caches and raw private inputs are excluded.
 Inherited credential variables are removed from command execution; privacy
@@ -151,7 +179,7 @@ owner, expiry and separate replacement proof.
 |---|---|
 | A16.01 | One-command adapter, canonical receipts and complete implemented-scope checks |
 | A16.02 | Independent plan/harness fixtures exist; directions, conflict/unknown states, mapping denominators and retained legacy parity await A02/A03/A07 |
-| A16.03 | Full PR lane; deep manual, weekly and release lanes; actual runtime retained |
+| A16.03 | Full PR lane; deep receiving-main, manual, weekly and release lanes; actual runtime retained |
 | A16.04 | Meaningful plan permutations/replay controls exist; native proptest requires real bounded domain structures |
 | A16.05 | Real evidence/parsing/serialization targets needed before native mutation/fuzz qualification |
 | A16.06 | Source-bound Python coverage is implemented; LLVM measurement awaits executable Rust; Codecov processing is a separate observation |

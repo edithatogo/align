@@ -297,15 +297,15 @@ class VerificationHarnessTests(unittest.TestCase):
         self.init_git()
         track = self.root / "conductor/tracks/A16-deterministic-assurance"
         track.mkdir(parents=True)
+        actual_lock = VERIFY.read_standards_lock(ROOT)
         (self.root / "conductor/standards-lock.json").write_text(json.dumps({
             "schema_version": 1, "repository": "edithatogo/repository-standards",
-            "revision": "1fea75cea56f0a71a789c62422e32418aff5bcdb",
+            "revision": actual_lock["revision"],
             "source_manifest": "conductor/standards-source.sha256",
         }))
-        actual_pins = VERIFY.PLAN_CONTRACTS.source_pins(ROOT, VERIFY.read_standards_lock(ROOT))
-        fixture_pins = {**VERIFY.CANONICAL_FILES, "scripts/work_packages.py": actual_pins["scripts/work_packages.py"]}
+        actual_pins = VERIFY.PLAN_CONTRACTS.source_pins(ROOT, actual_lock)
         (self.root / "conductor/standards-source.sha256").write_text(
-            "".join(digest + "  " + name + "\n" for name, digest in sorted(fixture_pins.items())))
+            "".join(digest + "  " + name + "\n" for name, digest in sorted(actual_pins.items())))
         (self.root / "conductor/dependencies.json").write_text(json.dumps({"milestones": [
             {"id": "A02", "status": "planned", "requires": []},
             {"id": "A16", "status": "in_progress", "requires": ["A02"]},
