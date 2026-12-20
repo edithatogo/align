@@ -6,13 +6,13 @@ Read [acceptance recipes](../../acceptance-recipes.md), [maturity criteria](../.
 
 Conditional dependencies: None.
 
-Implementation note (20 December 2026): the [assurance foundation](../../assurance.md) is being received under WP-A16-ASSURANCE. A00/A02/A03 remain unreceived; the unchanged Rust shell provides no mapping-domain, parity, native property/mutation/fuzz or LLVM evidence. The user-requested preparatory harness work does not remove these prerequisite edges.
+Implementation reception (20 December 2026): WP-A16-ASSURANCE is received at `7c3cb90bec9845a913174ec3faac32f79c604d0b`. The [receiving evidence](../../reviews/2026-12-20-a16-reception.json) supports A16.01, A16.03 and A16.07 for the implemented control surface: 18 deep checks and 101 tests passed, including actual additional seeds. A00/A02/A03 and the remaining six A16 tasks stay open. The received Rust shell has no mapping/native behavior evidence; concurrent core PR #6 has its own owner and acceptance. Preparatory harness reception does not remove prerequisite edges or accept the whole track.
 
 Owner: the selected work-package integrator; implementation has one writer, independent review is read-only, and external commissioning/reception belongs to the existing authorised owner. Select only a bounded implementation phase for an agent cycle. Protected plan markers are controller-owned; live settings and acceptance decisions are not model actions.
 
 ## Phase 1: Harness and evidence contract
 
-- [ ] **A16.01 — Complete the one-command harness.**
+- [x] **A16.01 — Complete the one-command harness.**
   Deliver: Extend make verify with scoped contracts, generated-file drift, privacy/dependency checks, deterministic seed capture and the existing verification-receipt schema; build outputs live outside a cycle checkout.
   Verify: R01/R04/R10: every required check has actual argv/exit/duration/source evidence; missing tools or required suites fail or remain partial, never silently pass.
 
@@ -20,7 +20,7 @@ Owner: the selected work-package integrator; implementation has one writer, inde
   Deliver: Add tests for source integrity, directions, conflict/unknown states, coverage denominators and preserved legacy parity; distinguish independent oracles from implementation snapshots.
   Verify: R02/R03: known wrong outputs fail and each named suite collects a nonzero test set.
 
-- [ ] **A16.03 — Define PR and scheduled assurance lanes.**
+- [x] **A16.03 — Define PR and scheduled assurance lanes.**
   Deliver: Run fast deterministic checks per PR, deeper selected checks on schedule/release; measure runtime and record justified test selection with full-suite fallback.
   Verify: R04: shared fixture, schema, dependency, native, packaging or ambiguous changes run full affected acceptance; no empty-selection pass.
 
@@ -38,7 +38,7 @@ Owner: the selected work-package integrator; implementation has one writer, inde
   Deliver: Retain locked LLVM report, exact source inventory and artifact hashes; separate measurement from Codecov OIDC upload and provider processing.
   Verify: R06: uncovered critical branches are reviewed; no universal 100-percent target, coverage relabeling, or config-only qualification.
 
-- [ ] **A16.07 — Qualify failure retention and determinism.**
+- [x] **A16.07 — Qualify failure retention and determinism.**
   Deliver: Repeat representative deterministic cases, capture flaky/timeout/skip outcomes and retain redacted failure artifacts with bounded storage.
   Verify: R04/R14: zero retries by default; quarantine has owner/expiry and never replaces a required proof.
 

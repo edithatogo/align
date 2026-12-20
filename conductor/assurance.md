@@ -1,15 +1,18 @@
 # Deterministic assurance
 
 This harness qualifies Align's implemented control surface. A16 also requires
-real mapping contracts, evidence semantics and retained-reference parity. Those
-components are absent, so A16 remains blocked by A00, A02 and A03. The Rust shell
-still has zero behavior tests. Passing the implemented-scope harness does not
+real mapping contracts, evidence semantics and retained-reference parity. At the received
+foundation source those components are absent, so A16 remains blocked by
+A00, A02 and A03. That source has zero Rust behavior tests. Passing the implemented-scope harness does not
 close the track.
 
-The [candidate evidence index](reviews/2026-12-20-a16-foundation.json) records
-actual hosted execution, downloaded artifact integrity, earlier failed
-attempts and independent review. A candidate result is distinct from the
-receiving-main acceptance recorded after ordinary integration.
+The [candidate evidence index](reviews/2026-12-20-a16-foundation.json) preserves
+earlier hosted attempts and review history. The [receiving evidence](reviews/2026-12-20-a16-reception.json)
+records ordinary integration at `7c3cb90bec9845a913174ec3faac32f79c604d0b`,
+all 18 deep checks, 101 tests without skips and verified archive/artifact
+digests. WP-A16-ASSURANCE and A16.01/A16.03/A16.07 are received for that
+implemented surface; six A16 tasks and the prerequisite gates remain open.
+Concurrent core PR #6 has separate domain/native qualification and ownership.
 
 ## Reuse and source identities
 
