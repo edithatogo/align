@@ -1,39 +1,227 @@
 name: CI
 on:
   push:
+    branches: [main]
   pull_request:
   merge_group:
     types: [checks_requested]
+  schedule:
+    - cron: '43 4 * * 1'
+  workflow_dispatch:
+  release:
+    types: [published]
 permissions:
   contents: read
 concurrency:
-  group: align-ci-${{ github.workflow }}-${{ github.ref }}
+  group: align-ci-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
-  ci:
-    name: Bootstrap native checks
+  assurance:
+    name: Deterministic assurance
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 40
+    outputs:
+      coverage-artifact-id: ${{ steps.coverage-artifact.outputs.artifact-id }}
+      coverage-source-sha: ${{ steps.coverage.outputs.source-sha }}
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      ALIGN_ASSURANCE_SEED: '20261220'
+      ALIGN_DONOR_ROOT: ${{ github.workspace }}/.repo-tools/digitalequity
+      ALIGN_STANDARDS_ROOT: ${{ github.workspace }}/.repo-tools/repository-standards
+      ALIGN_COVERAGE_SOURCE: ${{ github.workspace }}/scripts
     steps:
       - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
-      - name: Enforce the exact empty Rust coverage scope
+          submodules: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: edithatogo/repository-standards
+          ref: d88303bf133e887c68a05602c462b5f8fd3f894e
+          path: .repo-tools/repository-standards
+          persist-credentials: false
+          submodules: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: edithatogo/digitalequity
+          ref: 0abdd804f40105f76027c4324607b619c7006b44
+          path: .repo-tools/digitalequity
+          persist-credentials: false
+          submodules: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        id: python
+        with:
+          python-version: '3.15.3'
+          update-environment: false
+      - name: Verify producer source before provisioning
+        env:
+          ASSURANCE_PYTHON: ${{ steps.python.outputs.python-path }}
         run: |
-          # No executable Rust is currently present. A02/A16 must replace this
-          # guard with canonical measured coverage when that changes.
-          test "$(git ls-files -- '*.rs')" = src/lib.rs
-          sha256sum --check .github/bootstrap-source.sha256
+          unset LD_LIBRARY_PATH
+          printf 'ALIGN_COVERAGE_DATA=%s/align-coverage/.coverage\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+          test "$(git -C "$ALIGN_STANDARDS_ROOT" rev-parse HEAD)" = d88303bf133e887c68a05602c462b5f8fd3f894e
+          test "$(git -C "$ALIGN_DONOR_ROOT" rev-parse HEAD)" = 0abdd804f40105f76027c4324607b619c7006b44
+          "$ASSURANCE_PYTHON" -I -B scripts/check_plan.py --standards-root "$ALIGN_STANDARDS_ROOT"
+      - name: Provision private hash-locked assurance Python
+        env:
+          ASSURANCE_PYTHON: ${{ steps.python.outputs.python-path }}
+        run: |
+          unset LD_LIBRARY_PATH
+          "$ASSURANCE_PYTHON" -m venv --copies "$RUNNER_TEMP/align-assurance-python"
+          "$RUNNER_TEMP/align-assurance-python/bin/python" -m pip install \
+            --disable-pip-version-check --only-binary=:all: --require-hashes \
+            -r "$ALIGN_STANDARDS_ROOT/tooling/estate-evidence-requirements.txt" \
+            -r "$ALIGN_STANDARDS_ROOT/tooling/coverage-requirements.txt"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        id: privacy-python
+        with:
+          python-version: '3.15.1'
+          update-environment: false
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e
+        with:
+          version: '0.13.10'
+          enable-cache: false
+      - name: Provision canonical privacy scanner outside source
+        env:
+          PRIVACY_PYTHON: ${{ steps.privacy-python.outputs.python-path }}
+        run: |
+          unset LD_LIBRARY_PATH
+          bash "$ALIGN_STANDARDS_ROOT/privacy/install.sh" "$PRIVACY_PYTHON" "$RUNNER_TEMP/align-privacy"
+      - name: Prove both private interpreters under the restricted environment
+        run: |
+          unset LD_LIBRARY_PATH
+          "$RUNNER_TEMP/align-assurance-python/bin/python" -I -B - <<'PY'
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+          root = Path(os.environ["RUNNER_TEMP"])
+          if Path(sys.prefix).resolve() != (root / "align-assurance-python").resolve():
+              raise SystemExit("assurance interpreter is outside its private environment")
+          clean = {key: os.environ[key] for key in ("PATH", "HOME", "TMPDIR", "TEMP", "TMP", "SYSTEMROOT") if key in os.environ}
+          probe = "\n".join((
+              "import _posixsubprocess, os, sqlite3, ssl, subprocess, sys",
+              "from pathlib import Path",
+              "actual = '.'.join(map(str, sys.version_info[:3]))",
+              "if sys.implementation.name != 'cpython' or actual != sys.argv[1] or Path(sys.prefix).resolve() != Path(sys.argv[2]).resolve() or 'LD_LIBRARY_PATH' in os.environ:",
+              "    raise SystemExit('private interpreter isolation mismatch')",
+              "print('isolated Python ' + actual + ': compiled stdlib imports passed')",
+          ))
+          for relative, version in (("align-assurance-python", "3.15.3"), ("align-privacy/venv", "3.15.1")):
+              prefix = root / relative
+              subprocess.run([str(prefix / "bin/python"), "-I", "-B", "-c", probe, version, str(prefix)], env=clean, check=True, timeout=30)
+          PY
       - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1
         with:
-          toolchain: "1.100.1"
+          toolchain: '1.100.1'
           components: rustfmt, clippy
-      - name: Verify the actual starter
-        run: make verify-native
-  supply-chain:
-    uses: edithatogo/repository-standards/.github/workflows/rust-dependency-policy.yml@1fea75cea56f0a71a789c62422e32418aff5bcdb
-    with:
-      rust-version: "1.100.1"
+      - name: Provision admitted dependency policy tool
+        env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/align-tool-build
+          CARGO_BUILD_JOBS: '2'
+        run: |
+          cargo install --locked --version 0.22.2 --root "$RUNNER_TEMP/align-tools" cargo-deny
+          printf '%s\n' "$RUNNER_TEMP/align-tools/bin" >> "$GITHUB_PATH"
+      - name: Run complete implemented assurance surface
+        env:
+          ALIGN_PRIVACY_PYTHON: ${{ runner.temp }}/align-privacy/venv/bin/python
+          ALIGN_GITLEAKS: ${{ runner.temp }}/align-privacy/bin/gitleaks
+          ASSURANCE_LANE: ${{ (github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'release') && 'deep' || 'pr' }}
+        run: |
+          unset LD_LIBRARY_PATH
+          "$RUNNER_TEMP/align-assurance-python/bin/python" -I -B scripts/verify.py \
+            --standards-root "$ALIGN_STANDARDS_ROOT" --donor-root "$ALIGN_DONOR_ROOT" \
+            --output-dir "$RUNNER_TEMP/align-assurance" --lane "$ASSURANCE_LANE"
+      - name: Measure current Python surface including isolated children
+        run: |
+          unset LD_LIBRARY_PATH
+          mkdir -m 700 "$RUNNER_TEMP/align-coverage"
+          "$RUNNER_TEMP/align-assurance-python/bin/python" -I -B - <<'PY'
+          import os
+          from pathlib import Path
+          import sys
+          import sysconfig
+          expected = Path(os.environ["RUNNER_TEMP"]) / "align-assurance-python"
+          if Path(sys.prefix).resolve() != expected.resolve():
+              raise SystemExit("coverage requires the private assurance interpreter")
+          hook = Path(sysconfig.get_path("purelib")) / "align_coverage_startup.pth"
+          with hook.open("x", encoding="utf-8") as stream:
+              stream.write("import os; os.getenv('COVERAGE_PROCESS_START') and __import__('coverage').process_startup()\n")
+          PY
+          COVERAGE_PROCESS_START="$GITHUB_WORKSPACE/.coveragerc" \
+            "$RUNNER_TEMP/align-assurance-python/bin/python" -I -B -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Validate coverage against the actually tested commit
+        id: coverage
+        run: |
+          unset LD_LIBRARY_PATH
+          tested_sha="$(git rev-parse HEAD)"
+          test "$tested_sha" = "$GITHUB_SHA"
+          source_status="$(git status --porcelain=v1 --untracked-files=all)"
+          test -z "$source_status"
+          "$RUNNER_TEMP/align-assurance-python/bin/python" -m coverage combine
+          "$RUNNER_TEMP/align-assurance-python/bin/python" -m coverage xml -o "$RUNNER_TEMP/align-coverage/raw.xml"
+          "$RUNNER_TEMP/align-assurance-python/bin/python" -I -B "$ALIGN_STANDARDS_ROOT/scripts/coverage_report.py" \
+            --input "$RUNNER_TEMP/align-coverage/raw.xml" --root "$GITHUB_WORKSPACE" \
+            --output "$RUNNER_TEMP/align-coverage/coverage.xml" \
+            --receipt "$RUNNER_TEMP/align-coverage/coverage-validation.json" \
+            --source-sha "$tested_sha" \
+            --required-covered-file scripts/check_plan.py --required-covered-file scripts/verify.py
+          printf 'source-sha=%s\n' "$tested_sha" >> "$GITHUB_OUTPUT"
+      - name: Retain bounded public-safe assurance and failure evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: align-assurance-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/align-assurance/*.json
+            ${{ runner.temp }}/align-assurance/*.log
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Retain validated measurement
+        id: coverage-artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: align-python-coverage-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/align-coverage/coverage.xml
+            ${{ runner.temp }}/align-coverage/coverage-validation.json
+          if-no-files-found: error
+          retention-days: 7
+  coverage:
+    name: Submit measured coverage
+    needs: assurance
+    if: >-
+      ${{ github.event_name != 'pull_request' ||
+          github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.assurance.outputs.coverage-artifact-id || '0' }}
+          path: ${{ runner.temp }}/align-coverage
+          digest-mismatch: error
+      - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          use_oidc: true
+          version: v11.3.2
+          disable_safe_directory: true
+          disable_telem: true
+          cleanup: true
+          files: ${{ runner.temp }}/align-coverage/coverage.xml
+          disable_search: true
+          disable_file_fixes: true
+          plugins: noop
+          fail_ci_if_error: true
+          override_commit: ${{ needs.assurance.outputs.coverage-source-sha }}
+          override_branch: ${{ github.head_ref || github.ref_name }}
+          override_pr: ${{ github.event.pull_request.number || '' }}
+          slug: ${{ github.repository }}
+          flags: align-python-assurance

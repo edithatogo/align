@@ -1,19 +1,19 @@
 # Delivery and maintenance workflow
 
-Use the revision in [standards-lock.json](standards-lock.json), its [work-package resolver](https://github.com/edithatogo/repository-standards/blob/1fea75cea56f0a71a789c62422e32418aff5bcdb/docs/work-package-standard.md), [Conductor cycle](https://github.com/edithatogo/repository-standards/blob/1fea75cea56f0a71a789c62422e32418aff5bcdb/docs/conductor-cycle.md) and [cumulative maintenance](https://github.com/edithatogo/repository-standards/blob/1fea75cea56f0a71a789c62422e32418aff5bcdb/docs/cumulative-maintenance.md). No parallel orchestrator, account-wide writer, evidence store or update bot.
+Use the revision in [standards-lock.json](standards-lock.json), its [work-package resolver](https://github.com/edithatogo/repository-standards/blob/d88303bf133e887c68a05602c462b5f8fd3f894e/docs/work-package-standard.md), [Conductor cycle](https://github.com/edithatogo/repository-standards/blob/d88303bf133e887c68a05602c462b5f8fd3f894e/docs/conductor-cycle.md) and [cumulative maintenance](https://github.com/edithatogo/repository-standards/blob/d88303bf133e887c68a05602c462b5f8fd3f894e/docs/cumulative-maintenance.md). No parallel orchestrator, account-wide writer, evidence store or update bot.
 
 ## Select a coherent unit
 
 1. Observe main, open candidates, checks and ownership. Reuse a compatible candidate with one integrator and one writer per overlapping path.
 2. Read the selected track, requirements, recipes and applicable standard. Select ready milestones from dependencies.json and add conditional gates for features actually included.
-3. Narrow the real package reservation for the next phase. Only the bootstrap package is predeclared. Future tracks acquire actual paths/branch/PR when work starts; the roadmap is not 23 competing writers or mandatory PRs.
+3. Narrow the real package reservation for the next phase. WP-A00 records the received planning candidate; WP-A16-ASSURANCE owns the explicitly requested preparatory harness scope. Future tracks acquire actual paths/branch/PR when work starts; the roadmap is not 23 competing writers or mandatory PRs.
 4. Separate local implementation from external enrollment/settings/commissioning, independent review and reception. A model does not own every action in a mixed external phase.
 
 ## Implement and verify
 
 Implement the smallest slice using retained code and qualified libraries. Material behavior needs meaningful contract/negative checks; low-impact prose needs coherent plan/link checks, not artificial tests. Preserve failures and missing capabilities.
 
-Run `make verify STANDARDS_ROOT=/absolute/path/to/repository-standards`. The plan check verifies pinned producer bytes and invokes the existing resolver. Native checks use the exact Rust toolchain/lock. A16 extends this foundation into canonical verification receipts, useful coverage and deep assurance. An empty suite does not qualify a mapping engine.
+Run `make verify` with the producer roots, provisioned tools and fresh external evidence location in [the assurance guide](assurance.md). The plan check verifies pinned producer bytes and invokes the existing resolver. Native checks use the exact Rust toolchain/lock. The A16 adapter extends this foundation into canonical verification receipts, actual Python coverage and meaningful deep checks; absent domain/native criteria remain open. An empty suite does not qualify a mapping engine.
 
 Schemas/shared fixtures/dependencies/CI/native/packaging/ambiguous impacts require full affected acceptance. Quarantine, retries and skips cannot conceal failed required checks. Keep research attempts and datasets in their existing rights/native/archive workflow.
 

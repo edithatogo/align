@@ -12,6 +12,95 @@ import subprocess
 import sys
 
 
+REQUIRED_STANDARDS_SOURCES = frozenset({
+    "privacy/build-requirements.lock",
+    "privacy/gitleaks.toml",
+    "privacy/install.sh",
+    "privacy/licenses/presidio-MIT.txt",
+    "privacy/requirements.lock",
+    "privacy/reviewed-findings.json",
+    "privacy/reviewed-privacy-findings.json",
+    "schemas/conductor-cycle-config-v1.schema.json",
+    "schemas/verification-receipt.schema.json",
+    "schemas/work-package-v1.schema.json",
+    "scripts/build_privacy_guard_wheels.py",
+    "scripts/conductor_cycle.py",
+    "scripts/conductor_cycle_runtime.py",
+    "scripts/conductor_runtime.py",
+    "scripts/coverage_report.py",
+    "scripts/install_gitleaks.py",
+    "scripts/privacy_guard.py",
+    "scripts/privacy_scan.py",
+    "scripts/secrets_scan.py",
+    "scripts/verify_receipt.py",
+    "scripts/work_packages.py",
+    "tooling/coverage-requirements.txt",
+    "tooling/estate-evidence-requirements.txt",
+})
+
+
+def source_pins(root: Path, lock: dict) -> dict[str, str]:
+    """Require every consumed producer source before any provisioning executes."""
+    relative = "conductor/standards-source.sha256"
+    if not isinstance(lock, dict) or lock.get("source_manifest") != relative:
+        raise ValueError("invalid standards source manifest reference")
+    path = root / relative
+    if path.resolve(strict=True) != path.absolute():
+        raise ValueError("linked standards source manifest")
+    pins = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        match = re.fullmatch(r"([0-9a-f]{64})  ([A-Za-z0-9_./-]+)", line)
+        if not match:
+            raise ValueError("invalid standards source manifest record")
+        digest, name = match.groups()
+        parts = name.split("/")
+        if any(part in {"", ".", ".."} for part in parts) or name in pins:
+            raise ValueError("invalid or duplicate standards source path")
+        pins[name] = digest
+    missing = REQUIRED_STANDARDS_SOURCES - pins.keys()
+    if missing:
+        raise ValueError("required canonical source closure is absent from the manifest: " + ", ".join(sorted(missing)))
+    return pins
+
+
+def check_track_view(root: Path, expected: dict) -> None:
+    """Check the existing six-column summary against its authoritative inputs."""
+    text = (root / "conductor/tracks.md").read_text(encoding="utf-8")
+    header = "| Track | Outcome | Prerequisites | Gate | Tasks | Requirements |"
+    lines = text.splitlines()
+    if lines.count(header) != 1:
+        raise ValueError("missing or duplicate track view header")
+    start = lines.index(header) + 1
+    if start >= len(lines) or not re.fullmatch(r"\|(?::?-{3,}:?\|){6}", lines[start].replace(" ", "")):
+        raise ValueError("malformed track view separator")
+    observed = {}
+    for line in lines[start + 1:]:
+        if not line.startswith("|"):
+            break
+        cells = [value.strip() for value in line.split("|")[1:-1]] if line.endswith("|") else []
+        identity = re.fullmatch(r"\[(A\d{2})\]\(tracks/[^)]+/plan\.md\)", cells[0]) if len(cells) == 6 else None
+        if identity is None or identity[1] in observed:
+            raise ValueError("malformed or duplicate track view row")
+        code = identity[1]
+        if code not in expected:
+            raise ValueError("unknown track view identity")
+        reference = expected[code]
+        prerequisites = [] if cells[2] == "None" else cells[2].split(", ")
+        requirements = cells[5].split(", ")
+        if (cells[0] != reference["link"] or cells[1] != reference["title"] or cells[3] != reference["gate"]
+                or cells[4] != str(reference["tasks"])
+                or len(prerequisites) != len(set(prerequisites)) or set(prerequisites) != reference["prerequisites"]
+                or len(requirements) != len(set(requirements)) or set(requirements) != reference["requirements"]):
+            raise ValueError("track view drift: " + code)
+        observed[code] = cells
+    if observed.keys() != expected.keys():
+        raise ValueError("track view inventory differs")
+    totals = re.findall(r"^\*\*Total: (\d+) tracks and (\d+) acceptance tasks\.\*\*$", text, re.M)
+    correct = (str(len(expected)), str(sum(value["tasks"] for value in expected.values())))
+    if totals != [correct]:
+        raise ValueError("track view total drift")
+
+
 def check_contracts(root: Path) -> dict:
     conductor = root / "conductor"
     requirements = (conductor / "requirements.md").read_text()
@@ -31,7 +120,7 @@ def check_contracts(root: Path) -> dict:
         for code in owners:
             owners_by_track[code].add(identifier)
     recipes = set(re.findall(r"^## (R\d{2})", (conductor / "acceptance-recipes.md").read_text(), re.M))
-    task_ids, track_ids = set(), set()
+    task_ids, track_ids, track_views = set(), set(), {}
     for folder in sorted((conductor / "tracks").iterdir()):
         if not folder.is_dir():
             continue
@@ -63,6 +152,14 @@ def check_contracts(root: Path) -> dict:
         declared = set(re.findall(r"\b[MSC]\d{2}\b", text.split("## Phase", 1)[0]))
         if not declared or declared != owners_by_track[code]:
             raise ValueError(f"requirement ownership drift: {folder.name}")
+        title = re.match(rf"# {code} — (.+)\n", text)
+        gate = re.search(r"^Gate: ([^.]+)\.", text, re.M)
+        if title is None or gate is None:
+            raise ValueError(f"missing track title or gate: {folder.name}")
+        track_views[code] = {"link": f"[{code}](tracks/{folder.name}/plan.md)",
+                             "title": title[1], "gate": gate[1], "tasks": len(task_rows),
+                             "prerequisites": set(milestones[code]["requires"]),
+                             "requirements": owners_by_track[code]}
     if track_ids != milestones.keys():
         raise ValueError("DAG and track inventory differ")
     # Core delivery must not accidentally depend on whole optional research tracks.
@@ -79,6 +176,7 @@ def check_contracts(root: Path) -> dict:
             pending.extend(milestones[node]["requires"])
         if seen & optional:
             raise ValueError(f"optional research blocks core: {release}")
+    check_track_view(root, track_views)
     for path in [root / "README.md", root / "AGENTS.md", *conductor.rglob("*.md")]:
         for target in re.findall(r"\[[^\]]*\]\(([^)]+)\)", path.read_text()):
             if "://" in target or target.startswith(("#", "mailto:")):
@@ -95,17 +193,32 @@ def main() -> int:
     parser.add_argument("--standards-root", required=True, type=Path)
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
-    lock = json.loads((root / "conductor/standards-lock.json").read_text())
     try:
-        for relative, expected in lock["source_files_sha256"].items():
-            path = args.standards_root / relative
-            if path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+        lock = json.loads((root / "conductor/standards-lock.json").read_text())
+        standards_root = args.standards_root.absolute()
+        if standards_root.resolve(strict=True) != standards_root:
+            raise ValueError("linked standards source directory")
+        for relative, expected in source_pins(root, lock).items():
+            path = standards_root / relative
+            if (not path.resolve(strict=True).is_relative_to(standards_root)
+                    or path.resolve(strict=True) != path
+                    or hashlib.sha256(path.read_bytes()).hexdigest() != expected):
                 raise ValueError(f"standards source identity mismatch: {relative}")
         counts = check_contracts(root)
         command = [sys.executable, "-I", "-B", str(args.standards_root / "scripts/work_packages.py"), "--root", str(root), "--manifest", "conductor/work-packages.json", "--dag", "conductor/dependencies.json", "validate"]
         result = subprocess.run(command, check=True, capture_output=True, text=True, timeout=90)
         report = json.loads(result.stdout)
-        if report.get("errors"):
+        authority = {"write_authorized": False, "scientific_acceptance": False,
+                     "remote_state_verified": False, "status_mutation": False}
+        if (not isinstance(report, dict)
+                or set(report) != {"errors", "authority"}
+                or not isinstance(report["errors"], list)
+                or any(not isinstance(item, str) for item in report["errors"])
+                or not isinstance(report["authority"], dict)
+                or set(report["authority"]) != set(authority)
+                or any(report["authority"][key] is not False for key in authority)):
+            raise ValueError("invalid canonical work-package validation response")
+        if report["errors"]:
             raise ValueError("canonical work-package validation failed")
         print(json.dumps({"result": "pass", **counts, "standards_revision": lock["revision"], "runtime": sys.version.split()[0], "scope": "source-contract-only", "remote_state_verified": False}))
         return 0

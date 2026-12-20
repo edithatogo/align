@@ -7,6 +7,12 @@ The owning track and its evidence determine acceptance; this map is not a
 second completion ledger. Use [acceptance recipes](acceptance-recipes.md) for
 execution and the [track index](tracks.md) for dependency and task state.
 
+The A16 implementation separately reviews and qualifies the consumed producer
+sources selected in [standards-lock.json](standards-lock.json); its scope and
+runtime separation are in [the assurance guide](assurance.md). This dated
+applicability baseline remains explicit. A00/A18 still own current estate
+enrollment, broader applicability reconciliation and operational commissioning.
+
 ## Evidence and applicability
 
 **Required** means applicable to the stated stage. **Conditional** means adopt

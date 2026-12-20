@@ -17,12 +17,16 @@ Start with qualified existing implementations and small Rust boundaries. Preserv
 
 ## Verify the foundation
 
-Use the reviewed repository-standards checkout in [the lock](conductor/standards-lock.json), Python 3.15.3 for canonical tooling, and rust-toolchain.toml:
+Use the [deterministic assurance guide](conductor/assurance.md) to provision the pinned standards and existing Digital Equity collector, Python 3.15.3, the native toolchain and canonical privacy tools. Keep build and evidence directories outside the checkout:
 
-```sh
-make verify STANDARDS_ROOT=/absolute/path/to/repository-standards
-```
+~~~sh
+make verify \
+  PYTHON=/absolute/path/to/assurance-python/bin/python \
+  STANDARDS_ROOT=/absolute/path/to/repository-standards \
+  DONOR_ROOT=/absolute/path/to/digitalequity \
+  ALIGN_EVIDENCE_ROOT=/new/external/evidence-directory
+~~~
 
-`make verify-plan` checks source/traceability and invokes the central resolver. `make verify-native` runs locked format/Clippy/tests/docs. The empty Rust shell is guarded as coverage-inapplicable; the first executable slice must replace the guard with measured coverage. No fake function/test inflates coverage.
+The harness runs all implemented Python suites, locked native bootstrap checks, dependency policy and privacy; it retains actual command/source evidence in canonical receipts. The verify-deep target adds reproducible permutation corpora. The verify-a16 target also checks track readiness and remains nonzero while domain/native/parity acceptance is missing. The empty Rust source guard remains in force.
 
-Full assurance receipts, supported platforms, central enrollment, hosted provider acceptance and bounded agentic commissioning are separate tasks. The cycle is disabled. [Enrollment issue 565](https://github.com/edithatogo/repository-standards/issues/565) is the central boundary; [workflow](conductor/workflow.md) explains ownership and verification.
+A16's implementation is tracked separately from its blocked full acceptance. Supported platforms, central enrollment, hosted provider acceptance and bounded agentic commissioning have separate gates. The cycle is disabled. [Enrollment issue 565](https://github.com/edithatogo/repository-standards/issues/565) is the central boundary; [workflow](conductor/workflow.md) explains ownership and verification.

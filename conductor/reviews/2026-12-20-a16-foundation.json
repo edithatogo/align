@@ -1,0 +1,358 @@
+{
+  "record_kind": "observed_candidate_evidence_index",
+  "observed_on": "2026-12-20",
+  "repository": "edithatogo/align",
+  "scope": "Implemented assurance foundation only; A16 remains blocked",
+  "source_head": "58c5ba3b36b533e143af85272c35e8b55a074ce1",
+  "tested_revision": "cd2bf2d9aa893c6a5f0225a7e84a04806bc5e96b",
+  "tested_tree": "d5397b330d3e1c10f896e67e7e034e2cdf6587d4",
+  "receiving_commit": null,
+  "qualification": {
+    "runtime": "CPython 3.15.3; isolated canonical privacy CPython 3.15.1",
+    "python_tests": 101,
+    "python_skips": 0,
+    "native_scope": "Unchanged empty Rust bootstrap, not mapping behavior",
+    "rust": "1.100.1",
+    "cargo_deny": "0.22.2",
+    "lane": "pr",
+    "checks": 16,
+    "privacy_selected": 136,
+    "privacy_scanned": 136,
+    "privacy_skips": 0,
+    "full_history_detected": 2,
+    "exactly_reviewed_nonsecret_findings": 2,
+    "blocking_findings": 0
+  },
+  "runs": [
+    {
+      "id": 50563078614,
+      "name": "CI",
+      "conclusion": "success",
+      "assurance_job": 156017818341,
+      "submission_job": 156018748539
+    },
+    {
+      "id": 50563078532,
+      "name": "Privacy and secrets",
+      "conclusion": "success",
+      "job": 156017818112
+    },
+    {
+      "id": 50563078599,
+      "name": "Conductor plan",
+      "conclusion": "success",
+      "job": 156017817918
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 17340106570,
+      "name": "align-assurance-50563078614-1",
+      "sha256": "d12ff169c08441e7e9fe9efcf51b57c74f84f9bf2369697ea595073593f654fc",
+      "expires_at": "2026-12-27T01:10:03Z"
+    },
+    {
+      "id": 17340241101,
+      "name": "align-python-coverage-50563078614-1",
+      "sha256": "30d4b9442f1ddc41a3c120ef401e35206418f755f862ecf0e3b6e76442f38535",
+      "expires_at": "2026-12-27T01:10:04Z"
+    }
+  ],
+  "canonical_receipt_sha256": "3b9bbdaaa2a63d4b6f54a24155f6b5e15c16b34ab8e9fa7ee253234eb159739f",
+  "canonical_receipt": {
+    "artifacts": [
+      {
+        "path": "source-inventory.json",
+        "sha256": "94d1b895660429655e8e648310ac194e31509c1c115d3535c427b58b52769d35"
+      },
+      {
+        "path": "00-plan-contracts.log",
+        "sha256": "5f43b14ff55846319666dd0144ea20c319c09a6239b6893e4a2e01a0ae23ec97"
+      },
+      {
+        "path": "01-python-test_plan_assurance.log",
+        "sha256": "606c6eb6ae8b21eab987fd899d5448b4b607d0e040fd17b5884cf5d946e9c8ec"
+      },
+      {
+        "path": "02-python-test_plan_contract.log",
+        "sha256": "9399b83dbdbb314f666fe86f262cd7ff0a267ffa4dd558d31b9960abe033399e"
+      },
+      {
+        "path": "03-python-test_plan_views.log",
+        "sha256": "4739db51b218c4230fddc1da82eb937306c43ab64d13d620d91e933124ea07a2"
+      },
+      {
+        "path": "04-python-test_verification_harness.log",
+        "sha256": "4105752c1c7556c5771cbf94b18a2f7444de467d060d80ccf23a3f5630e86df4"
+      },
+      {
+        "path": "05-native-bootstrap-inventory.log",
+        "sha256": "f600b97fe6e93f7cc312d8db41149bff9d60d6d08a371ce4f0aa5cf58ea878cb"
+      },
+      {
+        "path": "06-native-toolchain.log",
+        "sha256": "940f6cdb109acbbfd92f19f62e12e02859869f1d57933f44196a313a823e784a"
+      },
+      {
+        "path": "07-native-format.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "08-native-clippy.log",
+        "sha256": "33178ff75601baffa71950099daa8f57d648c6a30f6851ef1c6445bb45cdb091"
+      },
+      {
+        "path": "09-native-bootstrap-test-build.log",
+        "sha256": "0d4a3db6c626583fe544e5bceb2a8712226aaf661ddb37f3d1788e16ade05723"
+      },
+      {
+        "path": "10-native-documentation.log",
+        "sha256": "c2d4c1f9e15d27217e43a1288d1be9b4c64283ce60b5c486112440ff4247b6b4"
+      },
+      {
+        "path": "11-dependency-toolchain.log",
+        "sha256": "3cd75b47c149922123edb570f05e4d92b87ca91e234e1fce94d8d966559a24cf"
+      },
+      {
+        "path": "12-dependency-policy.log",
+        "sha256": "e3f1d354e5e807343c04072295a650e61162ab34b5f473f20d960867746e9a66"
+      },
+      {
+        "path": "13-privacy-source.log",
+        "sha256": "04c14016fda63d44c4da12e5ac8942cabbb37272f19d5324773113c43d1d918f"
+      },
+      {
+        "path": "manifest.json",
+        "sha256": "43ad7cd35dcf859112a01d5f90077a23b68aac4e5e3296eb26d1c4f6a3141a02"
+      }
+    ],
+    "checks": [
+      {
+        "evidence": "manifest.json",
+        "name": "source/committed-candidate",
+        "reason": "clean committed source",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 0.38328328299996883,
+        "evidence": "00-plan-contracts.log",
+        "name": "plan/contracts",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 1.1488425520000192,
+        "evidence": "01-python-test_plan_assurance.log",
+        "name": "python/test_plan_assurance",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 0.3837946759999795,
+        "evidence": "02-python-test_plan_contract.log",
+        "name": "python/test_plan_contract",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 0.47080231500001446,
+        "evidence": "03-python-test_plan_views.log",
+        "name": "python/test_plan_views",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 4.96789602299998,
+        "evidence": "04-python-test_verification_harness.log",
+        "name": "python/test_verification_harness",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 0.19876529400005438,
+        "evidence": "05-native-bootstrap-inventory.log",
+        "name": "native/bootstrap-inventory",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 0.11002225799995813,
+        "evidence": "06-native-toolchain.log",
+        "name": "native/toolchain",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 0.03132120999998733,
+        "evidence": "07-native-format.log",
+        "name": "native/format",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 0.06358048899994628,
+        "evidence": "08-native-clippy.log",
+        "name": "native/clippy",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 0.0789649890000419,
+        "evidence": "09-native-bootstrap-test-build.log",
+        "name": "native/bootstrap-test-build",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 0.07594671599997582,
+        "evidence": "10-native-documentation.log",
+        "name": "native/documentation",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 0.10569027300005018,
+        "evidence": "11-dependency-toolchain.log",
+        "name": "dependency/toolchain",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 0.6289744609999843,
+        "evidence": "12-dependency-policy.log",
+        "name": "dependency/policy",
+        "result": "pass"
+      },
+      {
+        "duration_seconds": 3.081084144999977,
+        "evidence": "13-privacy-source.log",
+        "name": "privacy/source",
+        "result": "pass"
+      },
+      {
+        "name": "source/unchanged",
+        "reason": "source identity unchanged",
+        "result": "pass"
+      }
+    ],
+    "generated_at": "2026-12-20T01:09:41.060697+00:00",
+    "repository": "edithatogo/align",
+    "result": "pass",
+    "revision": "cd2bf2d9aa893c6a5f0225a7e84a04806bc5e96b",
+    "schema_version": 1,
+    "seed": 20261220
+  },
+  "receipt_consistency_valid": true,
+  "artifact_observation": "Downloaded through GitHub; archive digests matched API metadata and all canonical receipt artifact digests matched extracted bytes.",
+  "coverage": {
+    "branches_covered": 131,
+    "branches_valid": 176,
+    "coverage_bytes": 22875,
+    "coverage_sha256": "ee9860856652925bf3b05e4895c3ec89ba5093927387924948f9f965deee369e",
+    "file_count": 2,
+    "files": [
+      {
+        "branches_covered": 89,
+        "branches_valid": 98,
+        "git_blob_sha1": "a2fe6916ede0d74ac2cf9b4cf73bb8a39aff165f",
+        "lines_covered": 165,
+        "lines_valid": 173,
+        "path": "scripts/check_plan.py",
+        "sha256": "94cc24ad25ec200cbeae6dd3c99376395dae30519fb2ba3b4bf4bc82c4a101e1"
+      },
+      {
+        "branches_covered": 42,
+        "branches_valid": 78,
+        "git_blob_sha1": "94176f844d9bee74a4cd58a1158666413c2fe468",
+        "lines_covered": 175,
+        "lines_valid": 249,
+        "path": "scripts/verify.py",
+        "sha256": "971f2a55eaac07adcd2f58fa7e88be96170acf59349467632d325073f2bc6ae6"
+      }
+    ],
+    "lines_covered": 340,
+    "lines_valid": 422,
+    "provider_ingestion_verified": false,
+    "raw_report_sha256": "8346e52fe1c0f16ae88a7f34e4428980c0c3279571c63dfe0a441d6b0a70f443",
+    "schema_version": 1,
+    "scope": "Python policy source under scripts/ only",
+    "source_sha": "cd2bf2d9aa893c6a5f0225a7e84a04806bc5e96b",
+    "status": "validated",
+    "tested_commit_tree_verified": true
+  },
+  "provider_observation": {
+    "submission": "success; queued for processing",
+    "processing": "not independently verified",
+    "url": "https://app.codecov.io/github/edithatogo/align/commit/cd2bf2d9aa893c6a5f0225a7e84a04806bc5e96b"
+  },
+  "producer": {
+    "repository": "edithatogo/repository-standards",
+    "pull_request": 614,
+    "reviewed_source": "92d2db5c35b99796f0d32629857df49fb14408c7",
+    "received_revision": "d88303bf133e887c68a05602c462b5f8fd3f894e",
+    "tree": "9e62431c09b4b17ebe6b1c76b2713671768b6d3a",
+    "reviewed_and_receiving_trees_identical": true,
+    "required_protected_checks": "passed; ordinary squash merge; no bypass actors",
+    "source_canary_run": 50561566497,
+    "source_canary_tests": 8,
+    "source_canary_skips": 0,
+    "policy_run": 50561566257,
+    "policy_modules": 293,
+    "policy_tests": 3672,
+    "policy_skips": 83,
+    "policy_failures": 0,
+    "offline_image_run": 50561566255,
+    "offline_image_conclusion": "success"
+  },
+  "retained_failed_attempts": [
+    {
+      "source": "dc04b89d04131cb5461fa61f07f8e0717e49b262",
+      "run": 50559796821,
+      "reason": "Invalid job-level runner context; no execution receipt claimed"
+    },
+    {
+      "source": "dc04b89d04131cb5461fa61f07f8e0717e49b262",
+      "run": 50559837391,
+      "reason": "Historical source-checksum findings; exact canonical review required"
+    },
+    {
+      "source": "e8f29f38746f6d1b06cc307b6e105f3cd7e31b76",
+      "run": 50560485357,
+      "reason": "Mixed Python shared-library ABI before harness startup"
+    },
+    {
+      "source": "5abdee877888c1be13b9e188ae400589abcdd644",
+      "run": 50560840803,
+      "reason": "Repeated setup did not reorder existing shared-library path; replaced by explicit isolated runtimes"
+    }
+  ],
+  "independent_review": {
+    "source": "58c5ba3b36b533e143af85272c35e8b55a074ce1",
+    "scope": "Read-only source review by an agent that authored no Align changes",
+    "finding": "P2: command substitution inside test discarded a failed git status exit",
+    "repair": "Separate source_status assignment before the emptiness check",
+    "negative_control": "Empty-output child exit7 passed the old shell form with exit0; the new form preserved exit7",
+    "remaining_acceptance": "Fresh checks and bounded review of the exact repair, followed by ordinary integration and receiving-main deep evidence"
+  },
+  "reconstruction": {
+    "reason": "Workspace disconnected temporarily; preserved through GitHub from authored tool histories",
+    "reconnected_comparison": "Production scripts, new view tests and harness tests had identical Git blobs; test_plan_assurance differed only by placement of an unchanged test method. Local checkout synchronized to the published tree before supplementary rerun.",
+    "local_snapshot": "9250cbb8b88a2e072d2017198c7d7897f79410a2",
+    "local_runtime": "Python 3.12.16 supplementary only",
+    "control_receipt": "pass; canonical consistency valid; A16 accepted false"
+  },
+  "a16_readiness": {
+    "scope": "Conductor readiness only; no independent scientific or release authority",
+    "status": "blocked",
+    "unfulfilled_tasks": [
+      "A16.01",
+      "A16.02",
+      "A16.03",
+      "A16.04",
+      "A16.05",
+      "A16.06",
+      "A16.07",
+      "A16.08",
+      "A16.09"
+    ],
+    "unreceived_prerequisites": [
+      "A00",
+      "A02",
+      "A03"
+    ]
+  },
+  "authority": {
+    "a16_complete": false,
+    "scientific_acceptance": false,
+    "release_acceptance": false,
+    "agentic_commissioning": false
+  }
+}

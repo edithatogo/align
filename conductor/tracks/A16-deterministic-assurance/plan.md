@@ -6,6 +6,8 @@ Read [acceptance recipes](../../acceptance-recipes.md), [maturity criteria](../.
 
 Conditional dependencies: None.
 
+Implementation note (20 December 2026): the [assurance foundation](../../assurance.md) is being received under WP-A16-ASSURANCE. A00/A02/A03 remain unreceived; the unchanged Rust shell provides no mapping-domain, parity, native property/mutation/fuzz or LLVM evidence. The user-requested preparatory harness work does not remove these prerequisite edges.
+
 Owner: the selected work-package integrator; implementation has one writer, independent review is read-only, and external commissioning/reception belongs to the existing authorised owner. Select only a bounded implementation phase for an agent cycle. Protected plan markers are controller-owned; live settings and acceptance decisions are not model actions.
 
 ## Phase 1: Harness and evidence contract

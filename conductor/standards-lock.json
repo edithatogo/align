@@ -1,18 +1,13 @@
 {
   "schema_version": 1,
   "repository": "edithatogo/repository-standards",
-  "revision": "1fea75cea56f0a71a789c62422e32418aff5bcdb",
-  "observed_on": "2026-12-18",
-  "canonical_python": "3.15.3",
+  "revision": "d88303bf133e887c68a05602c462b5f8fd3f894e",
+  "observed_on": "2026-12-20",
+  "canonical_python": "3.15.1",
+  "assurance_python": "3.15.3",
+  "privacy_python": "3.15.1",
   "conductor_lock_path": "tooling/conductor-lock.json",
   "enrollment_issue": "https://github.com/edithatogo/repository-standards/issues/565",
-  "source_files_sha256": {
-    "scripts/work_packages.py": "0db1a37e166485437ac2081fae237b7a84276fb6677bc98e7be7c0d2dc7f4c1f",
-    "scripts/conductor_cycle.py": "ca15863de9259817ab7ed408f06b95c73b3c49ec20e942ae000bba665e33967d",
-    "scripts/conductor_cycle_runtime.py": "9aaf29dab642da0639673f865ff613e546155ce4717e5ff91ace32bb793efe7d",
-    "scripts/conductor_runtime.py": "1c3f534b55c2f2118e46798c88972e1ce05fa3dce9a516f5c5ac805454e68358",
-    "schemas/work-package-v1.schema.json": "e58dc5df60f21e2b1a37500940663db51bd666676eeb5a96dca9843f088709c4",
-    "schemas/conductor-cycle-config-v1.schema.json": "d8ec5f350d93a9839c88cf294128ac04c27c804e455e46faf176a8726b1b8b79"
-  },
-  "update_policy": "Review current canonical sources, retain local context and requalify before changing this pin. This lock is source identity, not deployment or native execution evidence."
+  "update_policy": "Review current canonical sources, retain local context and requalify before changing this pin. This lock is source identity, not deployment or native execution evidence.",
+  "source_manifest": "conductor/standards-source.sha256"
 }
