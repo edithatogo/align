@@ -77,3 +77,22 @@ documented rollback revision. There is no published long-term-support release.
 Publication, licence selection and security setting changes retain their own
 authorization and evidence. A tabletop can exercise this response without being
 reported as a real production incident or a verified contact delivery.
+
+## Live alert and scanner observation (2026-12-22)
+
+- **Native alerts (read-only API):** Dependabot `0`, secret-scanning `0`,
+  code-scanning `7` (`3` fixed: `BranchProtectionID`, `LicenseID`, `FuzzingID`;
+  `4` open Scorecard posture rules: `SASTID`, `CodeReviewID`, `MaintainedID`,
+  `CIIBestPracticesID`; `0` CodeQL alerts).
+- **Direct local scans:** `opengrep` 2.2.0 (`p/default`) returned `0` findings
+  and `0` errors across `src/` and `scripts/`; `actionlint` flagged only the
+  pre-existing `cache-mode: none` key in `.github/workflows/merge-conflict-reconcile.yml`.
+  `zizmor` is not installed locally (recorded as `unknown`).
+- **Unsafe/FFI surface:** `src/lib.rs` enforces `#![forbid(unsafe_code)]`;
+  optional `nix` (Unix `process-bridge`) and `purrdf` (`semantic`) closures are
+  audited under `deny.toml` and never loaded on the default path.
+- **Tabletop advisory exercise:** Non-sensitive walkthrough recorded in
+  `conductor/reviews/2026-12-22-a17-security-observation.json` (intake →
+  classify → fix → independent review → verification → downstream notice).
+  No genuine secret exposure occurred; revocation evidence remains required if
+  one ever does.

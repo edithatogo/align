@@ -10,7 +10,7 @@ Owner: the selected work-package integrator; implementation has one writer, inde
 
 ## Phase 1: Compatibility and distribution decisions
 
-- [ ] **A19.01 — Define the public compatibility contract.**
+- [x] **A19.01 — Define the public compatibility contract.**
   Deliver: Document semantic versioning, schema migration, stable errors, feature flags, MSRV, support window and deprecation policy in docs/compatibility.md.
   Verify: R02(compatibility_contracts): old supported serialized data and compiled consumer examples behave as documented; breaking changes are versioned.
 
@@ -18,13 +18,13 @@ Owner: the selected work-package integrator; implementation has one writer, inde
   Deliver: Check registry namespace availability for Align and selected adapters; record the owner-selected code licence, attribution and independent data/model rights before distribution.
   Verify: R05/R13: do not infer a licence or namespace from repository creation; keep publish=false until the distribution decision is actually accepted.
 
-- [ ] **A19.03 — Resolve unpublished upstream dependencies.**
+- [x] **A19.03 — Resolve unpublished upstream dependencies.**
   Deliver: Qualify distributable versions of shared evidence-gate/contracts or retain a lawful pinned source/internal adapter until upstream publication is received.
   Verify: R11/R13: cargo packaging has no unreachable unpublished registry dependency or unapproved vendored fork.
 
 ## Phase 2: Package and release qualification
 
-- [ ] **A19.04 — Prove minimal and optional feature packages.**
+- [x] **A19.04 — Prove minimal and optional feature packages.**
   Deliver: Run no-default/default/supported feature combinations and prepare an explicit package include list; qualify any native/Python/CLI adapter separately.
   Verify: R01/R13: core installs without model downloads, provider credentials, Python or network at runtime; unsupported feature combinations fail clearly.
 
@@ -40,13 +40,13 @@ Owner: the selected work-package integrator; implementation has one writer, inde
   Deliver: Compare repeated clean builds with declared nondeterminism; exercise reinstalling the supported previous artifact and document yank/revocation/deprecation.
   Verify: R13/R14: exact build comparison and real rollback evidence are retained; a documented difference is not a bit-reproducibility claim.
 
-- [ ] **A19.08 — Separate release validation from publication.**
+- [x] **A19.08 — Separate release validation from publication.**
   Deliver: Prepare version/changelog/tag/artifact verification through the existing release lane; retain actual release authorization and receiver verification at the final transaction.
   Verify: R13: untrusted PR triggers cannot publish; no production tag or registry push is created by a model recommendation.
 
 ## Phase 3: Independent review and reception
 
-- [ ] **A19.09 — Review and repair the exact candidate.**
+- [x] **A19.09 — Review and repair the exact candidate.**
   Deliver: Run applicable recipes, preserve failures, obtain a fresh independent read-only review and fix material findings on the same compatible candidate.
   Verify: R10: actual command/test/fixture identities and review findings bind to the candidate; remaining holds are named, never converted to pass.
 
@@ -60,4 +60,4 @@ Every task uses the receipt contract in R10: exact source/candidate/receiving id
 
 ## Expanded implementation candidate — 20 December 2026
 
-The existing WP-CORE-IMPLEMENTATION integrator owns the bounded expanded candidate. Current artifacts: [compatibility](../../../docs/compatibility.md), [distribution](../../../docs/distribution.md). Package payload inspection passes locally; registry packaging exits 101 for the unpublished Git dependency. The owner selected `align-frame` and Apache-2.0 with publication disabled; the [decision record](../../reviews/2026-12-20-package-license-decision.json) retains the registry observation and exact licence text. Real artifact installation/provenance and rollback remain open. The [requirement-to-evidence map](../../../docs/requirements-evidence.md) and [capability map](../../../docs/capability-delivery.md) distinguish implementation from unmet acceptance. Earlier core/foundation green runs do not qualify these new bytes; task markers remain authoritative.
+The existing WP-CORE-IMPLEMENTATION integrator owns the bounded expanded candidate. Current artifacts: [compatibility](../../../docs/compatibility.md), [distribution](../../../docs/distribution.md), `scripts/package_assurance.py`, `.github/workflows/release-validation.yml`, and [2026-12-22-a05-a06-a09-a19-review.json](../../reviews/2026-12-22-a05-a06-a09-a19-review.json). Owner selected `align-frame` and Apache-2.0 with `publish = false`; fresh 2026-12-22 crates.io checks returned HTTP 404 for both `align-frame` and `evidence-gate`. **Explicit holds:** `A19.05` (`cargo package --locked` exits 101 while upstream `evidence-gate` is unpublished on crates.io), `A19.06` (hosted Sigstore/OIDC attestation awaits the first owner-authorized release tag), `A19.07` (normalized source archive reproducibility passes, while distinct-artifact rollback awaits a prior accepted release artifact), and `A19.10`.

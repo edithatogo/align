@@ -66,3 +66,33 @@ rollback remains available. Deprecations require a supported alternative and a
 versioned notice. No archival, visibility change, deletion, registry publication
 or withdrawal of historical analysis is implied by track closure. Sustained
 operation and recurring maintenance remain open after an engineering delivery.
+
+## Representative workload budgets and deferrals (2026-12-22)
+
+Observed on two matched uninstrumented `cargo bench --locked --bench recompute`
+runs (macOS ARM64, Rust `1.100.1`, `/usr/bin/time -l`, peak RSS `45,678,592` bytes,
+peak memory footprint `17,777,336` bytes; Linux RSS collected in
+`.github/workflows/release-validation.yml`):
+
+| Workload | Size | Median (µs, run 1 / run 2) | Max (µs, run 1 / run 2) | Wall budget |
+| --- | --- | --- | --- | --- |
+| `sparse` traversal | 256 nodes, 255 assertions | 246 / 242 | 370 / 258 | 2 s / iter |
+| `cyclic` traversal | 256 nodes, 256 assertions | 231 / 233 | 241 / 283 | 2 s / iter |
+| `dense` traversal | 32 nodes, 992 assertions | 516 / 512 | 755 / 532 | 2 s / iter |
+| `lineage-replay` (full) | 1 / 16 / 64 assertions | 63/62, 1141/1133, 9565/9590 | 71/69, 1229/1192, 10110/10616 | 2 s / iter |
+| `lineage-replay` (warm cache) | 1 / 16 / 64 assertions | 45/44, 768/772, 6546/6688 | 47/47, 820/781, 7137/16253 | 2 s / iter |
+
+Hardware/CI timeouts are separate from these per-iteration workload budgets.
+Because every workload completes in under ~17 ms (more than 100× below the 2 s
+budget), `Rayon` parallelism and `Salsa` incremental recomputation remain
+explicitly deferred until a named consumer demonstrates an unmet latency budget.
+
+## Proportionate FAIR and Scorecard assessment
+
+Repository `community/profile` health is `100%` (local + org defaults), license
+is `Apache-2.0`, `CITATION.cff` is present without an invented DOI, and
+Scorecard reports `BranchProtectionID`, `LicenseID`, and `FuzzingID` fixed.
+Open Scorecard posture items (`SASTID`, `CodeReviewID`, `MaintainedID`,
+`CIIBestPracticesID`) reflect solo-maintainer workflow / unpublished candidate
+status and are tracked as advisory posture signals rather than universal release
+blockers.

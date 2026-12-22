@@ -10,11 +10,11 @@ Owner: the selected work-package integrator; implementation has one writer, inde
 
 ## Phase 1: Independent evaluation design
 
-- [ ] **A09.01 — Define a falsifiable claim and reference process.**
+- [x] **A09.01 — Define a falsifiable claim and reference process.**
   Deliver: Preregister task, population, source/edition grouping, label provenance, human review protocol and intended use before comparing methods.
   Verify: R12: agent-only or synthetic references are identified as such; independent labels do not leak from the candidate pipeline.
 
-- [ ] **A09.02 — Freeze disjoint evaluation partitions.**
+- [x] **A09.02 — Freeze disjoint evaluation partitions.**
   Deliver: Separate development/calibration/evaluation by source family or edition as justified; audit shared text/IDs and exclusion counts.
   Verify: R12: leakage and representativeness checks are reported with all denominators, including disagreement and missing labels.
 
@@ -38,7 +38,7 @@ Owner: the selected work-package integrator; implementation has one writer, inde
 
 ## Phase 3: Independent review and reception
 
-- [ ] **A09.07 — Review and repair the exact candidate.**
+- [x] **A09.07 — Review and repair the exact candidate.**
   Deliver: Run applicable recipes, preserve failures, obtain a fresh independent read-only review and fix material findings on the same compatible candidate.
   Verify: R10: actual command/test/fixture identities and review findings bind to the candidate; remaining holds are named, never converted to pass.
 
@@ -52,4 +52,4 @@ Every task uses the receipt contract in R10: exact source/candidate/receiving id
 
 ## Expanded implementation candidate — 20 December 2026
 
-The existing WP-CORE-IMPLEMENTATION integrator owns the bounded expanded candidate. Current artifacts: [evaluation](../../../docs/evaluation.md), [research-experiments](../../../docs/research-experiments.md). The executable contracts and authored synthetic labels do not supply independent scientific labels, baseline/challenger runs or claim acceptance. The [requirement-to-evidence map](../../../docs/requirements-evidence.md) and [capability map](../../../docs/capability-delivery.md) distinguish implementation from unmet acceptance. Earlier core/foundation green runs do not qualify these new bytes; task markers remain authoritative.
+The existing WP-CORE-IMPLEMENTATION integrator owns the bounded expanded candidate. Current artifacts: [evaluation](../../../docs/evaluation.md), [research-experiments](../../../docs/research-experiments.md), and [2026-12-22-a05-a06-a09-a19-review.json](../../reviews/2026-12-22-a05-a06-a09-a19-review.json). **Explicit holds:** `A09.03`–`A09.06` (real independent human-labelled benchmark, adjudication/transportability study, durable HF/archival transfer, and formal scientific claim disposition) and `A09.08` (awaits `A09.03`–`A09.06`).

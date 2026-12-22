@@ -97,3 +97,22 @@ fn optional_bridge_wire_is_versioned_separately_from_documentary_contracts() {
         .is_err()
     );
 }
+
+#[test]
+fn public_core_module_surface_and_stable_error_codes_remain_available() {
+    // Compile-time surface check across all documented core modules.
+    let _ = std::any::type_name::<align::contracts::AlignmentDocument>();
+    let _ = std::any::type_name::<align::evidence::DecisionHistory>();
+    let _ = std::any::type_name::<align::graph::Reachability>();
+    let _ = std::any::type_name::<align::ingestion::ExtractedDocument>();
+    let _ = std::any::type_name::<align::retrieval::RetrievalRequest>();
+    let _ = std::any::type_name::<align::interchange::InterchangeBundle>();
+    let _ = std::any::type_name::<align::evaluation::EvaluationDataset>();
+    let _ = std::any::type_name::<align::models::StructuredModelOutput>();
+    let _ = std::any::type_name::<align::composition::Observation>();
+    let _ = std::any::type_name::<align::lineage::Snapshot>();
+
+    let err = align::contracts::AlignmentDocument::from_json("").unwrap_err();
+    assert_eq!(err.code(), "invalid_json_contract");
+    assert_eq!(err.to_string(), err.code());
+}

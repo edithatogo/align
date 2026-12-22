@@ -79,12 +79,12 @@ record the selected reuse boundaries. Publication remains disabled.
 
 ## Citation and research use
 
-Cite the exact source commit and retain the method, configuration and input
-identities when using this candidate in research. There is no registered DOI,
-supported public release or independently accepted scientific performance claim.
-Versioned citation metadata will accompany a reviewed release with verified
-authorship. [Research experiment guidance](docs/research-experiments.md) explains
-independent labels, immutable definitions, attempt identities and replication.
+Cite the exact source commit (see [`CITATION.cff`](CITATION.cff)) and retain
+the method, configuration and input identities when using this candidate in
+research. There is no registered DOI, supported public release or independently
+accepted scientific performance claim. [Research experiment guidance](docs/research-experiments.md)
+explains independent labels, immutable definitions, attempt identities and
+replication.
 
 ## Delivery and remaining acceptance
 

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "record_kind": "uninstrumented_benchmark_and_rss_observation",
+  "observed_on": "2026-12-22",
+  "repository": "edithatogo/align",
+  "tracks": ["A20-performance-portability-and-reliability", "A12-edition-lineage-and-incremental-recomputation"],
+  "environment": {
+    "os": "macOS",
+    "arch": "aarch64",
+    "rust": "1.100.1",
+    "command": "/usr/bin/time -l cargo bench --locked --bench recompute",
+    "instrumentation": "none"
+  },
+  "process_memory": {
+    "run_1_max_rss_bytes": 45678592,
+    "run_2_max_rss_bytes": 45678592,
+    "peak_memory_footprint_bytes": 17777336
+  },
+  "workloads": [
+    {"workload": "sparse", "nodes": 256, "assertions": 255, "median_us": [246, 242], "max_us": [370, 258], "wall_budget_s": 2},
+    {"workload": "cyclic", "nodes": 256, "assertions": 256, "median_us": [231, 233], "max_us": [241, 283], "wall_budget_s": 2},
+    {"workload": "dense", "nodes": 32, "assertions": 992, "median_us": [516, 512], "max_us": [755, 532], "wall_budget_s": 2},
+    {"workload": "lineage-replay-full", "assertions": 1, "median_us": [63, 62], "max_us": [71, 69], "wall_budget_s": 2},
+    {"workload": "lineage-replay-warm-cache", "assertions": 1, "median_us": [45, 44], "max_us": [47, 47], "wall_budget_s": 2},
+    {"workload": "lineage-replay-full", "assertions": 16, "median_us": [1141, 1133], "max_us": [1229, 1192], "wall_budget_s": 2},
+    {"workload": "lineage-replay-warm-cache", "assertions": 16, "median_us": [768, 772], "max_us": [820, 781], "wall_budget_s": 2},
+    {"workload": "lineage-replay-full", "assertions": 64, "median_us": [9565, 9590], "max_us": [10110, 10616], "wall_budget_s": 2},
+    {"workload": "lineage-replay-warm-cache", "assertions": 64, "median_us": [6546, 6688], "max_us": [7137, 16253], "wall_budget_s": 2}
+  ],
+  "deferrals": {
+    "rayon": "Deferred: all workloads complete >100x below the 2 s wall budget without parallelism.",
+    "salsa": "Deferred: simple content-hash ReplayCache satisfies lineage replay parity and latency budgets without an extra incremental engine."
+  },
+  "linux_ci_counterpart": "Collected by .github/workflows/release-validation.yml using /usr/bin/time -v.",
+  "disposition": "pass_within_declared_budgets"
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "record_kind": "independent_review_and_external_holds",
+  "reviewed_on": "2026-12-22",
+  "repository": "edithatogo/align",
+  "tracks": [
+    "A05-retrieval-and-structural-ingestion",
+    "A06-semantic-and-storage-interoperability",
+    "A09-independent-evaluation",
+    "A19-api-compatibility-and-distribution"
+  ],
+  "completed_engineering_scope": {
+    "A19": "Compatibility contract, stable error/module tests, unpublished evidence-gate pin verification, feature-matrix script, normalized source-archive reproducibility & rollback, read-only release-validation workflow, fresh crates.io 404 observation (align-frame, evidence-gate).",
+    "A06": "Canonical JSON authority, RDFLib/pySHACL fixed-profile differential (22 cases + 8 reader controls + 12-triple oracle), SSSOM/SKOS/PROV projection, conditional storage exclusion.",
+    "A05": "CiteWeft/Sourceright/Searchright inspection & bounded qualification harness, extraction/span contracts, retrieval isolation & cache invalidation, admission/deferral record.",
+    "A09": "Falsifiable evaluation contract, source-family disjoint partition & leakage checks, complete denominator & calibration-only threshold selection."
+  },
+  "explicit_external_and_empirical_holds": [
+    "A19.05: cargo package --locked exits 101 while upstream evidence-gate remains unpublished on crates.io (HTTP 404 on 2026-12-22).",
+    "A19.06: hosted Sigstore/OIDC attestation awaits the first owner-authorized release tag.",
+    "A19.10: awaits A19.05 and A19.06.",
+    "A05.04: requires real labelled recall and review-effort comparison against retained LSA/Tantivy/Semsimian baselines.",
+    "A05.08: awaits A05.04.",
+    "A09.03-A09.06: require real independent human-labelled benchmark data, adjudication/transportability execution, durable archival/HF transfer, and formal scientific claim disposition.",
+    "A09.08: awaits A09.03-A09.06."
+  ],
+  "disposition": "engineering_scope_passed_external_holds_retained"
+}

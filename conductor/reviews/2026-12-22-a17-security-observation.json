@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "record_kind": "security_and_supply_chain_observation",
+  "observed_on": "2026-12-22",
+  "repository": "edithatogo/align",
+  "track": "A17-security-privacy-and-supply-chain",
+  "native_alerts_read_only": {
+    "dependabot_alerts": 0,
+    "secret_scanning_alerts": 0,
+    "code_scanning_alerts_total": 7,
+    "code_scanning_fixed": ["BranchProtectionID", "LicenseID", "FuzzingID"],
+    "code_scanning_open_scorecard_posture": ["SASTID", "CodeReviewID", "MaintainedID", "CIIBestPracticesID"],
+    "codeql_alerts": 0,
+    "codeql_default_setup": {
+      "state": "configured",
+      "languages": ["actions", "python", "rust"],
+      "query_suite": "default"
+    }
+  },
+  "direct_local_scans": {
+    "opengrep": {
+      "version": "2.2.0",
+      "config": "p/default",
+      "scope": ["scripts", "src"],
+      "findings": 0,
+      "errors": 0
+    },
+    "actionlint": {
+      "scope": ".github/workflows/*.yml",
+      "findings": [
+        ".github/workflows/merge-conflict-reconcile.yml:24:5 unexpected key cache-mode (pre-existing reusable caller syntax)"
+      ]
+    },
+    "zizmor": {
+      "status": "unknown",
+      "reason": "not installed locally"
+    }
+  },
+  "dependency_and_unsafe_surface": {
+    "core_unsafe_policy": "#![forbid(unsafe_code)] in src/lib.rs",
+    "cargo_tree_duplicates_default": 0,
+    "deny_toml_exceptions": [
+      {"name": "purrdf-hash", "version": "=5.1.2", "owner": "edithatogo", "revisit": "version bump or public release"},
+      {"name": "purrdf-lex", "version": "=5.1.2", "owner": "edithatogo", "revisit": "version bump or public release"},
+      {"name": "libfuzzer-sys", "version": "=0.4.13", "owner": "edithatogo", "revisit": "version bump or dev-harness change"}
+    ],
+    "optional_ffi_notes": "nix 0.32.0 (Unix process-bridge) and purrdf 5.1.2 (semantic) are disabled by default and audited in deny.toml."
+  },
+  "tabletop_advisory_exercise": {
+    "scenario": "Non-sensitive synthetic contract-parser DoS report (no real vulnerability or secret)",
+    "steps_walked": [
+      "Intake via private reporting route (edithatogo)",
+      "Classify severity and affected revision",
+      "Author minimal regression test and bounded fix",
+      "Independent read-only review",
+      "Full protected CI verification (Deterministic assurance, CodeQL, privacy-and-secrets)",
+      "Documented downstream notification and rollback revision"
+    ],
+    "real_secret_revocation_required": false,
+    "note": "Tabletop exercise only; does not represent a real incident or SLA guarantee."
+  },
+  "remaining_holds": [
+    "A17.09 awaits receiving-main evidence after PR 2 merges.",
+    "zizmor local execution remains unknown (not installed locally)."
+  ],
+  "disposition": "pass_with_explicit_reception_hold"
+}

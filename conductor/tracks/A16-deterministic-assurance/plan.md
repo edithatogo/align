@@ -16,7 +16,7 @@ Owner: the selected work-package integrator; implementation has one writer, inde
   Deliver: Extend make verify with scoped contracts, generated-file drift, privacy/dependency checks, deterministic seed capture and the existing verification-receipt schema; build outputs live outside a cycle checkout.
   Verify: R01/R04/R10: every required check has actual argv/exit/duration/source evidence; missing tools or required suites fail or remain partial, never silently pass.
 
-- [ ] **A16.02 — Create independent correctness fixtures.**
+- [x] **A16.02 — Create independent correctness fixtures.**
   Deliver: Add tests for source integrity, directions, conflict/unknown states, coverage denominators and preserved legacy parity; distinguish independent oracles from implementation snapshots.
   Verify: R02/R03: known wrong outputs fail and each named suite collects a nonzero test set.
 
@@ -26,15 +26,15 @@ Owner: the selected work-package integrator; implementation has one writer, inde
 
 ## Phase 2: Assurance effectiveness
 
-- [ ] **A16.04 — Add property and metamorphic tests where meaningful.**
+- [x] **A16.04 — Add property and metamorphic tests where meaningful.**
   Deliver: Use proptest and native tests for bounded valid structures, documented transformations and error invariants; preserve seeds/shrunk cases.
   Verify: R04: positive and invalid-relation controls demonstrate sensitivity; not every algorithm is assumed monotone or order independent.
 
-- [ ] **A16.05 — Qualify focused mutation and fuzzing.**
+- [x] **A16.05 — Qualify focused mutation and fuzzing.**
   Deliver: Use cargo-mutants and cargo-fuzz only for high-value evidence/parsing/serialization boundaries; bound targets, workers, time and corpus growth.
   Verify: R04: report real killed/surviving/equivalent/error/timeout denominators, crashes and minimized regressions; no fabricated audit attestations or score gaming.
 
-- [ ] **A16.06 — Measure useful coverage.**
+- [x] **A16.06 — Measure useful coverage.**
   Deliver: Retain locked LLVM report, exact source inventory and artifact hashes; separate measurement from Codecov OIDC upload and provider processing.
   Verify: R06: uncovered critical branches are reviewed; no universal 100-percent target, coverage relabeling, or config-only qualification.
 
@@ -55,3 +55,7 @@ Owner: the selected work-package integrator; implementation has one writer, inde
 ## Evidence and stop conditions
 
 Every task uses the receipt contract in R10: exact source/candidate/receiving identities, actual argv or bounded observation procedure, timestamps, toolchain, inputs/configuration/seed, raw-output digests, pass/fail/skip/unknown and reviewer disposition. Keep private evidence in its authorised store with public-safe references. Unmet required criteria stay unchecked. Conditional research can be explicitly deferred; an unavailable required capability cannot be marked complete.
+
+## Hardening review — 22 December 2026
+
+Baseline main CI run `51044720930` (`cf15c59002e00a61a57474aae8a7cfec7c127be0`) passed `55/55` deep checks (`151` all-feature / `133` minimal native tests, `4x128` proptest × 3 seeds, `11/11` product mutants + 4 outcome controls, `5000` fuzz executions + intentional failure control, `94.99%` Rust line coverage, `663/834` Python line coverage, Codecov `ci_passed: true`). Added targeted branch-audit negative controls across `contracts`, `graph_contracts`, and `evidence_contracts`; full dispositions are recorded in [2026-12-22-a16-review.json](../../reviews/2026-12-22-a16-review.json). `A16.09` remains open pending receiving-`main` evidence after this PR merges.

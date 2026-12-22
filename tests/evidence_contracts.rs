@@ -326,3 +326,43 @@ fn hash_budget_is_checked_before_even_the_first_digest_and_cannot_be_relaxed() {
         "invalid_evidence_limits"
     );
 }
+
+#[test]
+fn reviewer_scope_revision_length_and_history_accessors_are_enforced() {
+    let (document, texts) = support::fixture();
+    let mut long_rev_ctx = support::context(&texts);
+    let long_revision = "r".repeat(257);
+    long_rev_ctx.sources.get_mut("source-a").unwrap().revision = &long_revision;
+    assert_eq!(
+        assess(&document, "map-a-b", &long_rev_ctx)
+            .unwrap_err()
+            .code(),
+        "invalid_source_context"
+    );
+
+    let mut reviewers = TrustedReviewers::new();
+    assert_eq!(
+        reviewers
+            .register("rev-empty", std::collections::BTreeSet::new())
+            .unwrap_err()
+            .code(),
+        "invalid_reviewer_scope"
+    );
+    let scope = std::collections::BTreeSet::from(["edition-a".into(), "edition-b".into()]);
+    reviewers.register("rev-1", scope.clone()).unwrap();
+    assert_eq!(
+        reviewers.register("rev-1", scope).unwrap_err().code(),
+        "duplicate_reviewer"
+    );
+
+    let history = support::history(&document, &texts, "map-a-b");
+    let latest = history.latest();
+    assert_eq!(latest.sequence(), 1);
+    assert_eq!(latest.binding_digest().len(), 64);
+    assert!(
+        latest
+            .binding_digest()
+            .bytes()
+            .all(|b| b.is_ascii_hexdigit())
+    );
+}

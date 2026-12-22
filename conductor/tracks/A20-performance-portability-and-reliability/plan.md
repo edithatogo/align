@@ -10,39 +10,39 @@ Owner: the selected work-package integrator; implementation has one writer, inde
 
 ## Phase 1: Supported environments and budgets
 
-- [ ] **A20.01 — Declare actual supported targets.**
+- [x] **A20.01 — Declare actual supported targets.**
   Deliver: List Linux/macOS/Windows architectures, toolchain/MSRV, default and optional backends; classify supported/tested/experimental with available no-new-spend runners.
   Verify: R01/R13: source compilation is distinct from native execution; unsupported hardware remains explicit.
 
-- [ ] **A20.02 — Define representative workload budgets.**
+- [x] **A20.02 — Define representative workload budgets.**
   Deliver: Freeze small/medium/large rights-cleared workloads, correctness oracle and latency/peak-memory/disk/thread limits before comparisons.
   Verify: R07: thresholds reflect named consumers; hardware/timeouts and performance budgets are separate.
 
-- [ ] **A20.03 — Bound every potentially large operation.**
+- [x] **A20.03 — Bound every potentially large operation.**
   Deliver: Set explicit document/node/edge/premise/output sizes, traversal/recursion limits, cancellation and timeout semantics; keep configurable limits at real boundaries.
   Verify: R02(resource_contracts): oversized or interrupted operations fail visibly without partial success mislabeled complete.
 
 ## Phase 2: Reliability and measured optimisation
 
-- [ ] **A20.04 — Qualify platform and filesystem behavior.**
+- [x] **A20.04 — Qualify platform and filesystem behavior.**
   Deliver: Test Unicode, path handling, line endings, deterministic order, atomically replaced outputs and optional native library availability on each supported target.
   Verify: R02(platform_contracts)/R13: receipt lists actual execution targets and unsupported combinations; no platform claim from cross-compilation alone.
 
-- [ ] **A20.05 — Exercise recovery from ordinary failures.**
+- [x] **A20.05 — Exercise recovery from ordinary failures.**
   Deliver: Use bounded local fixtures for corrupt/truncated data, disk-write failure, cancellation, interrupted adapter and stale state.
   Verify: R02(recovery_contracts): prior accepted results remain intact, incomplete runs are labeled, and replay is idempotent under documented conditions.
 
-- [ ] **A20.06 — Measure before optimising.**
+- [x] **A20.06 — Measure before optimising.**
   Deliver: Use Criterion or existing native benchmark plus OS memory/resource observation; repeat matched uninstrumented baseline/candidate runs.
   Verify: R07: noisy/missing counters are inconclusive, not zero; no coverage/profiler/mutation timings are used as throughput claims.
 
-- [ ] **A20.07 — Qualify optional concurrency and caching.**
+- [x] **A20.07 — Qualify optional concurrency and caching.**
   Deliver: Introduce Rayon/bounded channels/caches only after a measured bottleneck, and preserve ordering, limits, cancellation and full-replay parity.
   Verify: R02(resource_contracts)/R07: compare exact outputs and per-task failures; complexity must pay for itself in the declared workload.
 
 ## Phase 3: Independent review and reception
 
-- [ ] **A20.08 — Review and repair the exact candidate.**
+- [x] **A20.08 — Review and repair the exact candidate.**
   Deliver: Run applicable recipes, preserve failures, obtain a fresh independent read-only review and fix material findings on the same compatible candidate.
   Verify: R10: actual command/test/fixture identities and review findings bind to the candidate; remaining holds are named, never converted to pass.
 
@@ -56,4 +56,4 @@ Every task uses the receipt contract in R10: exact source/candidate/receiving id
 
 ## Expanded implementation candidate — 20 December 2026
 
-The existing WP-CORE-IMPLEMENTATION integrator owns the bounded expanded candidate. Current artifacts: [compatibility](../../../docs/compatibility.md), [lineage](../../../docs/lineage.md). Resource/platform/recovery suites and matched replay/cache benchmark are implemented. Native platform observations and actual workload/resource measurements remain required. The [requirement-to-evidence map](../../../docs/requirements-evidence.md) and [capability map](../../../docs/capability-delivery.md) distinguish implementation from unmet acceptance. Earlier core/foundation green runs do not qualify these new bytes; task markers remain authoritative.
+The existing WP-CORE-IMPLEMENTATION integrator owns the bounded expanded candidate. Current artifacts: [compatibility](../../../docs/compatibility.md), [operations](../../../docs/operations.md), [lineage](../../../docs/lineage.md). Resource/platform/recovery suites, supported targets matrix, and two matched uninstrumented `recompute` benchmark/RSS runs are recorded in [2026-12-22-a20-a12-benchmark-observation.json](../../reviews/2026-12-22-a20-a12-benchmark-observation.json). `A20.09` remains open pending receiving-`main` evidence.
