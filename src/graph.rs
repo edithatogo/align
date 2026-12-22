@@ -349,6 +349,8 @@ pub fn structural_diagnostics(
     for id in &ids {
         indices.insert(*id, dg.add_node(*id));
     }
+    let limits = TraversalLimits::default();
+    let mut work = 0usize;
     let mut directed_edge_count = 0usize;
     let mut edge_set = BTreeSet::new();
     for assertion in document
@@ -358,6 +360,7 @@ pub fn structural_diagnostics(
     {
         for src in &assertion.source_ids {
             for dst in &assertion.target_ids {
+                spend(&mut work, 1, limits.max_work)?;
                 if edge_set.insert((src.as_str(), dst.as_str()))
                     && let (Some(&u), Some(&v)) =
                         (indices.get(src.as_str()), indices.get(dst.as_str()))

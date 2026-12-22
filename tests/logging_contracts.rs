@@ -68,6 +68,7 @@ fn tracing_events_record_safe_metadata_without_canary_text() {
         let _ = align::contracts::AlignmentDocument::from_json(canary);
         let (document, mut texts) = support::fixture();
         texts.insert("source-a".into(), canary.into());
+        let _ = align::evidence::assess(&document, canary, &support::context(&texts));
         let _ = align::evidence::assess(&document, "map-a-b", &support::context(&texts)).unwrap();
         let mut current = document.clone();
         current.assertions[0].method_revision = "method.v2".into();
