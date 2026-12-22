@@ -78,6 +78,6 @@ An unresolved right holds the affected asset; public synthetic development can
 continue without transferring it.
 
 Sources: [agent contract](../AGENTS.md),
-[A01](../conductor/tracks/A01-reuse-rights-and-baselines/plan.md),
+[A01](../conductor/archive/A01-reuse-rights-and-baselines/plan.md),
 [MoSCoW requirements](../conductor/requirements.md), and
 [maturity criteria](../conductor/maturity.md).

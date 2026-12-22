@@ -24,10 +24,23 @@ class PlanContract(unittest.TestCase):
                 shutil.copytree(ROOT / name, self.root / name)
         for name in ("README.md", "AGENTS.md", "LICENSE"):
             shutil.copyfile(ROOT / name, self.root / name)
-        self.track = self.root / "conductor/tracks/A00-bootstrap-and-estate-admission"
+        self.track = self.root / "conductor/archive/A00-bootstrap-and-estate-admission"
 
     def test_current_contract(self):
         self.assertGreater(MODULE.check_contracts(self.root)["tasks"], 0)
+
+    def test_non_complete_track_rejected_in_archive(self):
+        src = self.root / "conductor/tracks/A08-production-engineering-and-release"
+        dst = self.root / "conductor/archive/A08-production-engineering-and-release"
+        shutil.move(str(src), str(dst))
+        with self.assertRaisesRegex(ValueError, "non-complete track in archive"):
+            MODULE.check_contracts(self.root)
+
+    def test_duplicate_track_across_tracks_and_archive_rejected(self):
+        dst = self.root / "conductor/tracks/A00-bootstrap-and-estate-admission"
+        shutil.copytree(self.track, dst)
+        with self.assertRaisesRegex(ValueError, "invalid track"):
+            MODULE.check_contracts(self.root)
 
     def test_missing_track_context(self):
         (self.track / "spec.md").unlink()

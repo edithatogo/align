@@ -81,7 +81,7 @@ def check_track_view(root: Path, expected: dict) -> None:
         if not line.startswith("|"):
             break
         cells = [value.strip() for value in line.split("|")[1:-1]] if line.endswith("|") else []
-        identity = re.fullmatch(r"\[(A\d{2})\]\(tracks/[^)]+/plan\.md\)", cells[0]) if len(cells) == 6 else None
+        identity = re.fullmatch(r"\[(A\d{2})\]\((?:tracks|archive)/[^)]+/plan\.md\)", cells[0]) if len(cells) == 6 else None
         if identity is None or identity[1] in observed:
             raise ValueError("malformed or duplicate track view row")
         code = identity[1]
@@ -124,12 +124,19 @@ def check_contracts(root: Path) -> dict:
             owners_by_track[code].add(identifier)
     recipes = set(re.findall(r"^## (R\d{2})", (conductor / "acceptance-recipes.md").read_text(), re.M))
     task_ids, track_ids, track_views = set(), set(), {}
-    for folder in sorted((conductor / "tracks").iterdir()):
-        if not folder.is_dir():
-            continue
+    track_dirs = [
+        (section, folder)
+        for section in ("tracks", "archive")
+        if (conductor / section).is_dir()
+        for folder in sorted((conductor / section).iterdir())
+        if folder.is_dir()
+    ]
+    for section, folder in track_dirs:
         code = folder.name.split("-", 1)[0]
         if code in track_ids or code not in milestones:
             raise ValueError(f"invalid track: {folder.name}")
+        if section == "archive" and milestones[code]["status"] != "complete":
+            raise ValueError(f"non-complete track in archive: {folder.name}")
         track_ids.add(code)
         for name in ("index.md", "spec.md", "plan.md", "metadata.json"):
             if not (folder / name).is_file():
@@ -159,7 +166,7 @@ def check_contracts(root: Path) -> dict:
         gate = re.search(r"^Gate: ([^.]+)\.", text, re.M)
         if title is None or gate is None:
             raise ValueError(f"missing track title or gate: {folder.name}")
-        track_views[code] = {"link": f"[{code}](tracks/{folder.name}/plan.md)",
+        track_views[code] = {"link": f"[{code}]({section}/{folder.name}/plan.md)",
                              "title": title[1], "gate": gate[1], "tasks": len(task_rows),
                              "prerequisites": set(milestones[code]["requires"]),
                              "requirements": owners_by_track[code]}
