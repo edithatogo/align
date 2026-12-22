@@ -101,3 +101,28 @@ namespace, upstream distribution, artifact, security, compatibility and actual
 consumer gates are received. No workflow in this candidate publishes packages,
 creates a production tag or obtains new credentials. Revisit at A19/A08
 reception. This explicit deferral is not completion of the publication transaction.
+
+## Automated validation lane (2026-12-22)
+
+`scripts/package_assurance.py` and `.github/workflows/release-validation.yml`
+separate release validation from publication under strictly read-only
+`permissions: contents: read` (untrusted PR triggers cannot publish):
+
+- `feature-matrix`: verifies `--no-default-features`, default,
+  `--features process-bridge`, `--features semantic`, `--all-features`,
+  `examples/documentary_map.rs`, and explicit rejection of an invalid feature.
+- `inspect-package`: checks `cargo package --locked --list` against the
+  explicit `Cargo.toml` allowlist (including `CITATION.cff`), verifies
+  `name = "align-frame"`, `license = "Apache-2.0"`, `publish = false`, and
+  immutable Git-pinned `evidence-gate`, then records `cargo package --locked`'s
+  actual exit code (`101` while `evidence-gate` remains unpublished on crates.io).
+- `reproducibility-and-rollback`: builds a deterministic normalized source
+  archive twice, extracts it into a clean external consumer crate, compares
+  repeated clean builds (explicitly declaring path/linker nondeterminism), and
+  runs a baseline → candidate → restored-baseline rollback exercise.
+- `release-contract`: binds commit, tree, root/fuzz locks, toolchain, builder,
+  CycloneDX SBOMs, and cargo-deny results with `hosted_attestation_verified: false`,
+  `slsa_level_claimed: null`, and `publish_authorized: false`.
+
+Fresh crates.io API check on 2026-12-22 returned HTTP `404` for both
+`evidence-gate` and `align-frame` (availability is not a reservation).

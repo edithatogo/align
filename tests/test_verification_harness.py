@@ -353,6 +353,21 @@ class VerificationHarnessTests(unittest.TestCase):
         self.assertIn("A02", report["unreceived_prerequisites"])
         self.assertIn("A03", report["unreceived_prerequisites"])
 
+    def test_archived_complete_a16_reports_recorded_complete(self):
+        conductor = self.root / "conductor"
+        track = conductor / "archive/A16-deterministic-assurance"
+        track.mkdir(parents=True)
+        (conductor / "dependencies.json").write_text(json.dumps({"milestones": [
+            {"id": "A02", "status": "complete", "requires": []},
+            {"id": "A03", "status": "complete", "requires": ["A02"]},
+            {"id": "A16", "status": "complete", "requires": ["A02", "A03"]},
+        ]}))
+        (track / "plan.md").write_text("- [x] **A16.09 — Receive and reconcile the owned scope.**\n")
+        report = VERIFY.track_readiness(self.root)
+        self.assertEqual(report["status"], "recorded_complete")
+        self.assertEqual(report["unreceived_prerequisites"], [])
+        self.assertEqual(report["unfulfilled_tasks"], [])
+
     def test_malformed_readiness_shapes_are_explicit_validation_failures(self):
         conductor = self.root / "conductor"
         conductor.mkdir()

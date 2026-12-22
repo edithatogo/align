@@ -76,7 +76,9 @@ documentary schema, and no Python/CLI/MCP adapter is implied.
 ## Versioning, support and migration
 
 Before any supported release, freeze the public API, source allowlist, compiler
-and platform matrix alongside the artifact and consumer evidence. While this
+and platform matrix alongside the artifact and consumer evidence (see
+[`examples/documentary_map.rs`](../examples/documentary_map.rs) and
+[`CHANGELOG.md`](../CHANGELOG.md)). While this
 candidate is unpublished, the tests protect documented behavior but do not
 create a retroactive published compatibility promise. An accepted incompatible
 public change requires a new package version under the project's semantic
@@ -110,6 +112,15 @@ work bounds, replay, stale-state refusal and restoration of an exact source
 snapshot. They do not establish clean artifact installation, two-domain
 adoption, a lower compiler floor or sustained operation. A19/A13 retain those
 separate package and consumer gates.
+
+## Supported targets matrix
+
+| Target | Architecture | Toolchain | Default / optional backends | Classification |
+| --- | --- | --- | --- | --- |
+| Linux (`ubuntu-24.04`) | `x86_64` | Rust `1.100.1` | Minimal, default, `process-bridge`, `semantic`, `--all-features` | Supported & deep-qualified (CI) |
+| macOS (`macos-15`) | `aarch64` | Rust `1.100.1` | Minimal, `--all-features` (incl. Unix `process-bridge`) | Tested native portability (CI) |
+| Windows (`windows-2025`) | `x86_64` | Rust `1.100.1` | Minimal, `--all-features` (`process-bridge` returns `Unsupported`) | Tested native portability (CI) |
+| Other OS / arch / lower MSRV | Any | `< 1.100.1` or unlisted | Any | Unqualified / unsupported |
 
 Sources: [contracts](contracts.md), [bridge](bridge.md),
 [migration](migration.md), [rights](rights.md),

@@ -8,7 +8,7 @@ license = "Apache-2.0"
 description = "Deterministic evidence-grounded framework alignment"
 repository = "https://github.com/edithatogo/align"
 readme = "README.md"
-include = ["Cargo.toml", "Cargo.lock", "LICENSE", "README.md", "CHANGELOG.md", "src/**", "tests/**", "examples/**", "benches/**", "docs/**", "third-party/**"]
+include = ["Cargo.toml", "Cargo.lock", "LICENSE", "README.md", "CHANGELOG.md", "CITATION.cff", "src/**", "tests/**", "examples/**", "benches/**", "docs/**", "third-party/**"]
 
 [lib]
 name = "align"

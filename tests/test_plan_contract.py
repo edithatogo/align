@@ -22,7 +22,7 @@ class PlanContract(unittest.TestCase):
         for name in ("docs", "examples", "src"):
             if (ROOT / name).is_dir():
                 shutil.copytree(ROOT / name, self.root / name)
-        for name in ("README.md", "AGENTS.md", "LICENSE"):
+        for name in ("README.md", "AGENTS.md", "LICENSE", "CITATION.cff"):
             shutil.copyfile(ROOT / name, self.root / name)
         self.track = self.root / "conductor/archive/A00-bootstrap-and-estate-admission"
 

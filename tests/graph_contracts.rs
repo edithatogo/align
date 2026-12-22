@@ -209,3 +209,46 @@ fn multi_premise_depth_uses_the_latest_premise_and_shortest_available_derivation
     assert_eq!(result.depths["n2"], 1);
     assert_eq!(result.depths["n4"], 2);
 }
+
+#[test]
+fn output_limit_and_coverage_filters_skip_inapplicable_and_cross_edition_targets() {
+    let doc = graph(4, &[(&[0], &[1]), (&[1], &[2]), (&[2], &[3])]);
+    let limits = TraversalLimits {
+        max_requirements: 2,
+        ..Default::default()
+    };
+    assert_eq!(
+        traverse(&doc, &["n0"], &[Relation::Full], Direction::Forward, limits)
+            .unwrap_err()
+            .code(),
+        "graph_output_limit"
+    );
+
+    let (mut cov_doc, texts) = support::fixture();
+    cov_doc.assertions[0].applicability = Applicability::NotApplicable;
+    let empty_sel = align::evidence::ReviewedSelection::from_histories(
+        &cov_doc,
+        &support::context(&texts),
+        &support::reviewers(&cov_doc),
+        &[],
+    )
+    .unwrap();
+    let summary = coverage(&cov_doc, &empty_sel, "edition-a", "edition-b").unwrap();
+    assert!(summary.full.is_empty());
+
+    let (mut cross_doc, cross_texts) = support::fixture();
+    let mut extra_target = cross_doc.requirements[0].clone();
+    extra_target.id = "requirement-a2".into();
+    let mut extra_span = cross_doc.evidence[0].clone();
+    extra_span.id = "evidence-a2".into();
+    extra_span.requirement_id = "requirement-a2".into();
+    cross_doc.requirements.push(extra_target);
+    cross_doc.evidence.push(extra_span);
+    cross_doc.assertions[0]
+        .target_ids
+        .push("requirement-a2".into());
+    cross_doc.assertions[0].evidence_sets[0].push("evidence-a2".into());
+    let cross_sel = support::reviewed(&cross_doc, &cross_texts);
+    let cross_summary = coverage(&cross_doc, &cross_sel, "edition-a", "edition-b").unwrap();
+    assert_eq!(cross_summary.full, ["requirement-b"]);
+}

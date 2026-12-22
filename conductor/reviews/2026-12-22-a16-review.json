@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "record_kind": "independent_review_and_branch_audit",
+  "reviewed_on": "2026-12-22",
+  "repository": "edithatogo/align",
+  "track": "A16-deterministic-assurance",
+  "baseline_main_run": {
+    "source_commit": "cf15c59002e00a61a57474aae8a7cfec7c127be0",
+    "ci_run_id": 51044720930,
+    "receipt_sha256": "63d86e7b7d26ebaae0c28fcfad197f756e31f173c7cfdc1b0c8cd26b04bb9a28",
+    "checks_passed": 55,
+    "native_all_feature_tests": 151,
+    "native_minimal_tests": 133,
+    "property_cases_per_feature_set": 512,
+    "property_seeds": [20261220, 20261221, 20261222],
+    "mutation": {
+      "selected": 11,
+      "killed": 11,
+      "survived": 0,
+      "timed_out": 0,
+      "unviable": 0,
+      "errors": 0,
+      "controls": ["killed", "survived", "unviable", "timeout"]
+    },
+    "fuzz": {
+      "executed_runs": 5000,
+      "findings": 0,
+      "control_observed": true
+    },
+    "rust_coverage": {
+      "lines_hit": 2936,
+      "lines_found": 3091,
+      "line_coverage_percent": 94.99
+    },
+    "python_coverage": {
+      "lines_covered": 663,
+      "lines_valid": 834,
+      "branches_covered": 229,
+      "branches_valid": 280
+    },
+    "codecov_status": "ci_passed: true (codecov/patch success)"
+  },
+  "branch_audit_dispositions": {
+    "src/composition.rs": "121/121 (100.0%) covered.",
+    "src/contracts.rs": "193/202 (95.5%); added negative-control tests in tests/contracts.rs for lines 196, 263, 280, 286, 311, 345, 350, 354. Line 386 (serde_json::to_string failure on validated struct) is unreachable defensive guard.",
+    "src/graph.rs": "201/205 (98.0%); added tests in tests/graph_contracts.rs for lines 94, 224, 239. Line 48 (checked_add overflow) is unreachable under bounded graph limits.",
+    "src/evidence.rs": "558/577 (96.7%); added tests in tests/evidence_contracts.rs for lines 288, 449, 455, 506, 512. Remaining lines are defensive bounds and unreachable Disposition branches.",
+    "src/evaluation.rs": "304/312 (97.4%); remaining lines are defensive duplicate/limit guards.",
+    "src/models.rs": "159/163 (97.5%); remaining 4 lines are defensive identity/limit guards.",
+    "src/ingestion.rs": "305/329 (92.7%); remaining lines are optional/boundary error paths.",
+    "src/interchange.rs": "439/459 (95.6%); remaining lines are defensive serialization/projection guards.",
+    "src/retrieval.rs": "281/302 (93.0%); remaining lines are optional backend/cancellation guards.",
+    "src/lineage.rs": "220/248 (88.7%); remaining lines are defensive snapshot/cache limit paths.",
+    "src/bridge.rs": "155/173 (89.6%); remaining lines are Unix signal/IO error paths."
+  },
+  "remaining_holds": [
+    "A16.09 awaits receiving-main CI and Codecov observation after PR 2 merges."
+  ],
+  "disposition": "pass_with_explicit_reception_hold"
+}

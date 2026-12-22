@@ -44,6 +44,7 @@ MINIMUM_SUITES = (
     "test_plan_contract.py", "test_plan_assurance.py", "test_plan_views.py", "test_verification_harness.py",
     "test_native_assurance.py",
     "test_assurance_effectiveness.py",
+    "test_package_assurance.py",
 )
 ENVIRONMENT_ALLOWLIST = (
     "PATH", "HOME", "TMPDIR", "TEMP", "TMP", "SYSTEMROOT", "CARGO_HOME", "RUSTUP_HOME",
@@ -342,6 +343,8 @@ def track_readiness(root: Path) -> dict:
     missing = [name for name in milestones["A16"]["requires"]
                if milestones[name]["status"] != "complete"]
     folder = root / "conductor/tracks/A16-deterministic-assurance"
+    if not folder.is_dir():
+        folder = root / "conductor/archive/A16-deterministic-assurance"
     tasks = re.findall(r"^- \[([ x!~-])\] \*\*(A16\.\d{2})", (folder / "plan.md").read_text(), re.M)
     if not tasks:
         raise ValueError("readiness requires a nonempty A16 task inventory")

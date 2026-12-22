@@ -184,3 +184,62 @@ fn duplicate_alternatives_and_overlapping_premises_are_not_silent() {
         "overlapping_premises"
     );
 }
+
+#[test]
+fn remaining_contract_validation_errors_are_explicit() {
+    let (document, _) = support::fixture();
+
+    let mut bad_sha = document.clone();
+    bad_sha.sources[0].sha256 = "not-a-sha256".into();
+    assert_eq!(bad_sha.validate().unwrap_err().code(), "invalid_sha256");
+
+    let mut zero_source = document.clone();
+    zero_source.sources[0].byte_len = 0;
+    assert_eq!(
+        zero_source.validate().unwrap_err().code(),
+        "source_size_bound"
+    );
+
+    let mut bad_edition = document.clone();
+    bad_edition.editions[0].framework_id = "missing-framework".into();
+    assert_eq!(
+        bad_edition.validate().unwrap_err().code(),
+        "unknown_edition_reference"
+    );
+
+    let mut bad_req_edition = document.clone();
+    bad_req_edition.requirements[0].edition_id = "missing-edition".into();
+    assert_eq!(
+        bad_req_edition.validate().unwrap_err().code(),
+        "unknown_requirement_edition"
+    );
+
+    let mut bad_span_sha = document.clone();
+    bad_span_sha.evidence[0].source_sha256 = "0".repeat(64);
+    assert_eq!(
+        bad_span_sha.validate().unwrap_err().code(),
+        "evidence_source_mismatch"
+    );
+
+    let mut too_many_alts = document.clone();
+    too_many_alts.assertions[0].evidence_sets =
+        (0..=64).map(|_| vec!["evidence-a".into()]).collect();
+    assert_eq!(
+        too_many_alts.validate().unwrap_err().code(),
+        "evidence_alternative_limit"
+    );
+
+    let mut empty_alt = document.clone();
+    empty_alt.assertions[0].evidence_sets = vec![vec![]];
+    assert_eq!(
+        empty_alt.validate().unwrap_err().code(),
+        "evidence_set_limit"
+    );
+
+    let mut unknown_span = document;
+    unknown_span.assertions[0].evidence_sets = vec![vec!["missing-span".into()]];
+    assert_eq!(
+        unknown_span.validate().unwrap_err().code(),
+        "unknown_evidence_span"
+    );
+}

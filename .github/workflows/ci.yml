@@ -229,7 +229,8 @@ jobs:
             --source-sha "$tested_sha" \
             --required-covered-file scripts/check_plan.py --required-covered-file scripts/verify.py \
             --required-covered-file scripts/native_assurance.py \
-            --required-covered-file scripts/assurance_effectiveness.py
+            --required-covered-file scripts/assurance_effectiveness.py \
+            --required-covered-file scripts/package_assurance.py
           printf 'source-sha=%s\n' "$tested_sha" >> "$GITHUB_OUTPUT"
       - name: Retain bounded public-safe assurance and failure evidence
         if: ${{ always() }}

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "record_kind": "community_and_metadata_audit",
+  "observed_on": "2026-12-22",
+  "repository": "edithatogo/align",
+  "track": "A21-documentation-community-and-research-metadata",
+  "github_community_profile": {
+    "health_percentage": 100,
+    "license": "Apache-2.0",
+    "has_readme": true,
+    "has_code_of_conduct": true,
+    "has_contributing": true,
+    "has_pull_request_template": true,
+    "has_local_issue_template": false,
+    "org_defaults_repo": "edithatogo/.github"
+  },
+  "repository_metadata": {
+    "description": "Rust library for source-linked documentary alignment, evidence review, coverage and edition lineage.",
+    "topics": ["documentary-alignment", "evidence-provenance", "library", "rust", "solo-maintainer", "standards"],
+    "has_issues": true,
+    "homepage": ""
+  },
+  "canonical_audit_script": {
+    "script": "repository-standards/scripts/audit_community_bootstrap.py",
+    "local_passing": ["agents", "dependency_updates", "editorconfig", "gitignore"],
+    "not_applicable": ["devcontainer", "env_example"],
+    "unknown_without_metadata_flag": ["accessibility", "code_of_conduct", "contributing", "discussion_templates", "issue_chooser", "issue_templates"],
+    "note": "Account-default visibility must be passed explicitly via --metadata for offline auditor resolution; GitHub API community/profile separately confirmed 100% health."
+  },
+  "metadata_alignment": {
+    "cargo_package": "align-frame",
+    "cargo_version": "0.1.0",
+    "cargo_license": "Apache-2.0",
+    "cargo_publish": false,
+    "citation_cff": "CITATION.cff (CFF 1.2.0, no invented DOI)",
+    "changelog_matches_version": true,
+    "accessibility": "Passive Rust library and Markdown docs; plain-text labels and error codes, no color-only meaning, no browser UI."
+  },
+  "fair_and_scorecard_assessment": {
+    "scorecard_fixed": ["BranchProtectionID", "LicenseID", "FuzzingID"],
+    "scorecard_open_advisory": ["SASTID", "CodeReviewID", "MaintainedID", "CIIBestPracticesID"],
+    "classification": "Advisory posture signals only; no universal release gate or unverified badge claim."
+  },
+  "remaining_holds": [
+    "A21.09 awaits receiving-main evidence after PR 2 merges."
+  ],
+  "disposition": "pass_with_explicit_reception_hold"
+}

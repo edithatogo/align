@@ -1,0 +1,153 @@
+name: Release validation
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  release:
+    types: [published]
+permissions:
+  contents: read
+concurrency:
+  group: align-release-validation-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    name: Release validation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      ALIGN_STANDARDS_ROOT: ${{ github.workspace }}/.repo-tools/repository-standards
+      CARGO_BUILD_JOBS: '2'
+      CARGO_INCREMENTAL: '0'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_PROFILE_TEST_DEBUG: '0'
+      CARGO_TERM_COLOR: never
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: edithatogo/repository-standards
+          ref: d88303bf133e887c68a05602c462b5f8fd3f894e
+          path: .repo-tools/repository-standards
+          persist-credentials: false
+          submodules: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        id: python
+        with:
+          python-version: '3.15.3'
+          update-environment: false
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1
+        with:
+          toolchain: '1.100.1'
+      - name: Provision cargo-deny and fetch locked dependencies
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/align-tools/bin" "$RUNNER_TEMP/align-tool-downloads"
+          curl --fail --location --proto '=https' --tlsv1.2 \
+            https://github.com/EmbarkStudios/cargo-deny/releases/download/0.22.2/cargo-deny-0.22.2-x86_64-unknown-linux-musl.tar.gz \
+            --output "$RUNNER_TEMP/align-tool-downloads/deny.tar.gz"
+          printf '9f831cfb5d03a5093c0810091a7bd3b5e4724a1288cbe5718d8ce8cef2590adf  %s\n' "$RUNNER_TEMP/align-tool-downloads/deny.tar.gz" | sha256sum --check --strict -
+          "${{ steps.python.outputs.python-path }}" -I -B - <<'PY'
+          import os
+          from pathlib import Path
+          import tarfile
+          root = Path(os.environ["RUNNER_TEMP"])
+          with tarfile.open(root / "align-tool-downloads" / "deny.tar.gz") as source:
+              members = [entry for entry in source.getmembers() if entry.isfile() and Path(entry.name).name == "cargo-deny"]
+              if len(members) != 1:
+                  raise SystemExit("admitted tool archive has an unexpected executable inventory")
+              with source.extractfile(members[0]) as stream:
+                  destination = root / "align-tools" / "bin" / "cargo-deny"
+                  with destination.open("xb") as output:
+                      output.write(stream.read())
+                  destination.chmod(0o755)
+          PY
+          printf '%s\n' "$RUNNER_TEMP/align-tools/bin" >> "$GITHUB_PATH"
+          cargo fetch --locked
+          cargo fetch --locked --manifest-path fuzz/Cargo.toml
+      - name: Run feature matrix, example, and invalid-feature negative control
+        env:
+          PYTHON_BIN: ${{ steps.python.outputs.python-path }}
+          CARGO_TARGET_DIR: ${{ runner.temp }}/align-release-target
+        run: |
+          "$PYTHON_BIN" -I -B scripts/package_assurance.py feature-matrix \
+            --root "$GITHUB_WORKSPACE" \
+            --output-dir "$RUNNER_TEMP/align-release-feature-matrix"
+      - name: Inspect package payload allowlist and record registry status
+        env:
+          PYTHON_BIN: ${{ steps.python.outputs.python-path }}
+        run: |
+          "$PYTHON_BIN" -I -B scripts/package_assurance.py inspect-package \
+            --root "$GITHUB_WORKSPACE" \
+            --output-dir "$RUNNER_TEMP/align-release-inspect"
+      - name: Test normalized source archive reproducibility and rollback
+        env:
+          PYTHON_BIN: ${{ steps.python.outputs.python-path }}
+          CARGO_TARGET_DIR: ${{ runner.temp }}/align-release-target
+        run: |
+          "$PYTHON_BIN" -I -B scripts/package_assurance.py reproducibility-and-rollback \
+            --root "$GITHUB_WORKSPACE" \
+            --output-dir "$RUNNER_TEMP/align-release-repro"
+      - name: Build CycloneDX SBOMs and run cargo-deny checks
+        env:
+          PYTHON_BIN: ${{ steps.python.outputs.python-path }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/align-release-sbom"
+          SOURCE_SHA="$(git rev-parse HEAD)"
+          "$PYTHON_BIN" -I -B "$ALIGN_STANDARDS_ROOT/scripts/cargo_lock_sbom.py" \
+            --lockfile Cargo.lock \
+            --output "$RUNNER_TEMP/align-release-sbom/resolved.cdx.json" \
+            --name edithatogo/align --source-sha "$SOURCE_SHA"
+          "$PYTHON_BIN" -I -B "$ALIGN_STANDARDS_ROOT/scripts/cargo_lock_sbom.py" \
+            --lockfile fuzz/Cargo.lock \
+            --output "$RUNNER_TEMP/align-release-sbom/fuzz-resolved.cdx.json" \
+            --name edithatogo/align/fuzz --source-sha "$SOURCE_SHA"
+          cargo deny --all-features --locked check > "$RUNNER_TEMP/align-release-sbom/cargo-deny-root.log" 2>&1
+          cargo deny --manifest-path fuzz/Cargo.toml --all-features --locked --config deny.toml check > "$RUNNER_TEMP/align-release-sbom/cargo-deny-fuzz.log" 2>&1
+      - name: Run matched uninstrumented recompute benchmarks with RSS
+        env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/align-release-target
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/align-release-bench"
+          /usr/bin/time -v cargo bench --locked --offline --bench recompute > "$RUNNER_TEMP/align-release-bench/run-1.stdout.log" 2> "$RUNNER_TEMP/align-release-bench/run-1.time.log"
+          /usr/bin/time -v cargo bench --locked --offline --bench recompute > "$RUNNER_TEMP/align-release-bench/run-2.stdout.log" 2> "$RUNNER_TEMP/align-release-bench/run-2.time.log"
+      - name: Assemble offline release validation contract
+        env:
+          PYTHON_BIN: ${{ steps.python.outputs.python-path }}
+        run: |
+          "$PYTHON_BIN" -I -B scripts/package_assurance.py release-contract \
+            --root "$GITHUB_WORKSPACE" \
+            --output-dir "$RUNNER_TEMP/align-release-contract" \
+            --builder-id "github-actions:${{ github.repository }}/.github/workflows/release-validation.yml@${{ github.sha }}" \
+            --artifact "$RUNNER_TEMP/align-release-feature-matrix/feature-matrix.json" \
+            --artifact "$RUNNER_TEMP/align-release-inspect/inspect-package.json" \
+            --artifact "$RUNNER_TEMP/align-release-repro/reproducibility-and-rollback.json" \
+            --artifact "$RUNNER_TEMP/align-release-repro/source-a.tar.gz" \
+            --artifact "$RUNNER_TEMP/align-release-sbom/resolved.cdx.json" \
+            --artifact "$RUNNER_TEMP/align-release-sbom/fuzz-resolved.cdx.json"
+      - name: Upload bounded release-validation evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: align-release-validation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/align-release-feature-matrix/*.json
+            ${{ runner.temp }}/align-release-feature-matrix/*.log
+            ${{ runner.temp }}/align-release-inspect/*.json
+            ${{ runner.temp }}/align-release-inspect/*.log
+            ${{ runner.temp }}/align-release-repro/*.json
+            ${{ runner.temp }}/align-release-repro/source-a.tar.gz
+            ${{ runner.temp }}/align-release-sbom/*.json
+            ${{ runner.temp }}/align-release-sbom/*.log
+            ${{ runner.temp }}/align-release-bench/*.log
+            ${{ runner.temp }}/align-release-contract/*.json
+          if-no-files-found: warn
+          retention-days: 7

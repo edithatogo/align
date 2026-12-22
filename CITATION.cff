@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: >-
+  Cite the exact source commit alongside method, configuration, and input
+  identities. Align is an unpublished 0.1.0 engineering candidate with no
+  registered DOI or scientific performance claim; third-party code, data, and
+  model attribution remain separate.
+title: Align
+type: software
+version: 0.1.0
+license: Apache-2.0
+repository-code: https://github.com/edithatogo/align
+authors:
+  - family-names: Mordaunt
+    given-names: Dylan A
+abstract: >-
+  Deterministic Rust library (Cargo package align-frame, Rust import align) for
+  source-linked documentary alignment, evidence review, coverage, and edition
+  lineage.

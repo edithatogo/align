@@ -101,6 +101,12 @@ cargo-deny 0.22.2 after configuring the environment's trusted CA and correcting
 the CLI argument order. Hosted scans bind the same policy to the final source
 and fresh advisory database. No advisory is ignored by the policy.
 
+On 2026-12-22, `cargo tree --locked -d` reported zero duplicate runtime crate
+versions on the default graph. Each `[[licenses.exceptions]]` entry in
+`deny.toml` (`purrdf-hash =5.1.2`, `purrdf-lex =5.1.2`, `libfuzzer-sys =0.4.13`)
+is version-pinned and owned by maintainer `edithatogo`; revisit is triggered on
+any version bump or before public registry distribution.
+
 ## Deferred additions
 
 `petgraph`, additional search indexes, columnar storage, model runtimes, Rayon,
