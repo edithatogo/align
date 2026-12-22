@@ -3,9 +3,13 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -106,6 +110,35 @@ class PackageAssuranceTests(unittest.TestCase):
             existing.mkdir()
             with self.assertRaises(FileExistsError):
                 MOD.ensure_external_output(repo, existing)
+
+    def test_run_cmd_retains_partial_output_on_timeout(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            res = MOD.run_cmd(
+                [sys.executable, "-c", "import sys, time; print('partial-out', flush=True); print('partial-err', file=sys.stderr, flush=True); time.sleep(5)"],
+                Path(tmp),
+                {},
+                timeout=1,
+            )
+            self.assertTrue(res["timed_out"])
+            self.assertIsNone(res["exit_code"])
+            self.assertIn("partial-out", res["stdout"])
+            self.assertIn("partial-err", res["stderr"])
+
+    def test_release_contract_rejects_missing_explicit_artifact(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            out = base / "out"
+            args = type("Args", (), {
+                "root": ROOT,
+                "output_dir": out,
+                "builder_id": "test",
+                "artifact": [str(base / "does-not-exist.json")],
+            })()
+            rc = MOD.cmd_release_contract(args)
+            self.assertEqual(rc, 1)
+            report = json.loads((out / "release-validation.json").read_text(encoding="utf-8"))
+            self.assertEqual(report["result"], "fail")
+            self.assertEqual(report["missing_artifacts"], [str(base / "does-not-exist.json")])
 
 
 if __name__ == "__main__":

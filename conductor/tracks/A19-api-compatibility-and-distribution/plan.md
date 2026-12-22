@@ -36,7 +36,7 @@ Owner: the selected work-package integrator; implementation has one writer, inde
   Deliver: Reuse canonical CycloneDX/SPDX inventory, fresh advisory scan, artifact hashes and release-supply-chain schema; bind exact source/toolchain/lock/builder.
   Verify: R13: independently verify hosted attestations and artifact subjects; offline structural consistency claims no SLSA level or publication authority.
 
-- [x] **A19.07 — Test reproducibility and rollback.**
+- [ ] **A19.07 — Test reproducibility and rollback.**
   Deliver: Compare repeated clean builds with declared nondeterminism; exercise reinstalling the supported previous artifact and document yank/revocation/deprecation.
   Verify: R13/R14: exact build comparison and real rollback evidence are retained; a documented difference is not a bit-reproducibility claim.
 
@@ -60,4 +60,4 @@ Every task uses the receipt contract in R10: exact source/candidate/receiving id
 
 ## Expanded implementation candidate — 20 December 2026
 
-The existing WP-CORE-IMPLEMENTATION integrator owns the bounded expanded candidate. Current artifacts: [compatibility](../../../docs/compatibility.md), [distribution](../../../docs/distribution.md), `scripts/package_assurance.py`, `.github/workflows/release-validation.yml`, and [2026-12-22-a05-a06-a09-a19-review.json](../../reviews/2026-12-22-a05-a06-a09-a19-review.json). Owner selected `align-frame` and Apache-2.0 with `publish = false`; fresh 2026-12-22 crates.io checks returned HTTP 404 for both `align-frame` and `evidence-gate`. **Explicit holds:** `A19.05` (`cargo package --locked` exits 101 while upstream `evidence-gate` is unpublished on crates.io), `A19.06` (hosted Sigstore/OIDC attestation awaits the first owner-authorized release tag), and `A19.10` (awaits `A19.05`/`A19.06`).
+The existing WP-CORE-IMPLEMENTATION integrator owns the bounded expanded candidate. Current artifacts: [compatibility](../../../docs/compatibility.md), [distribution](../../../docs/distribution.md), `scripts/package_assurance.py`, `.github/workflows/release-validation.yml`, and [2026-12-22-a05-a06-a09-a19-review.json](../../reviews/2026-12-22-a05-a06-a09-a19-review.json). Owner selected `align-frame` and Apache-2.0 with `publish = false`; fresh 2026-12-22 crates.io checks returned HTTP 404 for both `align-frame` and `evidence-gate`. **Explicit holds:** `A19.05` (`cargo package --locked` exits 101 while upstream `evidence-gate` is unpublished on crates.io), `A19.06` (hosted Sigstore/OIDC attestation awaits the first owner-authorized release tag), `A19.07` (normalized source archive reproducibility passes, while distinct-artifact rollback awaits a prior accepted release artifact), and `A19.10`.

@@ -199,17 +199,38 @@ def tree_digest(root: Path) -> str:
     return h.hexdigest()
 
 
+def _decode_partial(value: str | bytes | None) -> str:
+    if value is None:
+        return ""
+    if isinstance(value, bytes):
+        return value.decode("utf-8", errors="replace")
+    return value
+
+
 def run_cmd(argv: list[str], cwd: Path, env: dict[str, str], timeout: int = 600) -> dict:
     started = datetime.now(timezone.utc).isoformat()
-    proc = subprocess.run(argv, cwd=cwd, env=env, text=True, capture_output=True, timeout=timeout)
-    return {
-        "argv": argv,
-        "cwd": str(cwd),
-        "exit_code": proc.returncode,
-        "started_at": started,
-        "stdout": proc.stdout,
-        "stderr": proc.stderr,
-    }
+    try:
+        proc = subprocess.run(argv, cwd=cwd, env=env, text=True, capture_output=True, timeout=timeout)
+        return {
+            "argv": argv,
+            "cwd": str(cwd),
+            "exit_code": proc.returncode,
+            "timed_out": False,
+            "started_at": started,
+            "stdout": proc.stdout,
+            "stderr": proc.stderr,
+        }
+    except subprocess.TimeoutExpired as exc:
+        return {
+            "argv": argv,
+            "cwd": str(cwd),
+            "exit_code": None,
+            "timed_out": True,
+            "timeout_seconds": timeout,
+            "started_at": started,
+            "stdout": _decode_partial(exc.stdout),
+            "stderr": _decode_partial(exc.stderr),
+        }
 
 
 def write_json(path: Path, data: dict) -> None:
@@ -249,17 +270,22 @@ def cmd_feature_matrix(args) -> int:
     for label, flags in FEATURE_MATRIX:
         argv = ["cargo", "test", "--locked", "--offline", *flags]
         res = run_cmd(argv, repo, env)
-        results.append({"combination": label, "exit_code": res["exit_code"], "argv": argv})
+        results.append({
+            "combination": label,
+            "exit_code": res["exit_code"],
+            "timed_out": res.get("timed_out", False),
+            "argv": argv,
+        })
         (out / f"feature-{label}.log").write_text(res["stdout"] + res["stderr"], encoding="utf-8")
-        if res["exit_code"] != 0:
+        if res["exit_code"] != 0 or res.get("timed_out", False):
             ok = False
     example = run_cmd(["cargo", "run", "--locked", "--offline", "--example", "documentary_map"], repo, env)
     (out / "example-documentary_map.log").write_text(example["stdout"] + example["stderr"], encoding="utf-8")
-    if example["exit_code"] != 0:
+    if example["exit_code"] != 0 or example.get("timed_out", False):
         ok = False
     invalid = run_cmd(["cargo", "check", "--locked", "--offline", "--features", "nonexistent-feature"], repo, env)
     (out / "negative-invalid-feature.log").write_text(invalid["stdout"] + invalid["stderr"], encoding="utf-8")
-    negative_ok = invalid["exit_code"] != 0
+    negative_ok = (not invalid.get("timed_out", False)) and invalid["exit_code"] not in (None, 0)
     if not negative_ok:
         ok = False
     report = {
@@ -268,8 +294,10 @@ def cmd_feature_matrix(args) -> int:
         "result": "pass" if ok else "fail",
         "combinations": results,
         "example_documentary_map_exit": example["exit_code"],
+        "example_documentary_map_timed_out": example.get("timed_out", False),
         "invalid_feature_rejected": negative_ok,
         "invalid_feature_exit": invalid["exit_code"],
+        "invalid_feature_timed_out": invalid.get("timed_out", False),
     }
     write_json(out / "feature-matrix.json", report)
     print(json.dumps({"result": report["result"], "output": str(out / "feature-matrix.json")}))
@@ -290,7 +318,8 @@ def cmd_inspect_package(args) -> int:
     pkg_res = run_cmd(["cargo", "package", "--locked"], repo, cargo_env(out / "cargo-target"), timeout=180)
     (out / "package-build.log").write_text(pkg_res["stdout"] + pkg_res["stderr"], encoding="utf-8")
     registry_status = (
-        "packaged" if pkg_res["exit_code"] == 0
+        "timeout" if pkg_res.get("timed_out", False)
+        else "packaged" if pkg_res["exit_code"] == 0
         else "registry_package_blocked" if pkg_res["exit_code"] == 101 and "evidence-gate" in (pkg_res["stderr"] + pkg_res["stdout"])
         else "failed"
     )
@@ -299,11 +328,13 @@ def cmd_inspect_package(args) -> int:
         "kind": "inspect_package",
         "manifest": manifest_info,
         "package_list_exit": list_res["exit_code"],
+        "package_list_timed_out": list_res.get("timed_out", False),
         "allowlist": allowlist_info,
         "cargo_package_exit": pkg_res["exit_code"],
+        "cargo_package_timed_out": pkg_res.get("timed_out", False),
         "registry_package_status": registry_status,
         "publish_authorized": False,
-        "result": "pass" if list_res["exit_code"] == 0 and allowlist_info is not None and registry_status != "failed" else "fail",
+        "result": "pass" if (not list_res.get("timed_out", False)) and list_res["exit_code"] == 0 and allowlist_info is not None and registry_status not in ("failed", "timeout") else "fail",
     }
     write_json(out / "inspect-package.json", report)
     print(json.dumps({"result": report["result"], "registry_package_status": registry_status, "output": str(out / "inspect-package.json")}))
@@ -364,22 +395,44 @@ def cmd_reproducibility_and_rollback(args) -> int:
     bin2_sha = sha256_file(bin2) if bin2.is_file() else None
     builds_bit_identical = bin1_sha is not None and bin1_sha == bin2_sha
 
-    # Rollback exercise: switch consumer to a second extracted copy, run, restore original, run again.
-    extracted_candidate = extract_archive(out / "source-b.tar.gz", out / "extracted-b")
-    create_consumer_project(baseline_consumer, extracted_candidate)
-    cand_run = run_cmd(["cargo", "run", "--offline", "--quiet"], baseline_consumer, cargo_env(target_base / "build-candidate"))
-    create_consumer_project(baseline_consumer, extracted)
-    restored_run = run_cmd(["cargo", "run", "--offline", "--quiet"], baseline_consumer, cargo_env(target_base / "build-restored"))
-
-    rollback_ok = (
+    # Rollback requires a distinct previously accepted archive; never claim
+    # genuine rollback from reinstalling identical bytes under another path.
+    baseline_archive_arg = getattr(args, "baseline_archive", None)
+    rollback_status = "deferred_no_prior_release"
+    reinstall_ok = (
         run1["exit_code"] == 0
         and run2["exit_code"] == 0
-        and cand_run["exit_code"] == 0
-        and restored_run["exit_code"] == 0
-        and run1["stdout"].strip() == cand_run["stdout"].strip() == restored_run["stdout"].strip()
+        and not run1.get("timed_out", False)
+        and not run2.get("timed_out", False)
+        and run1["stdout"].strip() == run2["stdout"].strip()
         and len(run1["stdout"].strip()) == 64
     )
-    ok = archive_identical and source_unchanged and rollback_ok
+    cand_run = {"exit_code": None, "timed_out": False, "stdout": ""}
+    restored_run = {"exit_code": None, "timed_out": False, "stdout": ""}
+    rollback_ok = False
+    if baseline_archive_arg is not None:
+        baseline_archive = Path(baseline_archive_arg)
+        if not baseline_archive.is_file():
+            raise ValueError(f"baseline archive not found: {baseline_archive}")
+        baseline_sha = sha256_file(baseline_archive)
+        if baseline_sha == a1["sha256"]:
+            rollback_status = "same_source_archive_not_distinct_rollback"
+        else:
+            extracted_prior = extract_archive(baseline_archive, out / "extracted-prior")
+            create_consumer_project(baseline_consumer, extracted_prior)
+            restored_run = run_cmd(["cargo", "run", "--offline", "--quiet"], baseline_consumer, cargo_env(target_base / "build-restored"))
+            create_consumer_project(baseline_consumer, extracted)
+            cand_run = run_cmd(["cargo", "run", "--offline", "--quiet"], baseline_consumer, cargo_env(target_base / "build-candidate"))
+            rollback_ok = (
+                restored_run["exit_code"] == 0
+                and cand_run["exit_code"] == 0
+                and not restored_run.get("timed_out", False)
+                and not cand_run.get("timed_out", False)
+            )
+            rollback_status = "distinct_artifact_rollback_passed" if rollback_ok else "distinct_artifact_rollback_failed"
+    ok = archive_identical and source_unchanged and reinstall_ok and (
+        rollback_status == "deferred_no_prior_release" or rollback_ok
+    )
     report = {
         "schema_version": 1,
         "kind": "reproducibility_and_rollback",
@@ -394,15 +447,17 @@ def cmd_reproducibility_and_rollback(args) -> int:
             "Absolute build/source paths and linker metadata may differ between separate target directories.",
             "Bit-identical binary output is not claimed unless consumer_builds_bit_identical is true.",
         ],
+        "clean_consumer_repeat_ok": reinstall_ok,
         "rollback_exercise": {
+            "status": rollback_status,
             "baseline_exit": run1["exit_code"],
             "candidate_exit": cand_run["exit_code"],
             "restored_exit": restored_run["exit_code"],
-            "output_digest_match": rollback_ok,
+            "distinct_artifact_verified": rollback_ok,
         },
     }
     write_json(out / "reproducibility-and-rollback.json", report)
-    print(json.dumps({"result": report["result"], "source_archive_identical": archive_identical, "rollback_ok": rollback_ok}))
+    print(json.dumps({"result": report["result"], "source_archive_identical": archive_identical, "rollback_status": rollback_status}))
     return 0 if ok else 1
 
 
@@ -418,19 +473,24 @@ def cmd_release_contract(args) -> int:
     git_tree = subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], cwd=repo, text=True).strip()
     rustc_ver = subprocess.check_output(["rustc", "--version"], cwd=repo, text=True).strip()
     artifact_hashes = {}
+    missing_artifacts = []
     for p in args.artifact or []:
         path = Path(p)
-        if path.is_file():
+        if not path.is_file():
+            missing_artifacts.append(str(p))
+        else:
             artifact_hashes[path.name] = sha256_file(path)
+    ok = version_in_changelog and not missing_artifacts
     report = {
         "schema_version": 1,
         "kind": "release_validation_contract",
-        "result": "pass" if version_in_changelog else "fail",
+        "result": "pass" if ok else "fail",
         "repository": "edithatogo/align",
         "source_commit": git_sha,
         "source_tree": git_tree,
         "manifest": manifest_info,
         "version_in_changelog": version_in_changelog,
+        "missing_artifacts": missing_artifacts,
         "cargo_lock_sha256": sha256_file(repo / "Cargo.lock"),
         "fuzz_cargo_lock_sha256": sha256_file(repo / "fuzz/Cargo.lock"),
         "toolchain": rustc_ver,
@@ -441,8 +501,8 @@ def cmd_release_contract(args) -> int:
         "publish_authorized": False,
     }
     write_json(out / "release-validation.json", report)
-    print(json.dumps({"result": report["result"], "output": str(out / "release-validation.json")}))
-    return 0 if report["result"] == "pass" else 1
+    print(json.dumps({"result": report["result"], "missing_artifacts": missing_artifacts, "output": str(out / "release-validation.json")}))
+    return 0 if ok else 1
 
 
 def main() -> int:
@@ -452,6 +512,8 @@ def main() -> int:
         p = sub.add_parser(name)
         p.add_argument("--root", type=Path, required=True)
         p.add_argument("--output-dir", type=Path, required=True)
+        if name == "reproducibility-and-rollback":
+            p.add_argument("--baseline-archive", type=Path, default=None)
     rc = sub.add_parser("release-contract")
     rc.add_argument("--root", type=Path, required=True)
     rc.add_argument("--output-dir", type=Path, required=True)

@@ -44,7 +44,7 @@ Owner: the selected work-package integrator; implementation has one writer, inde
 
 ## Phase 3: Independent review and reception
 
-- [x] **A16.08 — Review and repair the exact candidate.**
+- [ ] **A16.08 — Review and repair the exact candidate.**
   Deliver: Run applicable recipes, preserve failures, obtain a fresh independent read-only review and fix material findings on the same compatible candidate.
   Verify: R10: actual command/test/fixture identities and review findings bind to the candidate; remaining holds are named, never converted to pass.
 
