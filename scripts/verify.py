@@ -208,7 +208,7 @@ for name in ('rustc', 'cargo'):
             native_result("native/suite-inventory-" + feature_set, "inventory", inventory_log,
                           inventory_name, minimal=feature_set == "minimal")
             name = "native/tests-" + feature_set
-            logfile = native_check(name, ("cargo", "test", "--locked", "--offline", feature_argument, "--", "--nocapture"),
+            logfile = native_check(name, ("cargo", "test", "--locked", "--offline", feature_argument, "--", "--nocapture", "--test-threads=1"),
                                     dependencies=("native/suite-inventory-" + feature_set,))
             native_test_logs[feature_set] = logfile
             native_result("native/results-" + feature_set, "rust-tests", logfile, name,
@@ -290,7 +290,7 @@ for name in ('rustc', 'cargo'):
         coverage_version_code = "import subprocess; value = subprocess.check_output(['cargo', 'llvm-cov', '--version'], text=True).strip(); print(value); raise SystemExit(0 if value == 'cargo-llvm-cov 0.8.7' else 'unreviewed coverage tool')"
         native_check("coverage/toolchain", (*python, "-c", coverage_version_code))
         coverage_log = native_check("coverage/rust", ("cargo", "llvm-cov", "--locked", "--offline", "--workspace", "--all-features",
-                                      "--lcov", "--output-path", str(output / "rust-raw-lcov.info"), "--", "--nocapture"),
+                                      "--lcov", "--output-path", str(output / "rust-raw-lcov.info"), "--", "--nocapture", "--test-threads=1"),
                                     dependencies=("coverage/toolchain", "native/results-all", "native/results-minimal"),
                                     outputs=("rust-raw-lcov.info",))
         native_result("coverage/rust-tests", "rust-tests", coverage_log, "coverage/rust")
