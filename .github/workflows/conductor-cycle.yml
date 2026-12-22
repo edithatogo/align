@@ -1,0 +1,29 @@
+name: Conductor execution cycle
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Plan reports commissioning readiness; a commissioned runner can plan, execute or inspect its unit
+        type: choice
+        options: [plan, run, status]
+        default: plan
+      config-path:
+        description: Public relative selector inside the runner service's persistent consumer checkout
+        type: string
+        default: conductor/cycle.json
+
+permissions:
+  contents: read
+
+concurrency:
+  group: conductor-cycle-request-${{ github.repository_id }}
+  cancel-in-progress: false
+
+jobs:
+  cycle:
+    uses: edithatogo/repository-standards/.github/workflows/reusable-conductor-cycle.yml@44a0142a952b3829d3a6fd3a3cad492c93413879
+    with:
+      standards-ref: 44a0142a952b3829d3a6fd3a3cad492c93413879
+      config-path: ${{ inputs.config-path }}
+      mode: ${{ inputs.mode }}

@@ -1,0 +1,306 @@
+# Generated from repository-standards. Update with scripts/maintenance_profile.py.
+name: Standards automation
+on:
+  pull_request:
+  merge_group:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '47 19 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: standards-automation-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  policy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          path: project
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: edithatogo/repository-standards
+          ref: 44a0142a952b3829d3a6fd3a3cad492c93413879
+          path: standards
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.15.1'
+      - name: Verify the Align maintenance runtime
+        run: python -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 15, 1))'
+      - name: Verify the generated callers, dependency pin and instructions
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = "edithatogo/align"
+          python -I standards/scripts/maintenance_profile.py --repo "$GITHUB_REPOSITORY" --pin 44a0142a952b3829d3a6fd3a3cad492c93413879 --check project
+          test -s project/conductor/standards-lock.json
+          test -s project/AGENTS.md
+          test -s project/conductor/index.md
+          test -s project/conductor/workflow.md
+          test -s project/.github/copilot-instructions.md
+
+  dependency-review:
+    if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      # Compare the event base/head through GitHub's dependency graph.
+      # No project checkout, credential persistence or PR comments.
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec
+        with:
+          fail-on-severity: low
+          fail-on-scopes: runtime, development, unknown
+          comment-summary-in-pr: never
+          show-openssf-scorecard: false
+          retry-on-snapshot-warnings: true
+          retry-on-snapshot-warnings-timeout: 60
+
+  lock-inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: edithatogo/repository-standards/.github/actions/cargo-lock-sbom@44a0142a952b3829d3a6fd3a3cad492c93413879
+        with:
+          lockfile: Cargo.lock
+          name: ${{ github.repository }}
+          output: ${{ runner.temp }}/resolved.cdx.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: cargo-inventory-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/resolved.cdx.json
+          retention-days: 14
+          if-no-files-found: error
+      - uses: edithatogo/repository-standards/.github/actions/grype-scan@44a0142a952b3829d3a6fd3a3cad492c93413879
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        with:
+          sbom: ${{ runner.temp }}/resolved.cdx.json
+          output-directory: ${{ runner.temp }}/grype
+          mode: enforce
+          severity-cutoff: critical
+          artifact-name: grype-${{ github.run_id }}-${{ github.run_attempt }}
+
+  privacy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          submodules: false
+      - uses: edithatogo/repository-standards/.github/actions/privacy-secrets@44a0142a952b3829d3a6fd3a3cad492c93413879
+        with:
+          profile: repository
+          mode: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && 'full' || 'auto' }}
+
+  intake:
+    if: github.repository == 'edithatogo/align' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
+      checks: read
+      statuses: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: edithatogo/repository-standards
+          ref: 44a0142a952b3829d3a6fd3a3cad492c93413879
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.15.1'
+      - name: Verify the Align maintenance runtime
+        id: runtime
+        run: python -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 15, 1))'
+      - name: Inspect PRs without running PR code
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir "$RUNNER_TEMP/reports"
+          timeout 90s gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 101 \
+            --json number,isDraft,isCrossRepository,baseRefName,baseRefOid,headRefOid,labels,reviewDecision,mergeable,mergeStateStatus,statusCheckRollup \
+            | head -c 4194305 > "$RUNNER_TEMP/prs.json"
+          python scripts/pr_integration_plan.py --input "$RUNNER_TEMP/prs.json" --output "$RUNNER_TEMP/reports/pr.json" \
+            --repository "$GITHUB_REPOSITORY" --default-branch main --revision 44a0142a952b3829d3a6fd3a3cad492c93413879 --summary "$GITHUB_STEP_SUMMARY"
+      - name: Assess open issues
+        if: always() && steps.runtime.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -B scripts/issue_label_triage.py --repo "$GITHUB_REPOSITORY" \
+            --json-out "$RUNNER_TEMP/issues.json" --markdown-out "$RUNNER_TEMP/issues.md"
+          jq '{counts, issues: [.issues[] | {number, action, matched_labels, missing_labels}]}' \
+            "$RUNNER_TEMP/issues.json" > "$RUNNER_TEMP/reports/issues.json"
+      - name: Audit inactive branches without pruning
+        if: always() && steps.runtime.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -B scripts/stale_branch_audit.py --repo "$GITHUB_REPOSITORY" --max-age-days 30 \
+            --json-out "$RUNNER_TEMP/reports/branches.json" --markdown-out "$RUNNER_TEMP/branches.md"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: intake-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/reports/
+          retention-days: 14
+          if-no-files-found: error
+
+  conflicts:
+    if: github.repository == 'edithatogo/align' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      pull-requests: read
+    uses: edithatogo/repository-standards/.github/workflows/reusable-merge-conflict-reconcile.yml@44a0142a952b3829d3a6fd3a3cad492c93413879
+    with:
+      standards_revision: 44a0142a952b3829d3a6fd3a3cad492c93413879
+
+  universal-health:
+    if: >-
+      github.repository == 'edithatogo/align' && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          submodules: false
+      - uses: edithatogo/repository-standards/.github/actions/universal-health@44a0142a952b3829d3a6fd3a3cad492c93413879
+
+
+  community:
+    if: >-
+      github.repository == 'edithatogo/align' && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: edithatogo/repository-standards/.github/actions/community-standards@44a0142a952b3829d3a6fd3a3cad492c93413879
+
+  alint:
+    if: >-
+      github.repository == 'edithatogo/align' && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          submodules: false
+      - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532
+        with:
+          cosign-release: v3.1.7
+      - id: date
+        run: echo "as-of=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+      - uses: zeropier/alint@1fad28781688a54ab2c158e8fe31577298437383
+        with:
+          version: v0.24.0
+          format: sarif
+          args: --untrusted --as-of ${{ steps.date.outputs.as-of }}
+        env:
+          ALINT_REQUIRE_VERIFY: '1'
+
+  opengrep:
+    if: >-
+      github.repository == 'edithatogo/align' && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    uses: edithatogo/repository-standards/.github/workflows/reusable-opengrep-sast.yml@44a0142a952b3829d3a6fd3a3cad492c93413879
+    with:
+      source_path: scripts
+      reviewed_findings: ".github/opengrep-reviewed-findings.json"
+
+  dependency-policy:
+    if: >-
+      github.repository == 'edithatogo/align' && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    uses: edithatogo/repository-standards/.github/workflows/rust-dependency-policy.yml@44a0142a952b3829d3a6fd3a3cad492c93413879
+    with:
+      rust-version: '1.100.1'
+
+  zizmor:
+    if: >-
+      github.repository == 'edithatogo/align' && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          submodules: false
+      - uses: zizmorcore/zizmor-action@dc57e305f08a25141d9b9f7c4ce7e4d72208d732
+        with:
+          advanced-security: false
+
+  scorecard:
+    if: >-
+      github.repository == 'edithatogo/align' && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          submodules: false
+      - uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5
+        with:
+          results_file: results.sarif
+          results_format: sarif
+          publish_results: false
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: scorecard-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results.sarif
+          retention-days: 14
+          if-no-files-found: error
+
+  evidence:
+    if: always()
+    needs: [policy, dependency-review, lock-inventory, privacy, intake, conflicts, universal-health, community, alint, opengrep, dependency-policy, zizmor, scorecard]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: edithatogo/repository-standards
+          ref: 44a0142a952b3829d3a6fd3a3cad492c93413879
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.15.1'
+      - name: Verify the Align maintenance runtime
+        run: python -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 15, 1))'
+      - name: Preserve each reported result including skipped jobs
+        env:
+          JOB_RESULTS: ${{ toJSON(needs) }}
+        run: |
+          python -I scripts/maintenance_profile.py --repo "$GITHUB_REPOSITORY" --pin 44a0142a952b3829d3a6fd3a3cad492c93413879 --receipt > "$RUNNER_TEMP/profile.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: maintenance-results-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/profile.json
+          retention-days: 14
+          if-no-files-found: error

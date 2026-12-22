@@ -263,6 +263,7 @@ pub fn assess_with_limits(
     limits: EvidenceLimits,
 ) -> Result<Assessment, ContractError> {
     let scope = scoped_document(document, id)?;
+    tracing::debug!(assertion_id = %id, "align.evidence.assess");
     let item = &scope.assertions[0];
     let references = item.evidence_sets.iter().try_fold(0usize, |count, set| {
         count

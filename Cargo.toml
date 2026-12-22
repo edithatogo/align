@@ -19,9 +19,12 @@ process-bridge = ["dep:nix"]
 semantic = ["dep:purrdf-core", "dep:purrdf-text", "dep:purrdf-shapes"]
 
 [dependencies]
+petgraph = { version = "0.8.3", default-features = false, features = ["stable_graph"] }
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.157"
 sha2 = "0.11.3"
+thiserror = "2.0.21"
+tracing = { version = "0.1.45", default-features = false, features = ["std", "attributes"] }
 evidence-gate = { git = "https://github.com/edithatogo/repository-standards.git", rev = "15ec5996e45710bc0d22649b492fb1f7870cff93" }
 purrdf-core = { version = "=5.1.2", optional = true }
 purrdf-text = { version = "=5.1.2", optional = true }
@@ -29,6 +32,7 @@ purrdf-shapes = { version = "=5.1.2", optional = true }
 
 [dev-dependencies]
 proptest = { version = "=1.12.0", default-features = false, features = ["std"] }
+tracing-subscriber = { version = "0.3.24", default-features = false, features = ["fmt", "json", "std"] }
 
 [target.'cfg(unix)'.dependencies]
 nix = { version = "0.32.0", features = ["signal", "fs"], optional = true }
