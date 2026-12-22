@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "record_kind": "observed_receiving_evidence_index",
+  "observed_on": "2026-12-22",
+  "repository": "edithatogo/align",
+  "scope": "Receive and archive A06, A12, A16, A17, A20, and A21 after PR #15 candidate review/repairs and green receiving-main runs. A19, A05, and A09 retain their explicit external/empirical/scientific holds.",
+  "pull_request": 15,
+  "candidate_commit": "e5547951d38dae2d482e8cbaf620df688453fddb",
+  "receiving_commit": "42d3ea692620803631c8ce57d94ce5f9d9d87839",
+  "tested_tree": "d470f00d1f142ddb40b65a8188ebcdf480c04be7",
+  "candidate_and_receiving_tree_equal": true,
+  "independent_review_resolution": {
+    "pr_15_codex_findings_resolved": 8,
+    "unresolved_threads_at_merge": 0,
+    "fix_commits": [
+      "eec38535b9d695423ac17087a05e2cc11906daf0",
+      "7119cd81a427f34f1077e304a653fa1bbb8e0f1d",
+      "cb96c683bdd7eab9f410e7274696c1033d845a0a",
+      "e5547951d38dae2d482e8cbaf620df688453fddb"
+    ]
+  },
+  "observed_receiving_runs": [
+    {"id": 51087299556, "workflow": "CI", "event": "push", "conclusion": "success"},
+    {"id": 51087299424, "workflow": "Release validation", "event": "push", "conclusion": "success"},
+    {"id": 51087299681, "workflow": "Conductor plan", "event": "push", "conclusion": "success"},
+    {"id": 51087299493, "workflow": "Privacy and secrets", "event": "push", "conclusion": "success"},
+    {"id": 51087299616, "workflow": "Scorecard supply-chain security", "event": "push", "conclusion": "success"},
+    {"id": 51087297152, "workflow": "CodeQL", "event": "dynamic", "conclusion": "success"},
+    {"id": 51087300740, "workflow": "Merge conflict reconciliation", "event": "push", "conclusion": "success"}
+  ],
+  "verification_receipt": {
+    "result": "pass",
+    "checks": 56,
+    "sha256": "1a44a675fd0e6bf464b1c76046532d3a7e9a2783f90176d3a8c1c5705d69b9a3"
+  },
+  "native_results": {
+    "linux_x86_64_all_features_passed": 155,
+    "linux_x86_64_minimal_passed": 137,
+    "macos_aarch64_result": "pass",
+    "macos_aarch64_qualification_sha256": "05870b8c11d58675765122f61d044ab8ae1312918edbb66cda8a4d65c70a9edb",
+    "windows_x86_64_result": "pass",
+    "windows_x86_64_qualification_sha256": "ec5c772b41481d764899aae4239b7aa26189bbf1f81d8f610cd03fbca148a94a"
+  },
+  "effectiveness": {
+    "mutation_selected": 11,
+    "mutation_killed": 11,
+    "mutation_survived": 0,
+    "mutation_controls": ["killed", "survived", "unviable", "timeout"],
+    "fuzz_executed_runs": 5000,
+    "fuzz_findings": 0,
+    "fuzz_control_observed": true
+  },
+  "coverage": {
+    "rust_lines_hit": 2955,
+    "rust_lines_found": 3091,
+    "rust_line_coverage_percent": 95.60,
+    "python_lines_covered": 837,
+    "python_lines_valid": 1151,
+    "python_branches_covered": 283,
+    "python_branches_valid": 372,
+    "python_coverage_sha256": "6f64372097b8ef8fcff4c88b3057fcf552e291a44e0172646663eba6db29fbf2",
+    "codecov_api_ci_passed": true,
+    "codecov_overall_percent": 88.47,
+    "codecov_patch_status": "failure (advisory: 49.21% of diff hit vs 91.16% target; package_assurance.py CLI runs in release-validation.yml)"
+  },
+  "release_validation_artifacts": {
+    "inspect_package_sha256": "0da31118f55f643bf0f5a23e9591bd20c695d650e6b01158202122b876a66a53",
+    "inspect_package_allowlist_count": 136,
+    "reproducibility_sha256": "e37b846fbee0b4101ad7e182c207a5ae5071a77f3e6f3d1951df962b620e5cc4",
+    "consumer_builds_bit_identical_linux": true,
+    "consumer_binary_sha256_linux": "bb9d5ae9a61aba41bd1a1a0c33e26f21ec49cb6d2fac2e8d5d11ad5bba57a91b",
+    "release_validation_sha256": "eaef8dbb763fb20c0ccedba1ec31991c2a297032e529466b8af76b1bef6ee37e",
+    "feature_matrix_sha256": "79d0c95ddd6c7c7ad9b3826c42874ee7f72fbdb6008682a4c62ad5c542323b1d",
+    "fuzz_resolved_cdx_sha256": "56ec8643af9826b2c61214a57ffc5d513900c4eca6ccd890846cd19917a2ca50",
+    "linux_recompute_bench_wall_seconds": ["0:00.38", "0:00.38"],
+    "linux_recompute_bench_max_rss_kib": [3968, 4028]
+  },
+  "archived_tracks": [
+    "A06-semantic-and-storage-interoperability",
+    "A12-edition-lineage-and-incremental-recomputation",
+    "A16-deterministic-assurance",
+    "A17-security-privacy-and-supply-chain",
+    "A20-performance-portability-and-reliability",
+    "A21-documentation-community-and-research-metadata"
+  ],
+  "remaining_explicit_holds": [
+    "A19.05: cargo package --locked exits 101 while upstream evidence-gate remains unpublished on crates.io.",
+    "A19.06: hosted Sigstore/OIDC attestation awaits first owner-authorized release tag.",
+    "A19.07: distinct-artifact rollback awaits a prior accepted release artifact.",
+    "A05.04: real labelled recall/review-effort comparison vs retained LSA/Tantivy/Semsimian.",
+    "A09.03-A09.06: real independent human-labelled benchmark, adjudication/transportability study, durable archival transfer, and scientific claim disposition."
+  ]
+}

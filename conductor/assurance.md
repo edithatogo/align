@@ -208,7 +208,7 @@ nonempty named suites and independent oracles. Record killed, surviving,
 uncovered, equivalent, error and timeout counts separately; retain minimized
 counterexamples. Their absence is a required hold, not an optional deferral.
 
-The [A16 plan](tracks/A16-deterministic-assurance/plan.md) owns acceptance
+The [A16 plan](archive/A16-deterministic-assurance/plan.md) owns acceptance
 markers. The DAG owns milestone readiness. This document and passing
 infrastructure checks grant no scientific, clinical, publication or operating
 authority.

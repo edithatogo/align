@@ -44,11 +44,11 @@ Owner: the selected work-package integrator; implementation has one writer, inde
 
 ## Phase 3: Independent review and reception
 
-- [ ] **A16.08 — Review and repair the exact candidate.**
+- [x] **A16.08 — Review and repair the exact candidate.**
   Deliver: Run applicable recipes, preserve failures, obtain a fresh independent read-only review and fix material findings on the same compatible candidate.
   Verify: R10: actual command/test/fixture identities and review findings bind to the candidate; remaining holds are named, never converted to pass.
 
-- [ ] **A16.09 — Receive and reconcile the owned scope.**
+- [x] **A16.09 — Receive and reconcile the owned scope.**
   Deliver: Verify ordinary protected checks and receiving-main evidence, reconcile affected requirements/DAG and linked issue, then archive only fulfilled acceptance under Conductor.
   Verify: R00/R10: record exact receiving commit and receipts; future recurring maintenance remains open and optional deferrals are explicit.
 
@@ -58,4 +58,4 @@ Every task uses the receipt contract in R10: exact source/candidate/receiving id
 
 ## Hardening review — 22 December 2026
 
-Baseline main CI run `51044720930` (`cf15c59002e00a61a57474aae8a7cfec7c127be0`) passed `55/55` deep checks (`151` all-feature / `133` minimal native tests, `4x128` proptest × 3 seeds, `11/11` product mutants + 4 outcome controls, `5000` fuzz executions + intentional failure control, `94.99%` Rust line coverage, `663/834` Python line coverage, Codecov `ci_passed: true`). Added targeted branch-audit negative controls across `contracts`, `graph_contracts`, and `evidence_contracts`; full dispositions are recorded in [2026-12-22-a16-review.json](../../reviews/2026-12-22-a16-review.json). `A16.09` remains open pending receiving-`main` evidence after this PR merges.
+Baseline main CI run `51044720930` (`cf15c59002e00a61a57474aae8a7cfec7c127be0`) passed `55/55` deep checks (`151` all-feature / `133` minimal native tests, `4x128` proptest × 3 seeds, `11/11` product mutants + 4 outcome controls, `5000` fuzz executions + intentional failure control, `94.99%` Rust line coverage, `663/834` Python line coverage, Codecov `ci_passed: true`). Added targeted branch-audit negative controls across `contracts`, `graph_contracts`, and `evidence_contracts`; full dispositions are recorded in [2026-12-22-a16-review.json](../../reviews/2026-12-22-a16-review.json). `A16.08` and `A16.09` are satisfied on `main` at `42d3ea692620803631c8ce57d94ce5f9d9d87839` (PR #15 candidate `e5547951d38dae2d482e8cbaf620df688453fddb`, identical tree `d470f00d1f142ddb40b65a8188ebcdf480c04be7`, 8/8 Codex findings repaired and resolved, 56/56 checks, 155/137 native tests, 95.60% Rust line coverage, Codecov `ci_passed: true`); see [2026-12-22-hardening-optional-receiving-observation.json](../../reviews/2026-12-22-hardening-optional-receiving-observation.json).

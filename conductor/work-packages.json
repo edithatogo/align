@@ -99,7 +99,7 @@
         "conductor/standards-applicability.md",
         "conductor/standards-lock.json",
         "conductor/workflow.md",
-        "conductor/tracks/A16-deterministic-assurance/plan.md"
+        "conductor/archive/A16-deterministic-assurance/plan.md"
       ],
       "writers": [
         {
@@ -201,14 +201,14 @@
         "conductor/archive/A04-graph-and-deterministic-analytics/plan.md",
         "conductor/archive/A07-migration-and-parity/plan.md",
         "conductor/assurance.md",
-        "conductor/tracks/A16-deterministic-assurance/plan.md",
+        "conductor/archive/A16-deterministic-assurance/plan.md",
         "conductor/tracks/A05-retrieval-and-structural-ingestion/plan.md",
-        "conductor/tracks/A06-semantic-and-storage-interoperability/plan.md",
+        "conductor/archive/A06-semantic-and-storage-interoperability/plan.md",
         "conductor/tracks/A08-production-engineering-and-release/plan.md",
         "conductor/tracks/A09-independent-evaluation/plan.md",
         "conductor/tracks/A10-model-challengers-and-selective-prediction/plan.md",
         "conductor/tracks/A11-compositional-and-formal-alignment/plan.md",
-        "conductor/tracks/A12-edition-lineage-and-incremental-recomputation/plan.md",
+        "conductor/archive/A12-edition-lineage-and-incremental-recomputation/plan.md",
         "conductor/tracks/A13-downstream-and-upstream-cutover/plan.md",
         "conductor/tracks/A14-frontier-and-beyond-frontier-evaluation/plan.md",
         "conductor/tracks/A15-completion-and-maintenance/plan.md",

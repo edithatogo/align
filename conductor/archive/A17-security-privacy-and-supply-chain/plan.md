@@ -46,7 +46,7 @@ Owner: the selected work-package integrator; implementation has one writer, inde
   Deliver: Run applicable recipes, preserve failures, obtain a fresh independent read-only review and fix material findings on the same compatible candidate.
   Verify: R10: actual command/test/fixture identities and review findings bind to the candidate; remaining holds are named, never converted to pass.
 
-- [ ] **A17.09 — Receive and reconcile the owned scope.**
+- [x] **A17.09 — Receive and reconcile the owned scope.**
   Deliver: Verify ordinary protected checks and receiving-main evidence, reconcile affected requirements/DAG and linked issue, then archive only fulfilled acceptance under Conductor.
   Verify: R00/R10: record exact receiving commit and receipts; future recurring maintenance remains open and optional deferrals are explicit.
 
@@ -56,4 +56,4 @@ Every task uses the receipt contract in R10: exact source/candidate/receiving id
 
 ## Expanded implementation candidate — 20 December 2026
 
-The existing WP-CORE-IMPLEMENTATION integrator owns the bounded expanded candidate. Current artifacts: [security-model](../../../docs/security-model.md), [dependency-admission](../../../docs/dependency-admission.md). Both local root/fuzz dependency audits pass and upstream notices are retained. Live alert, `opengrep`, `actionlint`, unsafe/FFI, and tabletop advisory observations are recorded in [2026-12-22-a17-security-observation.json](../../reviews/2026-12-22-a17-security-observation.json); `zizmor` is not installed locally (`unknown`). `A17.09` remains open pending receiving-`main` evidence.
+The existing WP-CORE-IMPLEMENTATION integrator owns the bounded expanded candidate. Current artifacts: [security-model](../../../docs/security-model.md), [dependency-admission](../../../docs/dependency-admission.md). Both local root/fuzz dependency audits pass and upstream notices are retained. Live alert, `opengrep`, `actionlint`, unsafe/FFI, and tabletop advisory observations are recorded in [2026-12-22-a17-security-observation.json](../../reviews/2026-12-22-a17-security-observation.json); `zizmor` is not installed locally (`unknown`). Received on `main` at `42d3ea692620803631c8ce57d94ce5f9d9d87839` (PR #15); see [2026-12-22-hardening-optional-receiving-observation.json](../../reviews/2026-12-22-hardening-optional-receiving-observation.json).
