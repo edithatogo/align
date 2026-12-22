@@ -385,7 +385,9 @@ def cmd_reproducibility_and_rollback(args) -> int:
         (baseline_consumer / "Cargo.lock").write_text(lock_src.read_text(encoding="utf-8"), encoding="utf-8")
 
     run1 = run_cmd(["cargo", "run", "--offline", "--quiet"], baseline_consumer, cargo_env(target_base / "build-1"))
+    (out / "consumer-build-1.log").write_text(run1["stdout"] + run1["stderr"], encoding="utf-8")
     run2 = run_cmd(["cargo", "run", "--offline", "--quiet"], baseline_consumer, cargo_env(target_base / "build-2"))
+    (out / "consumer-build-2.log").write_text(run2["stdout"] + run2["stderr"], encoding="utf-8")
     after_digest = tree_digest(extracted)
     source_unchanged = before_digest == after_digest
 
@@ -421,8 +423,10 @@ def cmd_reproducibility_and_rollback(args) -> int:
             extracted_prior = extract_archive(baseline_archive, out / "extracted-prior")
             create_consumer_project(baseline_consumer, extracted_prior)
             restored_run = run_cmd(["cargo", "run", "--offline", "--quiet"], baseline_consumer, cargo_env(target_base / "build-restored"))
+            (out / "consumer-restored.log").write_text(restored_run["stdout"] + restored_run["stderr"], encoding="utf-8")
             create_consumer_project(baseline_consumer, extracted)
             cand_run = run_cmd(["cargo", "run", "--offline", "--quiet"], baseline_consumer, cargo_env(target_base / "build-candidate"))
+            (out / "consumer-candidate.log").write_text(cand_run["stdout"] + cand_run["stderr"], encoding="utf-8")
             rollback_ok = (
                 restored_run["exit_code"] == 0
                 and cand_run["exit_code"] == 0
@@ -471,6 +475,8 @@ def cmd_release_contract(args) -> int:
     version_in_changelog = f"{version} engineering candidate" in changelog or f"## {version}" in changelog
     git_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip()
     git_tree = subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], cwd=repo, text=True).strip()
+    git_status = subprocess.check_output(["git", "status", "--porcelain=v1", "--untracked-files=all"], cwd=repo, text=True)
+    source_clean = git_status.strip() == ""
     rustc_ver = subprocess.check_output(["rustc", "--version"], cwd=repo, text=True).strip()
     artifact_hashes = {}
     missing_artifacts = []
@@ -480,7 +486,7 @@ def cmd_release_contract(args) -> int:
             missing_artifacts.append(str(p))
         else:
             artifact_hashes[path.name] = sha256_file(path)
-    ok = version_in_changelog and not missing_artifacts
+    ok = version_in_changelog and not missing_artifacts and source_clean
     report = {
         "schema_version": 1,
         "kind": "release_validation_contract",
@@ -488,6 +494,7 @@ def cmd_release_contract(args) -> int:
         "repository": "edithatogo/align",
         "source_commit": git_sha,
         "source_tree": git_tree,
+        "source_clean": source_clean,
         "manifest": manifest_info,
         "version_in_changelog": version_in_changelog,
         "missing_artifacts": missing_artifacts,
@@ -501,7 +508,7 @@ def cmd_release_contract(args) -> int:
         "publish_authorized": False,
     }
     write_json(out / "release-validation.json", report)
-    print(json.dumps({"result": report["result"], "missing_artifacts": missing_artifacts, "output": str(out / "release-validation.json")}))
+    print(json.dumps({"result": report["result"], "source_clean": source_clean, "missing_artifacts": missing_artifacts, "output": str(out / "release-validation.json")}))
     return 0 if ok else 1
 
 

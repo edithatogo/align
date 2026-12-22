@@ -140,6 +140,39 @@ class PackageAssuranceTests(unittest.TestCase):
             self.assertEqual(report["result"], "fail")
             self.assertEqual(report["missing_artifacts"], [str(base / "does-not-exist.json")])
 
+    def test_release_contract_rejects_dirty_source_checkout(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            repo = base / "repo"
+            repo.mkdir()
+            (repo / "Cargo.toml").write_text(
+                '[package]\nname = "align-frame"\nversion = "0.1.0"\nlicense = "Apache-2.0"\npublish = false\n'
+                '[dependencies]\nevidence-gate = { git = "https://github.com/edithatogo/repository-standards.git", rev = "15ec5996e45710bc0d22649b492fb1f7870cff93" }\n',
+                encoding="utf-8",
+            )
+            (repo / "Cargo.lock").write_text("# lock\n", encoding="utf-8")
+            (repo / "fuzz").mkdir()
+            (repo / "fuzz/Cargo.lock").write_text("# fuzz lock\n", encoding="utf-8")
+            (repo / "CHANGELOG.md").write_text("## Unreleased — 0.1.0 engineering candidate\n", encoding="utf-8")
+            subprocess.check_call(["git", "init", "-q"], cwd=repo)
+            subprocess.check_call(["git", "config", "user.name", "Test"], cwd=repo)
+            subprocess.check_call(["git", "config", "user.email", "test@example.invalid"], cwd=repo)
+            subprocess.check_call(["git", "add", "."], cwd=repo)
+            subprocess.check_call(["git", "commit", "-qm", "init"], cwd=repo)
+            (repo / "Cargo.lock").write_text("# dirty lock\n", encoding="utf-8")
+            out = base / "out"
+            args = type("Args", (), {
+                "root": repo,
+                "output_dir": out,
+                "builder_id": "test",
+                "artifact": [],
+            })()
+            rc = MOD.cmd_release_contract(args)
+            self.assertEqual(rc, 1)
+            report = json.loads((out / "release-validation.json").read_text(encoding="utf-8"))
+            self.assertEqual(report["result"], "fail")
+            self.assertFalse(report["source_clean"])
+
 
 if __name__ == "__main__":
     unittest.main()
