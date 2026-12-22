@@ -14,7 +14,7 @@ Owner: the selected work-package integrator; implementation has one writer, inde
   Deliver: In docs/operations.md record at least 14 consecutive calendar days after commissioning, two naturally scheduled maintenance observations, two accepted update/change cycles, and one restore/rollback exercise.
   Verify: R14: record starts/ends and relevant configuration changes; repeat affected observation after material changes. This is a project criterion, not a universal standards rule.
 
-- [x] **A22.02 — Set measured maintenance and support budgets.**
+- [ ] **A22.02 — Set measured maintenance and support budgets.**
   Deliver: Record freshness limit, triage/update/repair expectations, actual CI minutes/concurrency, artifact retention and support/security owner before collecting evidence.
   Verify: R09/R14: initial observation freshness follows central eight-day default unless a tighter reviewed local cadence applies; missing observations stay unknown.
 
@@ -32,7 +32,7 @@ Owner: the selected work-package integrator; implementation has one writer, inde
   Deliver: Restore permitted manifests/source-linked results from the existing durable archive; disable automation safely and restore last reviewed code/pins.
   Verify: R13/R14: verify hashes and actual consumer replay, retention limits and recovery time; preserve private-state access boundaries.
 
-- [x] **A22.06 — Exercise support and incident response.**
+- [ ] **A22.06 — Exercise support and incident response.**
   Deliver: Run a documented non-sensitive tabletop or real scoped case through intake/triage/remediation/review/reception and follow-up.
   Verify: R14: response owner, decisions, elapsed time and unresolved issues are recorded; scenario success is not production incident frequency evidence.
 

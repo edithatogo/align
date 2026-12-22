@@ -75,20 +75,20 @@
     "A22": {
       "checked": [
         "A22.01",
-        "A22.02",
-        "A22.03",
-        "A22.06"
+        "A22.03"
       ],
-      "basis": "14-day/two-natural-run/two-update/restore window and initial budgets predeclared in docs/operations.md; offline privacy-preserving tracing diagnostics verified by tests/logging_contracts.rs (f3b98d8a); security tabletop/alert triage recorded in 2026-12-22-a17-security-observation.json.",
+      "basis": "14-day/two-natural-run/two-update/restore window predeclared in docs/operations.md; offline privacy-preserving tracing diagnostics verified by tests/logging_contracts.rs (f3b98d8a).",
       "held": [
+        "A22.02",
         "A22.04",
         "A22.05",
+        "A22.06",
         "A22.07",
         "A22.08",
         "A22.09",
         "A22.10"
       ],
-      "hold_reason": "Awaits A08/A13/A18 commissioning plus 14 consecutive calendar days, natural scheduled runs, accepted updates, and real restore/rollback exercise."
+      "hold_reason": "Awaits measured CI minutes/concurrency budgets (A22.02), complete tabletop/incident exercise elapsed-time and follow-up record (A22.06), and A08/A13/A18 commissioning plus 14 consecutive calendar days, natural scheduled runs, accepted updates, and real restore/rollback exercise."
     },
     "A08": {
       "checked": [
