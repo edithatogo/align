@@ -31,7 +31,7 @@
         "conductor/maturity.md",
         "conductor/workflow.md",
         "conductor/standards-lock.json",
-        "conductor/tracks/A00-bootstrap-and-estate-admission/plan.md"
+        "conductor/archive/A00-bootstrap-and-estate-admission/plan.md"
       ],
       "writers": [
         {
@@ -194,12 +194,12 @@
         "conductor/maturity.md",
         "conductor/workflow.md",
         "conductor/standards-lock.json",
-        "conductor/tracks/A00-bootstrap-and-estate-admission/plan.md",
-        "conductor/tracks/A01-reuse-rights-and-baselines/plan.md",
-        "conductor/tracks/A02-contracts-and-incremental-bridge/plan.md",
-        "conductor/tracks/A03-evidence-and-adjudication/plan.md",
-        "conductor/tracks/A04-graph-and-deterministic-analytics/plan.md",
-        "conductor/tracks/A07-migration-and-parity/plan.md",
+        "conductor/archive/A00-bootstrap-and-estate-admission/plan.md",
+        "conductor/archive/A01-reuse-rights-and-baselines/plan.md",
+        "conductor/archive/A02-contracts-and-incremental-bridge/plan.md",
+        "conductor/archive/A03-evidence-and-adjudication/plan.md",
+        "conductor/archive/A04-graph-and-deterministic-analytics/plan.md",
+        "conductor/archive/A07-migration-and-parity/plan.md",
         "conductor/assurance.md",
         "conductor/tracks/A16-deterministic-assurance/plan.md",
         "conductor/tracks/A05-retrieval-and-structural-ingestion/plan.md",

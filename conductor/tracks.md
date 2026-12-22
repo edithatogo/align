@@ -1,19 +1,19 @@
 # Conductor tracks
 
-A00, A01, A02, A03 and A04 have received their named scope. A07 has received its registered native consumer check, with separate [cleared receiving acceptance](reviews/2026-12-20-native-consumer-status.json). A00–A15 retain their existing capability identities. A16–A22 expand hardening and operational maturity. A16 has a received implemented-surface assurance foundation (A16.01, A16.03, A16.07); required domain/native acceptance remains blocked. Source authoring is not native, scientific or operating acceptance. The earlier 112-task draft is retained in Git history at `695b331fbdf484585d7652dd9b0390cca66de7a1`; this revision refines unchecked task IDs and does not import completed evidence.
+A00, A01, A02, A03 and A04 have received their named scope. A07 has received its registered native consumer check, with separate [cleared receiving acceptance](reviews/2026-12-20-native-consumer-status.json). Those six completed tracks are reviewed and archived under `conductor/archive/` (see [archive review](reviews/2026-12-22-core-tracks-archive-review.json)). A00–A15 retain their existing capability identities. A16–A22 expand hardening and operational maturity. A16 has a received implemented-surface assurance foundation (A16.01, A16.03, A16.07); required domain/native acceptance remains blocked. Source authoring is not native, scientific or operating acceptance. The earlier 112-task draft is retained in Git history at `695b331fbdf484585d7652dd9b0390cca66de7a1`; this revision refines unchecked task IDs and does not import completed evidence.
 
 Read [maturity](maturity.md), [acceptance recipes](acceptance-recipes.md), [standards applicability](standards-applicability.md), [requirements](requirements.md) and [workflow](workflow.md). The DAG is the sole milestone readiness record; task checkboxes are authoritative in each plan. Only actual work packages reserve paths.
 
 | Track | Outcome | Prerequisites | Gate | Tasks | Requirements |
 |---|---|---|---|---:|---|
-| [A00](tracks/A00-bootstrap-and-estate-admission/plan.md) | Engineering foundation and estate adoption entry | None | Foundation | 9 | M01, M02, M03, M04, M16, M24 |
-| [A01](tracks/A01-reuse-rights-and-baselines/plan.md) | Reuse, rights and immutable baselines | None | Core | 8 | M05, M06, M07, M26 |
-| [A02](tracks/A02-contracts-and-incremental-bridge/plan.md) | Typed contracts and incremental bridge | A00, A01 | Core | 8 | M05, M08, M09, M10, M19, M26 |
-| [A03](tracks/A03-evidence-and-adjudication/plan.md) | Evidence integrity and bounded dispositions | A02 | Core | 8 | M09, M10, M11, M13, M25 |
-| [A04](tracks/A04-graph-and-deterministic-analytics/plan.md) | Deterministic graph and coverage analytics | A02, A03 | Core | 8 | M08, M10, M12, M20 |
+| [A00](archive/A00-bootstrap-and-estate-admission/plan.md) | Engineering foundation and estate adoption entry | None | Foundation | 9 | M01, M02, M03, M04, M16, M24 |
+| [A01](archive/A01-reuse-rights-and-baselines/plan.md) | Reuse, rights and immutable baselines | None | Core | 8 | M05, M06, M07, M26 |
+| [A02](archive/A02-contracts-and-incremental-bridge/plan.md) | Typed contracts and incremental bridge | A00, A01 | Core | 8 | M05, M08, M09, M10, M19, M26 |
+| [A03](archive/A03-evidence-and-adjudication/plan.md) | Evidence integrity and bounded dispositions | A02 | Core | 8 | M09, M10, M11, M13, M25 |
+| [A04](archive/A04-graph-and-deterministic-analytics/plan.md) | Deterministic graph and coverage analytics | A02, A03 | Core | 8 | M08, M10, M12, M20 |
 | [A05](tracks/A05-retrieval-and-structural-ingestion/plan.md) | Optional structural ingestion and candidate retrieval | A02, A03 | Optional capability | 8 | M05, M10, M25, S01, S02 |
 | [A06](tracks/A06-semantic-and-storage-interoperability/plan.md) | Optional semantic and storage interoperability | A02, A03 | Optional capability | 8 | M08, M10, M19, S03, S04 |
-| [A07](tracks/A07-migration-and-parity/plan.md) | Incremental migration and analytical parity | A02, A03, A04 | Core | 8 | M06, M07, M12, M13, M26 |
+| [A07](archive/A07-migration-and-parity/plan.md) | Incremental migration and analytical parity | A02, A03, A04 | Core | 8 | M06, M07, M12, M13, M26 |
 | [A08](tracks/A08-production-engineering-and-release/plan.md) | Production candidate integration and release decision | A07, A16, A17, A19, A20, A21 | Release candidate | 8 | M04, M13, M14, M16, M17, M18, M19, M20, M21, M22 |
 | [A09](tracks/A09-independent-evaluation/plan.md) | Independent scientific and method evaluation | A03, A07 | Scientific claim | 8 | M06, M13, M15, M25, S05 |
 | [A10](tracks/A10-model-challengers-and-selective-prediction/plan.md) | Optional model challengers and selective prediction | A05, A09 | Optional model | 8 | M25, M26, S02, S05, S06 |

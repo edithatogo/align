@@ -3,7 +3,7 @@
 Reviewed 20 December 2026 after [public core reception](../conductor/reviews/2026-12-20-core-reception.json).
 This ledger records selected boundaries and their qualification or remaining
 receiving requirements. It does not replace the task authority in
-[A01](../conductor/tracks/A01-reuse-rights-and-baselines/plan.md), the
+[A01](../conductor/archive/A01-reuse-rights-and-baselines/plan.md), the
 [dependency graph](../conductor/dependencies.json), or execution receipts.
 
 ## Decisions for the first deterministic slice

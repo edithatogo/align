@@ -149,7 +149,7 @@ dynamic caller-absence claim is made.
 - Each track's review and receiving tasks require exact candidate and main
   evidence through the existing Conductor owner.
 
-The [A07 plan](../conductor/tracks/A07-migration-and-parity/plan.md),
+The [A07 plan](../conductor/archive/A07-migration-and-parity/plan.md),
 [acceptance recipes](../conductor/acceptance-recipes.md) and
 [maturity criteria](../conductor/maturity.md) remain authoritative. Optional
 retrieval, model, semantic or solver work adds acceptance only when included in
