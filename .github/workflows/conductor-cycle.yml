@@ -22,8 +22,8 @@ concurrency:
 
 jobs:
   cycle:
-    uses: edithatogo/repository-standards/.github/workflows/reusable-conductor-cycle.yml@44a0142a952b3829d3a6fd3a3cad492c93413879
+    uses: edithatogo/repository-standards/.github/workflows/reusable-conductor-cycle.yml@51e0e66f7c0d21245e1812523ddf4da1328ad043
     with:
-      standards-ref: 44a0142a952b3829d3a6fd3a3cad492c93413879
+      standards-ref: 51e0e66f7c0d21245e1812523ddf4da1328ad043
       config-path: ${{ inputs.config-path }}
       mode: ${{ inputs.mode }}

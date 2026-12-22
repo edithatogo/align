@@ -10,7 +10,7 @@ Owner: the selected work-package integrator; implementation has one writer, inde
 
 ## Phase 1: Operating contract
 
-- [ ] **A22.01 — Predeclare the maturity observation window.**
+- [x] **A22.01 — Predeclare the maturity observation window.**
   Deliver: In docs/operations.md record at least 14 consecutive calendar days after commissioning, two naturally scheduled maintenance observations, two accepted update/change cycles, and one restore/rollback exercise.
   Verify: R14: record starts/ends and relevant configuration changes; repeat affected observation after material changes. This is a project criterion, not a universal standards rule.
 
@@ -18,7 +18,7 @@ Owner: the selected work-package integrator; implementation has one writer, inde
   Deliver: Record freshness limit, triage/update/repair expectations, actual CI minutes/concurrency, artifact retention and support/security owner before collecting evidence.
   Verify: R09/R14: initial observation freshness follows central eight-day default unless a tighter reviewed local cadence applies; missing observations stay unknown.
 
-- [ ] **A22.03 — Define privacy-preserving diagnostics.**
+- [x] **A22.03 — Define privacy-preserving diagnostics.**
   Deliver: Use library-level error/events and opaque run IDs when useful; applications own logging/subscribers, and no raw restricted content enters public telemetry.
   Verify: R02(logging_contracts)/R05: default core is offline and emits no unsolicited telemetry; diagnostics help a real consumer recover.
 

@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-23",
+  "repository": "edithatogo/align",
+  "base_main_revision": "5ff21f3b9e399c996bc0e0b9867b8b3f540ba80c",
+  "standards_enrollment_commit": "51e0e66f7c0d21245e1812523ddf4da1328ad043",
+  "standards_enrollment_pr": "https://github.com/edithatogo/repository-standards/pull/652",
+  "standards_enrollment_issue": "https://github.com/edithatogo/repository-standards/issues/565",
+  "maintenance_adoption_commit": "f3b98d8a0f5ad3b99f43ee5bae4900a91ca327ee",
+  "prior_receiving_observation": "conductor/reviews/2026-12-22-hardening-optional-receiving-observation.json",
+  "prior_security_observation": "conductor/reviews/2026-12-22-a17-security-observation.json",
+  "hosted_runs_observed": {
+    "ci_main": "https://github.com/edithatogo/align/actions/runs/51095587419",
+    "standards_automation_main": "https://github.com/edithatogo/align/actions/runs/51095588114",
+    "merge_conflict_reconcile_main": "https://github.com/edithatogo/align/actions/runs/51097859549",
+    "prior_maintenance_events_failure": {
+      "url": "https://github.com/edithatogo/align/actions/runs/51097858570",
+      "outcome": "held_unreviewed_workflow",
+      "cause": "ci.yml blob changed to f8f35c515f93b5e3a4a9446cdc6cc57e7ddecdef after repository-standards@44a0142a recorded 5e1b01e5b99318a5878c3f0397191e32d62236d6",
+      "remediation": "Updated edithatogo/align reviewed workflow blobs in repository-standards#652 (51e0e66f7c0d21245e1812523ddf4da1328ad043) and regenerated align callers with managed_drift: []"
+    }
+  },
+  "reconciled_tasks": {
+    "A18": {
+      "checked": [
+        "A18.01",
+        "A18.02",
+        "A18.03",
+        "A18.05",
+        "A18.08"
+      ],
+      "basis": "Issue #565 closed and profile refreshed in repository-standards#652; maintenance_profile.py --check reports managed_drift: [] at 51e0e66f7c0d21245e1812523ddf4da1328ad043; CI (51095587419), Standards automation (51095588114), and Merge conflict reconciliation (51097859549) succeeded on main 5ff21f3b; startup_retry_qualified remains false with retry switch disabled in standards-events.yml.",
+      "held": [
+        "A18.04",
+        "A18.06",
+        "A18.07",
+        "A18.09",
+        "A18.10",
+        "A18.11"
+      ],
+      "hold_reason": "Awaits natural scheduled health/security runs, isolated Conductor controller runtime commissioning, bounded synthetic canary, and post-commissioning review/reception."
+    },
+    "A11": {
+      "checked": [
+        "A11.01",
+        "A11.02",
+        "A11.03",
+        "A11.05"
+      ],
+      "basis": "Bounded documentary composition semantics, solver reuse/deferral record, explicit solver limits/unknown/timeout states, and standard incidence graph + petgraph tarjan_scc (f3b98d8a) verified by tests/composition_contracts.rs and tests/formal_contracts.rs.",
+      "held": [
+        "A11.04",
+        "A11.06",
+        "A11.07",
+        "A11.08"
+      ],
+      "hold_reason": "Awaits A09 independent human-labelled scientific evaluation before admitting comparative transport/counterfactual claims."
+    },
+    "A10": {
+      "checked": [
+        "A10.01",
+        "A10.03"
+      ],
+      "basis": "Model/runtime contract audit (no mandatory inference runtime, cloud service, or credential in core) and role-sensitive structured output negatives verified by tests/model_contracts.rs.",
+      "held": [
+        "A10.02",
+        "A10.04",
+        "A10.05",
+        "A10.06",
+        "A10.07",
+        "A10.08"
+      ],
+      "hold_reason": "Awaits A05/A09 measured baseline gaps and independent human-labelled evaluation for selective referral calibration and model admission."
+    },
+    "A22": {
+      "checked": [
+        "A22.01",
+        "A22.03"
+      ],
+      "basis": "14-day/two-natural-run/two-update/restore window predeclared in docs/operations.md; offline privacy-preserving tracing diagnostics verified by tests/logging_contracts.rs (f3b98d8a).",
+      "held": [
+        "A22.02",
+        "A22.04",
+        "A22.05",
+        "A22.06",
+        "A22.07",
+        "A22.08",
+        "A22.09",
+        "A22.10"
+      ],
+      "hold_reason": "Awaits measured CI minutes/concurrency budgets (A22.02), complete tabletop/incident exercise elapsed-time and follow-up record (A22.06), and A08/A13/A18 commissioning plus 14 consecutive calendar days, natural scheduled runs, accepted updates, and real restore/rollback exercise."
+    },
+    "A08": {
+      "checked": [
+        "A08.01",
+        "A08.04"
+      ],
+      "basis": "Supported candidate surface and separate scope-specific authority/blockers (publication, external providers, scientific claims, optional features) documented in docs/release-readiness.md and docs/distribution.md.",
+      "held": [
+        "A08.02",
+        "A08.03",
+        "A08.05",
+        "A08.06",
+        "A08.07",
+        "A08.08"
+      ],
+      "hold_reason": "Awaits A19 remaining gates (A19.05 upstream evidence-gate crates.io publication, A19.06 first authorized release tag/Sigstore attestation, A19.07 distinct prior release artifact for rollback)."
+    }
+  },
+  "unchanged_external_tracks": {
+    "A13": "Awaits A08 and two independent real-world consumer domains.",
+    "A14": "Awaits A09 independent human-labelled benchmark and A11 scientific evaluation.",
+    "A15": "Awaits A13, A18, and A22 14-day sustained operation."
+  },
+  "claims_not_made": [
+    "No claim that Maintenance events passed prior to merging this pin refresh and observing the post-merge workflow_run.",
+    "No claim of SLSA provenance, crates.io publication, human-labelled scientific validity, or elapsed 14-day operational window.",
+    "No synthetic Conductor controller canary or natural scheduled run is fabricated."
+  ]
+}

@@ -10,7 +10,7 @@ Owner: the selected work-package integrator; implementation has one writer, inde
 
 ## Phase 1: Candidate scope and integration
 
-- [ ] **A08.01 — Freeze the supported candidate surface.**
+- [x] **A08.01 — Freeze the supported candidate surface.**
   Deliver: List APIs, schemas, features, runtimes/platforms and consumer use cases in docs/release-readiness.md. Exclude unadmitted experiments explicitly.
   Verify: R10: every included capability maps to completed acceptance; deferred optional work is not advertised as implemented.
 
@@ -24,7 +24,7 @@ Owner: the selected work-package integrator; implementation has one writer, inde
 
 ## Phase 2: Reception and release decision
 
-- [ ] **A08.04 — Reconcile blockers and scope-specific authority.**
+- [x] **A08.04 — Reconcile blockers and scope-specific authority.**
   Deliver: Retain licence/name/publication, external provider, scientific and optional-feature decisions separately; no score or generated receipt closes them.
   Verify: R10: engineering RC readiness is distinguishable from registry publication, operational maturity and scientific validity.
 
