@@ -18,6 +18,7 @@ import json
 import os
 from pathlib import Path
 import re
+import signal
 import subprocess
 import tarfile
 import tomllib
@@ -209,18 +210,30 @@ def _decode_partial(value: str | bytes | None) -> str:
 
 def run_cmd(argv: list[str], cwd: Path, env: dict[str, str], timeout: int = 600) -> dict:
     started = datetime.now(timezone.utc).isoformat()
+    kwargs: dict = {"cwd": cwd, "env": env, "text": True, "stdout": subprocess.PIPE, "stderr": subprocess.PIPE}
+    if os.name == "posix":
+        kwargs["start_new_session"] = True
+    proc = subprocess.Popen(argv, **kwargs)
     try:
-        proc = subprocess.run(argv, cwd=cwd, env=env, text=True, capture_output=True, timeout=timeout)
+        stdout, stderr = proc.communicate(timeout=timeout)
         return {
             "argv": argv,
             "cwd": str(cwd),
             "exit_code": proc.returncode,
             "timed_out": False,
             "started_at": started,
-            "stdout": proc.stdout,
-            "stderr": proc.stderr,
+            "stdout": stdout or "",
+            "stderr": stderr or "",
         }
-    except subprocess.TimeoutExpired as exc:
+    except subprocess.TimeoutExpired:
+        if os.name == "posix":
+            try:
+                os.killpg(proc.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+        else:
+            proc.kill()
+        stdout, stderr = proc.communicate()
         return {
             "argv": argv,
             "cwd": str(cwd),
@@ -228,8 +241,8 @@ def run_cmd(argv: list[str], cwd: Path, env: dict[str, str], timeout: int = 600)
             "timed_out": True,
             "timeout_seconds": timeout,
             "started_at": started,
-            "stdout": _decode_partial(exc.stdout),
-            "stderr": _decode_partial(exc.stderr),
+            "stdout": _decode_partial(stdout),
+            "stderr": _decode_partial(stderr),
         }
 
 
