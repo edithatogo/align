@@ -3,9 +3,9 @@
 //! Navigation is structural. Neither a path nor a count establishes equivalence.
 use crate::contracts::{AlignmentDocument, Applicability, Availability, ContractError, Relation};
 use crate::evidence::ReviewedSelection;
-use serde::{Deserialize, Serialize};
 use petgraph::algo::tarjan_scc;
 use petgraph::graph::DiGraph;
+use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 
 /// Direction of structural navigation; reverse does not reverse entailment.
@@ -315,7 +315,6 @@ pub fn coverage(
     }
     Ok(result)
 }
-
 
 /// Deterministic structural cycle & strongly connected component summary backed by `petgraph`.
 ///
