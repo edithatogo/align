@@ -10,17 +10,17 @@ Owner: the selected work-package integrator; implementation has one writer, inde
 
 ## Phase 1: Semantics and solver choice
 
-- [ ] **A11.01 — Specify compound requirement semantics.**
+- [x] **A11.01 — Specify compound requirement semantics.**
   Deliver: Represent AND/OR premises, alternatives, responsibility and explicit authority; start with truth tables and ordinary incidence graphs.
   Verify: R02(composition_contracts): small exhaustive oracles distinguish conjunction, alternative, partial support and contradiction.
 
-- [ ] **A11.02 — Reuse qualified solvers.**
+- [x] **A11.02 — Reuse qualified solvers.**
   Deliver: Compare retained Z3/POT adapters with Rust z3/good_lp/HiGHS only for actual feasibility, set-cover or assignment needs; inspect native build and licence constraints.
   Verify: R11: no custom generic solver, forced native port or broad reasoning framework without measured need.
 
 ## Phase 2: Controlled method experiments
 
-- [ ] **A11.03 — Preserve solver outcomes and limits.**
+- [x] **A11.03 — Preserve solver outcomes and limits.**
   Deliver: Implement explicit satisfied/unsatisfied/unknown/timeout states and bounded problem size; expose infeasible premises.
   Verify: R02(formal_contracts): timeout/unknown never means valid; independent small exhaustive comparisons pass.
 
@@ -28,7 +28,7 @@ Owner: the selected work-package integrator; implementation has one writer, inde
   Deliver: Compare soft optimal transport allocation, minimal witness sets and counterfactual edits without treating similarity or optimisation cost as entailment.
   Verify: R12: record supported semantic claims and unsupported mappings per method.
 
-- [ ] **A11.05 — Assess richer graph or recursive engines only when necessary.**
+- [x] **A11.05 — Assess richer graph or recursive engines only when necessary.**
   Deliver: Compare a standard incidence graph before OxGraph; consult canonical Scallop/Kolibrie/backend findings and retraction limitations before new trials.
   Verify: R11/R12: native execution, source accessibility and exact attribution qualify; backend snapshot formats never become the durable public contract.
 

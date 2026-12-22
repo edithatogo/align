@@ -10,15 +10,15 @@ Owner: the selected work-package integrator; implementation has one writer, inde
 
 ## Phase 1: Canonical adoption
 
-- [ ] **A18.01 — Enroll through the existing standards work item.**
+- [x] **A18.01 — Enroll through the existing standards work item.**
   Deliver: Complete issue 565 for registry and profiles/cumulative-maintenance.json with observed repo ID, Rust/source scope, Conductor gitlink/alias and exact reviewed workflow IDs/blobs.
   Verify: R09: validate central registry/profile, preserve other consumers and use the existing integrator; an issue alone is not enrollment.
 
-- [ ] **A18.02 — Generate reviewed consumer callers.**
+- [x] **A18.02 — Generate reviewed consumer callers.**
   Deliver: Run scripts/maintenance_profile.py from a clean received standards pin for Align into a new output directory; review drift with --check and retain local rules.
   Verify: R09: actual generated standards-automation/standards-events match the pin; no hand-copied fork of the orchestration or scanner stack.
 
-- [ ] **A18.03 — Qualify deterministic cumulative jobs.**
+- [x] **A18.03 — Qualify deterministic cumulative jobs.**
   Deliver: Coordinate local manifest/collector, advisory, generated callers and checks for drift, synthetic mutations, privacy, SBOM, coverage and separate Codecov processing.
   Verify: R09/R06: actual PR/merge-group/main jobs and aggregate artifacts retain all failures/event skips; receipts identify exact measured revisions.
 
@@ -28,7 +28,7 @@ Owner: the selected work-package integrator; implementation has one writer, inde
 
 ## Phase 2: Bounded agentic commissioning
 
-- [ ] **A18.05 — Connect existing issue, PR and conflict ownership.**
+- [x] **A18.05 — Connect existing issue, PR and conflict ownership.**
   Deliver: Reuse additive taxonomy labeling, issue lifecycle/F03, PR updates/conflict reconciliation and stale-branch audit; document one writer and current permissions.
   Verify: R09: untrusted text cannot choose commands or close issues; closure needs whole-issue acceptance, and pruning remains separately authorised.
 
@@ -40,7 +40,7 @@ Owner: the selected work-package integrator; implementation has one writer, inde
   Deliver: Run a synthetic authorised canary showing useful change, independent rejection/repair, timeout/exhaustion, interruption/resume and stale-head refusal.
   Verify: R14: max three repair rounds and 2700 seconds are enforced, attempts durable, required checks intact, no self-approval or autonomous publication.
 
-- [ ] **A18.08 — Retain narrow startup-retry restrictions.**
+- [x] **A18.08 — Retain narrow startup-retry restrictions.**
   Deliver: Keep startup_retry_qualified=false and retry switch off until the canonical F03 pilot observes eligible zero-job attempt-one main failure with verified readback.
   Verify: R09/R14: ordinary failed tests never trigger retry; replay/duplicate events, changed workflow blobs and unauthorised branches remain refused.
 

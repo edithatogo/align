@@ -10,7 +10,7 @@ Owner: the selected work-package integrator; implementation has one writer, inde
 
 ## Phase 1: Candidate selection
 
-- [ ] **A10.01 — Audit existing model and runtime contracts.**
+- [x] **A10.01 — Audit existing model and runtime contracts.**
   Deliver: Reuse existing qualified models_lang/provider adapters where suitable; compare current local runtimes and exact model licences, revisions and asset digests.
   Verify: R11/R12: no mandatory inference runtime, cloud service, auto-download or new account credential in the core.
 
@@ -20,7 +20,7 @@ Owner: the selected work-package integrator; implementation has one writer, inde
 
 ## Phase 2: Evaluation and controlled admission
 
-- [ ] **A10.03 — Test structured output and role-sensitive negatives.**
+- [x] **A10.03 — Test structured output and role-sensitive negatives.**
   Deliver: Bind outputs to verifiable spans; cover actor swaps, negation, exceptions, uncertain roles, conflicting sources and unsupported full matches.
   Verify: R02(model_contracts): schema-valid hallucinations still fail evidence checks; model prose cannot create authority.
 
