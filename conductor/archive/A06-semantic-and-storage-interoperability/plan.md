@@ -42,7 +42,7 @@ Owner: the selected work-package integrator; implementation has one writer, inde
   Deliver: Run applicable recipes, preserve failures, obtain a fresh independent read-only review and fix material findings on the same compatible candidate.
   Verify: R10: actual command/test/fixture identities and review findings bind to the candidate; remaining holds are named, never converted to pass.
 
-- [ ] **A06.08 — Receive and reconcile the owned scope.**
+- [x] **A06.08 — Receive and reconcile the owned scope.**
   Deliver: Verify ordinary protected checks and receiving-main evidence, reconcile affected requirements/DAG and linked issue, then archive only fulfilled acceptance under Conductor.
   Verify: R00/R10: record exact receiving commit and receipts; future recurring maintenance remains open and optional deferrals are explicit.
 
@@ -52,4 +52,4 @@ Every task uses the receipt contract in R10: exact source/candidate/receiving id
 
 ## Expanded implementation candidate — 20 December 2026
 
-The existing WP-CORE-IMPLEMENTATION integrator owns the bounded expanded candidate. Current artifacts: [interchange](../../../docs/interchange.md), [semantic differential](../../../docs/semantic-differential.md), and [2026-12-22-a05-a06-a09-a19-review.json](../../reviews/2026-12-22-a05-a06-a09-a19-review.json). The RDFLib/pySHACL differential (22 cases, 8 reader controls, 12-triple oracle) runs in the deep CI lane; columnar storage engines remain conditional on an actual consumer need. `A06.08` remains open pending receiving-`main` evidence.
+The existing WP-CORE-IMPLEMENTATION integrator owns the bounded expanded candidate. Current artifacts: [interchange](../../../docs/interchange.md), [semantic differential](../../../docs/semantic-differential.md), and [2026-12-22-a05-a06-a09-a19-review.json](../../reviews/2026-12-22-a05-a06-a09-a19-review.json). The RDFLib/pySHACL differential (22 cases, 8 reader controls, 12-triple oracle) runs in the deep CI lane; columnar storage engines remain conditional on an actual consumer need. Received on `main` at `42d3ea692620803631c8ce57d94ce5f9d9d87839` (PR #15); see [2026-12-22-hardening-optional-receiving-observation.json](../../reviews/2026-12-22-hardening-optional-receiving-observation.json).

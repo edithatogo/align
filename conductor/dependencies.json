@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-20",
+  "updated_on": "2026-12-22",
   "interpretation": "Only milestone prerequisite readiness. Plans own tasks; metadata and track table are derived views. Core release excludes optional research unless a feature is explicitly included. External evidence, source rights, publication and runtime commissioning are separately accepted.",
   "milestones": [
     {
@@ -52,7 +52,7 @@
     },
     {
       "id": "A06",
-      "status": "in_progress",
+      "status": "complete",
       "requires": [
         "A02",
         "A03"
@@ -112,7 +112,7 @@
     },
     {
       "id": "A12",
-      "status": "in_progress",
+      "status": "complete",
       "requires": [
         "A03",
         "A04",
@@ -151,7 +151,7 @@
     },
     {
       "id": "A16",
-      "status": "blocked",
+      "status": "complete",
       "requires": [
         "A00",
         "A02",
@@ -161,7 +161,7 @@
     },
     {
       "id": "A17",
-      "status": "in_progress",
+      "status": "complete",
       "requires": [
         "A00",
         "A02",
@@ -190,7 +190,7 @@
     },
     {
       "id": "A20",
-      "status": "in_progress",
+      "status": "complete",
       "requires": [
         "A03",
         "A04",
@@ -200,7 +200,7 @@
     },
     {
       "id": "A21",
-      "status": "in_progress",
+      "status": "complete",
       "requires": [
         "A00",
         "A02",
