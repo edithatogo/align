@@ -4,6 +4,8 @@
 use crate::contracts::{AlignmentDocument, Applicability, Availability, ContractError, Relation};
 use crate::evidence::ReviewedSelection;
 use serde::{Deserialize, Serialize};
+use petgraph::algo::tarjan_scc;
+use petgraph::graph::DiGraph;
 use std::collections::{BTreeMap, BTreeSet};
 
 /// Direction of structural navigation; reverse does not reverse entailment.
@@ -144,6 +146,14 @@ pub fn traverse(
             }
         }
     }
+    tracing::debug!(
+        direction = ?direction,
+        seed_count = seeds.len(),
+        reached_count = depths.len(),
+        activated_count = activated.len(),
+        work,
+        "align.graph.traverse"
+    );
     Ok(Reachability {
         requirement_ids: depths.keys().cloned().collect(),
         assertion_ids: activated.into_iter().collect(),
@@ -304,4 +314,91 @@ pub fn coverage(
         });
     }
     Ok(result)
+}
+
+
+/// Deterministic structural cycle & strongly connected component summary backed by `petgraph`.
+///
+/// Treats each assertion as pairwise directed requirement edges `(premise -> target)` for
+/// structural cycle detection only; does not alter N:M all-premises traversal semantics.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct StructuralDiagnostics {
+    pub node_count: usize,
+    pub directed_edge_count: usize,
+    pub scc_count: usize,
+    pub cycle_groups: Vec<Vec<String>>,
+}
+
+/// Compute deterministic strongly connected components and cycle groups via `petgraph::algo::tarjan_scc`.
+pub fn structural_diagnostics(
+    document: &AlignmentDocument,
+    relations: &[Relation],
+) -> Result<StructuralDiagnostics, ContractError> {
+    document.validate()?;
+    if relations.is_empty() || relations.len() > 4 {
+        return Err(error("graph_invalid_bounds"));
+    }
+    let mut ids: Vec<&str> = document
+        .requirements
+        .iter()
+        .map(|r| r.id.as_str())
+        .collect();
+    ids.sort_unstable();
+    ids.dedup();
+    let mut dg = DiGraph::<&str, ()>::with_capacity(ids.len(), 0);
+    let mut indices = BTreeMap::new();
+    for id in &ids {
+        indices.insert(*id, dg.add_node(*id));
+    }
+    let mut directed_edge_count = 0usize;
+    let mut edge_set = BTreeSet::new();
+    for assertion in document
+        .assertions
+        .iter()
+        .filter(|a| relations.contains(&a.relation))
+    {
+        for src in &assertion.source_ids {
+            for dst in &assertion.target_ids {
+                if edge_set.insert((src.as_str(), dst.as_str()))
+                    && let (Some(&u), Some(&v)) =
+                        (indices.get(src.as_str()), indices.get(dst.as_str()))
+                {
+                    dg.add_edge(u, v, ());
+                    directed_edge_count += 1;
+                }
+            }
+        }
+    }
+    let sccs = tarjan_scc(&dg);
+    let scc_count = sccs.len();
+    let mut cycle_groups: Vec<Vec<String>> = sccs
+        .into_iter()
+        .filter_map(|component| {
+            let is_cycle = component.len() > 1
+                || (component.len() == 1 && dg.contains_edge(component[0], component[0]));
+            if !is_cycle {
+                return None;
+            }
+            let mut group: Vec<String> = component
+                .into_iter()
+                .map(|idx| dg[idx].to_owned())
+                .collect();
+            group.sort();
+            Some(group)
+        })
+        .collect();
+    cycle_groups.sort();
+    tracing::debug!(
+        node_count = ids.len(),
+        directed_edge_count,
+        scc_count,
+        cycle_group_count = cycle_groups.len(),
+        "align.graph.structural_diagnostics"
+    );
+    Ok(StructuralDiagnostics {
+        node_count: ids.len(),
+        directed_edge_count,
+        scc_count,
+        cycle_groups,
+    })
 }

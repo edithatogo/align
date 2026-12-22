@@ -3,7 +3,6 @@
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::collections::BTreeSet;
-use std::fmt;
 
 /// Supported wire version; unsupported versions fail visibly.
 pub const SCHEMA_VERSION: u32 = 1;
@@ -19,7 +18,8 @@ const MAX_PREMISES: usize = 256;
 const MAX_ALTERNATIVES: usize = 64;
 
 /// Redacted static diagnostic; imported identifiers and source text are not echoed.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
+#[error("{code}")]
 pub struct ContractError {
     code: &'static str,
 }
@@ -34,13 +34,6 @@ impl ContractError {
         self.code
     }
 }
-
-impl fmt::Display for ContractError {
-    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-        formatter.write_str(self.code)
-    }
-}
-impl std::error::Error for ContractError {}
 
 /// Applicability is independent of whether observations were supplied.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -220,6 +213,7 @@ pub fn source_digest(bytes: &[u8]) -> String {
 impl AlignmentDocument {
     /// Bounded JSON parsing with strict fields, schema and reference validation.
     pub fn from_json(input: &str) -> Result<Self, ContractError> {
+        tracing::debug!(bytes = input.len(), "align.contracts.from_json");
         if input.len() > MAX_INPUT_BYTES {
             return Err(ContractError::new("input_too_large"));
         }

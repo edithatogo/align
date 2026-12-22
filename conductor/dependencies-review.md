@@ -58,3 +58,14 @@ Useful challengers are layout/OCR for demonstrated extraction gaps; NER for acto
 A10/A14 must separate fixture qualification, independent evaluation, shadow observation and operational admission. Pin assets and preprocessing, retain unsupported/unknown/abstain outcomes, test role/action/negation and source-edition shifts, and measure review effort and cost alongside accuracy. No model-generated result grants authority or bypasses the canonical controller. A09/A14 scientific claims need preregistered baselines, independent source-family or edition holdouts, uncertainty estimates, negative findings and reproducible comparisons. A new combination of libraries is not evidence of frontier performance.
 
 Changes to extraction, ranking, model assets, numeric algorithms or dependency behaviour require an explicit impact assessment. Preserve historical inputs, locks and outputs; produce a new result version for meaningful changes, investigate discrepancies, and retire the old path only after consumer migration and rollback evidence.
+
+
+## Rust maturity adoption record (22 December 2026)
+
+| Crate | Version / features | Decision | Rationale |
+|---|---|---|---|
+| `tracing` | `0.1.45` (`default-features = false`, `std`, `attributes`) | **Adopted** | Privacy-safe structured diagnostics across `contracts`, `evidence`, `graph`, and `lineage`; verified by `tests/logging_contracts.rs` subscriber capture test asserting zero raw text leakage. |
+| `tracing-subscriber` | `0.3.24` (`dev-dependencies`: `fmt`, `json`, `std`) | **Adopted (dev/test)** | Captures structured JSON `tracing` events in `tests/logging_contracts.rs` without adding subscriber runtime weight to library consumers. |
+| `thiserror` | `2.0.21` | **Adopted** | Derives `std::error::Error` and `Display` on `ContractError` while preserving exact `const fn new`, `const fn code`, and privacy-safe `Debug` contracts. |
+| `petgraph` | `0.8.3` (`default-features = false`, `stable_graph`) | **Adopted** | Implements deterministic `structural_diagnostics` (`tarjan_scc` cycle groups) in `src/graph.rs` alongside the exact N:M all-premises `traverse` oracle. |
+| `polars` | `0.55.2` | **Deferred (align)** | `align` has no tabular dataframe workload in its core documentary alignment kernel and CI enforces `--all-features` on every PR; `polars` is adopted behind an optional `tabular` feature in `digitalequity` where Silver/Gold Parquet/Arrow tables are core. Revisit if `align` adds an opt-in columnar export adapter. |
