@@ -111,6 +111,9 @@ fn public_core_module_surface_and_stable_error_codes_remain_available() {
     let _ = std::any::type_name::<align::models::StructuredModelOutput>();
     let _ = std::any::type_name::<align::composition::Observation>();
     let _ = std::any::type_name::<align::lineage::Snapshot>();
+    let _ = std::any::type_name::<align::evaluation::SamplingFrame>();
+    let _ = std::any::type_name::<align::evaluation::ReviewerAgreementReport>();
+    let _ = std::any::type_name::<align::graph::NetworkTopology>();
 
     let err = align::contracts::AlignmentDocument::from_json("").unwrap_err();
     assert_eq!(err.code(), "invalid_json_contract");

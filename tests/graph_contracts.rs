@@ -252,3 +252,77 @@ fn output_limit_and_coverage_filters_skip_inapplicable_and_cross_edition_targets
     let cross_summary = coverage(&cross_doc, &cross_sel, "edition-a", "edition-b").unwrap();
     assert_eq!(cross_summary.full, ["requirement-b"]);
 }
+
+#[test]
+fn network_topology_projects_degrees_parallel_surplus_components_and_scope() {
+    let (mut doc, texts) = support::fixture();
+    // Add an isolated requirement and a parallel assertion on the same directed dyad.
+    doc.requirements.push(Requirement {
+        id: "requirement-iso".into(),
+        edition_id: "edition-b".into(),
+        label: "Isolated".into(),
+        applicability: Applicability::Applicable,
+        availability: Availability::Present,
+    });
+    let mut parallel = doc.assertions[0].clone();
+    parallel.id = "assertion-parallel".into();
+    doc.assertions.push(parallel);
+
+    let proposed = network_topology(
+        &doc,
+        None,
+        &[Relation::Full],
+        ProjectionScope::ProposedAndReviewed,
+    )
+    .unwrap();
+    assert_eq!(proposed.loaded_nodes, 3);
+    assert_eq!(proposed.active_nodes, 2);
+    assert_eq!(proposed.isolated_nodes, ["requirement-iso"]);
+    assert_eq!(proposed.assertion_edges, 2);
+    assert_eq!(proposed.unique_directed_dyads, 1);
+    assert_eq!(proposed.self_loop_assertions, 0);
+    assert_eq!(proposed.parallel_edge_surplus, 1);
+    assert_eq!(
+        proposed.weakly_connected_components,
+        vec![
+            vec!["requirement-a".to_string(), "requirement-b".to_string()],
+            vec!["requirement-iso".to_string()],
+        ]
+    );
+    assert_eq!(proposed.strongly_connected_components.len(), 3);
+
+    // ReviewedOnly fails closed when ReviewedSelection is missing.
+    assert_eq!(
+        network_topology(&doc, None, &[Relation::Full], ProjectionScope::ReviewedOnly)
+            .unwrap_err()
+            .code(),
+        "graph_missing_reviewed_selection"
+    );
+
+    // ReviewedOnly with an empty selection leaves every node isolated.
+    let empty = align::evidence::ReviewedSelection::from_histories(
+        &doc,
+        &support::context(&texts),
+        &support::reviewers(&doc),
+        &[],
+    )
+    .unwrap();
+    let rev_only = network_topology(
+        &doc,
+        Some(&empty),
+        &[Relation::Full],
+        ProjectionScope::ReviewedOnly,
+    )
+    .unwrap();
+    assert_eq!(rev_only.assertion_edges, 0);
+    assert_eq!(rev_only.active_nodes, 0);
+    assert_eq!(rev_only.isolated_nodes.len(), 3);
+
+    // Invalid relation bounds rejected.
+    assert_eq!(
+        network_topology(&doc, None, &[], ProjectionScope::ProposedAndReviewed)
+            .unwrap_err()
+            .code(),
+        "graph_invalid_bounds"
+    );
+}

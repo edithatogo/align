@@ -94,6 +94,20 @@ selection on synthetic or dependent labels supplies no conformal guarantee,
 confidence interval or out-of-distribution assurance. Independent source-family
 evaluation and uncertainty analysis remain required for a scientific claim.
 
+## Adjudication sampling and reviewer agreement
+
+`evaluation::stratified_sample` creates a reproducible, reviewer-neutral
+sampling frame without replacement ranked by SHA-256(`seed\0assertion_id`)
+within each stratum. It allocates no human reviewers and captures no
+judgements.
+
+`evaluation::reviewer_agreement` summarizes claimed two-reviewer records
+conservatively, reporting exact `Ratio` values for observed and chance
+agreement plus rounded Cohen's kappa when marginals are non-degenerate. Any
+assertion carrying `ReviewOrigin::Automated` provenance is excluded from human
+pairing. The report never validates assertions, authenticates reviewer
+identities or resolves disagreements.
+
 ## Checks
 
 ```sh

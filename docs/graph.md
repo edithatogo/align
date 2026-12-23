@@ -20,6 +20,16 @@ A full or partial claim counts only when its current authorized documentary revi
 
 The full-coverage fraction is an exact numerator and denominator. Zero eligible population returns `None`; partial coverage has no invented numeric weight. Sorted ID lists preserve every gap and missing state. These are descriptive mapping summaries, not scientific equivalence scores.
 
+## Network topology projection
+
+`graph::network_topology` projects matching assertions onto a `petgraph`
+directed and symmetric-undirected graph for either `ProposedAndReviewed` or
+`ReviewedOnly` scope (requiring a valid `ReviewedSelection` for
+`ReviewedOnly`). It reports per-requirement assertion and unique-neighbor
+degrees, isolated requirements, self-loops, parallel-edge surplus, and
+deterministically sorted weakly and strongly connected components. It is a
+structural projection only and establishes no equivalence or review authority.
+
 ## Bounded workload
 
 `cargo bench --locked --bench recompute` checks sparse 256-node/255-assertion, cyclic 256-node/256-assertion and dense 32-node/992-assertion fixtures. Each run performs one correctness warmup and 20 full recomputations with no cache or parallelism. Before measurement, the protocol limits traversal to 100,000 work units, 512 reached requirements and depth 512, with a two-second maximum per iteration. It emits the actual fixture digest and observed upper-median and maximum timings. Platform/resource acceptance beyond this limited local workload belongs to A20.

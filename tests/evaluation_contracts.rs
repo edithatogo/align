@@ -376,3 +376,296 @@ fn bounded_manifest_parser_rejects_unknown_fields_and_oversize_inputs() {
         "evaluation_input_limit"
     );
 }
+
+#[test]
+fn stratified_sample_is_deterministic_per_stratum_and_rejects_invalid_inputs() {
+    let candidates = vec![
+        SamplingCandidate {
+            assertion_id: "a1".into(),
+            stratum: "alpha".into(),
+        },
+        SamplingCandidate {
+            assertion_id: "a2".into(),
+            stratum: "alpha".into(),
+        },
+        SamplingCandidate {
+            assertion_id: "a3".into(),
+            stratum: "alpha".into(),
+        },
+        SamplingCandidate {
+            assertion_id: "b1".into(),
+            stratum: "beta".into(),
+        },
+    ];
+    let first = stratified_sample(&candidates, 2, "seed-2026").unwrap();
+    let mut reversed = candidates.clone();
+    reversed.reverse();
+    let second = stratified_sample(&reversed, 2, "seed-2026").unwrap();
+    assert_eq!(first, second);
+    assert_eq!(first.frame_candidates, 4);
+    assert_eq!(first.selected_ids.len(), 3);
+    assert!(!first.human_reviewers_allocated);
+    assert_eq!(first.human_judgements_captured, 0);
+    assert_eq!(
+        first.strata,
+        vec![
+            StratumCount {
+                stratum: "alpha".into(),
+                frame_count: 3,
+                sample_count: 2,
+            },
+            StratumCount {
+                stratum: "beta".into(),
+                frame_count: 1,
+                sample_count: 1,
+            },
+        ]
+    );
+    assert_eq!(
+        stratified_sample(&candidates, 0, "seed-2026")
+            .unwrap_err()
+            .code(),
+        "sampling_invalid_bounds"
+    );
+    assert_eq!(
+        stratified_sample(&candidates, 1, " ").unwrap_err().code(),
+        "sampling_invalid_seed"
+    );
+    let mut dup = candidates.clone();
+    dup.push(candidates[0].clone());
+    assert_eq!(
+        stratified_sample(&dup, 1, "seed-2026").unwrap_err().code(),
+        "sampling_duplicate_candidate"
+    );
+}
+
+#[test]
+fn reviewer_agreement_excludes_automated_handles_degenerate_marginals_and_never_validates() {
+    let rec =
+        |id: &str, rev: &str, decision: ReviewerDecision, origin: ReviewOrigin| ReviewerRecord {
+            assertion_id: id.into(),
+            reviewer_id: rev.into(),
+            source_locator: "doc:p1".into(),
+            decision,
+            origin,
+        };
+    let records = vec![
+        rec(
+            "e1",
+            "r1",
+            ReviewerDecision::Accept,
+            ReviewOrigin::ClaimedHuman,
+        ),
+        rec(
+            "e1",
+            "r2",
+            ReviewerDecision::Accept,
+            ReviewOrigin::ClaimedHuman,
+        ),
+        rec(
+            "e2",
+            "r1",
+            ReviewerDecision::Reject,
+            ReviewOrigin::ClaimedHuman,
+        ),
+        rec(
+            "e2",
+            "r2",
+            ReviewerDecision::Reject,
+            ReviewOrigin::ClaimedHuman,
+        ),
+        rec(
+            "e3",
+            "r1",
+            ReviewerDecision::Accept,
+            ReviewOrigin::ClaimedHuman,
+        ),
+        rec(
+            "e3",
+            "r2",
+            ReviewerDecision::Reject,
+            ReviewOrigin::ClaimedHuman,
+        ),
+        rec(
+            "e4",
+            "r1",
+            ReviewerDecision::Accept,
+            ReviewOrigin::ClaimedHuman,
+        ),
+        rec(
+            "e5",
+            "bot",
+            ReviewerDecision::Accept,
+            ReviewOrigin::Automated,
+        ),
+        rec(
+            "e5",
+            "r1",
+            ReviewerDecision::Accept,
+            ReviewOrigin::ClaimedHuman,
+        ),
+    ];
+    let report = reviewer_agreement(&records, 6).unwrap();
+    assert_eq!(
+        report.status,
+        AgreementStatus::ProvisionalAgreementEstimateNotAdjudication
+    );
+    assert!(!report.reviewer_identity_cryptographically_verified);
+    assert!(!report.independent_authorisation_verified);
+    assert_eq!(report.validated_count, 0);
+    assert_eq!(report.paired_count, 3);
+    assert_eq!(report.reviewed_unique_count, 5);
+    assert_eq!(report.unreviewed_count, 1);
+    assert_eq!(report.incomplete_ids, ["e4"]);
+    assert_eq!(report.excluded_automated_ids, ["e5"]);
+    assert_eq!(report.disagreement_ids, ["e3"]);
+    assert_eq!(
+        report.observed_agreement,
+        Some(align::graph::Ratio {
+            numerator: 2,
+            denominator: 3,
+        })
+    );
+    assert_eq!(
+        report.expected_chance_agreement,
+        Some(align::graph::Ratio {
+            numerator: 4,
+            denominator: 9,
+        })
+    );
+    assert_eq!(report.cohens_kappa, Some(0.4));
+
+    // Degenerate marginals (all Accept)
+    let degenerate = vec![
+        rec(
+            "a",
+            "r1",
+            ReviewerDecision::Accept,
+            ReviewOrigin::ClaimedHuman,
+        ),
+        rec(
+            "a",
+            "r2",
+            ReviewerDecision::Accept,
+            ReviewOrigin::ClaimedHuman,
+        ),
+        rec(
+            "b",
+            "r1",
+            ReviewerDecision::Accept,
+            ReviewOrigin::ClaimedHuman,
+        ),
+        rec(
+            "b",
+            "r2",
+            ReviewerDecision::Accept,
+            ReviewOrigin::ClaimedHuman,
+        ),
+    ];
+    let deg = reviewer_agreement(&degenerate, 2).unwrap();
+    assert_eq!(
+        deg.status,
+        AgreementStatus::KappaUndefinedDegenerateMarginals
+    );
+    assert_eq!(deg.cohens_kappa, None);
+
+    // Zero pairs & single pair
+    assert_eq!(
+        reviewer_agreement(&[], 2).unwrap().status,
+        AgreementStatus::BlockedNoIndependentPairs
+    );
+    assert_eq!(
+        reviewer_agreement(&degenerate[..2], 2).unwrap().status,
+        AgreementStatus::InsufficientPairsForReliability
+    );
+
+    // Error paths
+    assert_eq!(
+        reviewer_agreement(&degenerate, 1).unwrap_err().code(),
+        "agreement_denominator_exceeded"
+    );
+    assert_eq!(
+        reviewer_agreement(
+            &[
+                rec(
+                    "a",
+                    "r1",
+                    ReviewerDecision::Accept,
+                    ReviewOrigin::ClaimedHuman
+                ),
+                rec(
+                    "a",
+                    "r1",
+                    ReviewerDecision::Reject,
+                    ReviewOrigin::ClaimedHuman
+                ),
+            ],
+            2
+        )
+        .unwrap_err()
+        .code(),
+        "agreement_duplicate_reviewer"
+    );
+    assert_eq!(
+        reviewer_agreement(
+            &[
+                rec(
+                    "a",
+                    "r1",
+                    ReviewerDecision::Accept,
+                    ReviewOrigin::ClaimedHuman
+                ),
+                rec(
+                    "a",
+                    "r2",
+                    ReviewerDecision::Accept,
+                    ReviewOrigin::ClaimedHuman
+                ),
+                rec(
+                    "a",
+                    "r3",
+                    ReviewerDecision::Reject,
+                    ReviewOrigin::ClaimedHuman
+                ),
+            ],
+            2
+        )
+        .unwrap_err()
+        .code(),
+        "agreement_too_many_reviewers"
+    );
+    assert_eq!(
+        reviewer_agreement(
+            &[
+                rec(
+                    "a",
+                    "r1",
+                    ReviewerDecision::Accept,
+                    ReviewOrigin::ClaimedHuman
+                ),
+                rec(
+                    "a",
+                    "r2",
+                    ReviewerDecision::Reject,
+                    ReviewOrigin::ClaimedHuman
+                ),
+                rec(
+                    "b",
+                    "r2",
+                    ReviewerDecision::Reject,
+                    ReviewOrigin::ClaimedHuman
+                ),
+                rec(
+                    "b",
+                    "r3",
+                    ReviewerDecision::Accept,
+                    ReviewOrigin::ClaimedHuman
+                ),
+            ],
+            2
+        )
+        .unwrap_err()
+        .code(),
+        "agreement_inconsistent_reviewer_pair"
+    );
+}
