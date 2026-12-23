@@ -96,3 +96,67 @@ Open Scorecard posture items (`SASTID`, `CodeReviewID`, `MaintainedID`,
 `CIIBestPracticesID`) reflect solo-maintainer workflow / unpublished candidate
 status and are tracked as advisory posture signals rather than universal release
 blockers.
+
+## Measured CI baseline on `main` (`a5ad95e60eb2be576e0dea27da755f8658f2cf6a`, 2026-12-22)
+
+Measured from the 12 completed GitHub Actions workflow runs on protected `main`
+commit `a5ad95e60eb2be576e0dea27da755f8658f2cf6a` (via GitHub REST job
+`started_at`/`completed_at` and artifact `size_in_bytes` metadata):
+
+| Workflow | Event | Run ID | Executed / skipped jobs | Runner time (s) | Artifacts (bytes) |
+| --- | --- | --- | --- | --- | --- |
+| `CI` | `push` | `51170838255` | 6 / 0 | 1,096.0 | 5 (556,943) |
+| `CodeQL` | `dynamic` | `51170839544` | 3 / 0 | 406.0 | 0 (0) |
+| `Release validation` | `push` | `51170838163` | 1 / 0 | 306.0 | 1 (324,991) |
+| `Standards automation` | `push` | `51170838324` | 6 / 8 | 103.0 | 4 (16,231) |
+| `Scorecard supply-chain security` | `push` | `51170837752` | 1 / 0 | 38.0 | 1 (16,783) |
+| `Privacy and secrets` | `push` | `51170837820` | 1 / 0 | 27.0 | 0 (0) |
+| `Conductor plan` | `push` | `51170837778` | 1 / 0 | 19.0 | 0 (0) |
+| `Maintenance events` | `workflow_run` | `51170934762` | 1 / 2 | 16.0 | 1 (541) |
+| `Maintenance events` | `workflow_run` | `51173208694` | 1 / 2 | 15.0 | 1 (541) |
+| `Merge conflict reconciliation` | `workflow_run` | `51171020899` | 1 / 0 | 21.0 | 1 (628) |
+| `Merge conflict reconciliation` | `push` | `51170838494` | 1 / 0 | 15.0 | 1 (628) |
+| `Merge conflict reconciliation` | `workflow_run` | `51173209036` | 1 / 0 | 14.0 | 1 (628) |
+
+Totals for this single `main` commit cycle: **`2,076.0 s` (`34.60` runner-minutes)**
+across **24 executed jobs** (12 expected event-skipped jobs), peak observed
+concurrency **`16` concurrent jobs** (within the 20-job free-tier cap), and
+**`917,914` bytes (~0.88 MiB)** across **16 hosted artifacts**. Natural weekly
+scheduled runs and multi-week trend baselines remain `unknown` until `A18.04`
+and `A22.04` observe them.
+
+## Scoped maintenance incident response record (`held_unreviewed_workflow`, 2026-12-22)
+
+- **Intake:** `Maintenance events` failed `observe-startup` on `main`
+  `5ff21f3b9e399c996bc0e0b9867b8b3f540ba80c` in runs `51095680493`
+  (`2026-12-22T15:26:58Z`) and `51097858570` (`2026-12-22T15:36:25Z`) with
+  `outcome: "held_unreviewed_workflow"`.
+- **Classification & owner:** Standards-pin workflow blob drift (not a library
+  defect or security vulnerability); owner `edithatogo`.
+- **Root cause:** `edithatogo/repository-standards@44a0142a` still recorded the
+  pre-PR-#15 `ci.yml` blob (`5e1b01e5b99318a5878c3f0397191e32d62236d6`) and
+  `conductor-plan.yml` blob (`6b3d3dd2cc21dd1a0c0460bf590f3edb0b913083`) while
+  `align` `main` carried `f8f35c515f93b5e3a4a9446cdc6cc57e7ddecdef` and
+  `128c948663003a024454f4750e2f786a5dbb9582`.
+- **Decisions:** Update the canonical reviewed workflow blobs upstream in
+  `edithatogo/repository-standards#652` (`51e0e66f7c0d21245e1812523ddf4da1328ad043`)
+  rather than weakening `observe-startup`; leave `ci.yml`, `conductor-plan.yml`,
+  and `conductor/standards-lock.json` untouched; regenerate managed callers with
+  `managed_drift: []` in `edithatogo/align#18`; accept both Codex P1 findings
+  (`67531066`, keeping `A22.02` and `A22.06` open until measured evidence existed).
+- **Review & protected reception:** Squash-merged `align#18` without `--admin`
+  as `a5ad95e60eb2be576e0dea27da755f8658f2cf6a` (`2026-12-22T21:10:53Z`) after
+  18/18 executed PR checks passed and Codex code review returned zero findings.
+- **Follow-up verification:** Post-merge `Maintenance events` runs `51170934762`
+  (completed `2026-12-22T21:11:40Z`, for `Conductor plan`) and `51173208694`
+  (completed `2026-12-22T21:22:35Z`, for `CI`) both passed with
+  `observe-startup: success`.
+- **Elapsed times:** Active remediation `33m 25s` (`20:49:10Z` to `21:22:35Z`);
+  total time from first failed run to verified recovery `5h 55m 37s`
+  (`15:26:58Z` to `21:22:35Z`).
+- **Unresolved follow-ups:** `A18.04` (natural scheduled runs),
+  `A18.06`/`A18.07` (isolated Conductor controller runtime and canary),
+  `A22.04`/`A22.05`/`A22.07`–`A22.10` (14-day window, restore/rollback, and
+  effectiveness tracking), and the pre-existing `actionlint` `cache-mode`
+  warning in `merge-conflict-reconcile.yml`. One resolved scoped incident does
+  not establish production incident frequency.

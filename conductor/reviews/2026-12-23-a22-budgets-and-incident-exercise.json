@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-23",
+  "repository": "edithatogo/align",
+  "measured_main_revision": "a5ad95e60eb2be576e0dea27da755f8658f2cf6a",
+  "standards_revision": "51e0e66f7c0d21245e1812523ddf4da1328ad043",
+  "reconciled_tasks": {
+    "A22.02": {
+      "status": "complete",
+      "basis": "Initial policies and support owner predeclared in docs/operations.md, plus actual measured GitHub Actions runner time, peak concurrency, and hosted artifact bytes recorded for all 12 completed workflow runs on protected main a5ad95e60eb2be576e0dea27da755f8658f2cf6a.",
+      "measured_ci_baseline": {
+        "workflow_runs": 12,
+        "executed_jobs": 24,
+        "skipped_jobs": 12,
+        "total_runner_seconds": 2076.0,
+        "total_runner_minutes": 34.6,
+        "peak_concurrent_jobs": 16,
+        "hosted_artifact_count": 16,
+        "total_artifact_bytes": 917914
+      },
+      "unknown_items": [
+        "Natural weekly scheduled run duration and multi-week trend baseline remain unknown until A18.04/A22.04."
+      ]
+    },
+    "A22.06": {
+      "status": "complete",
+      "basis": "End-to-end real scoped maintenance incident (held_unreviewed_workflow) handled through intake, classification, upstream canonical fix, independent review, protected reception without --admin, and post-merge verification in docs/operations.md.",
+      "intake_runs": [
+        "https://github.com/edithatogo/align/actions/runs/51095680493",
+        "https://github.com/edithatogo/align/actions/runs/51097858570"
+      ],
+      "remediation_prs": [
+        "https://github.com/edithatogo/repository-standards/pull/652",
+        "https://github.com/edithatogo/align/pull/18"
+      ],
+      "verification_runs": [
+        "https://github.com/edithatogo/align/actions/runs/51170934762",
+        "https://github.com/edithatogo/align/actions/runs/51173208694"
+      ],
+      "owner": "edithatogo",
+      "active_remediation_duration": "33m 25s (2026-12-22T20:49:10Z to 2026-12-22T21:22:35Z)",
+      "total_time_to_verified_recovery": "5h 55m 37s (2026-12-22T15:26:58Z to 2026-12-22T21:22:35Z)",
+      "unresolved_follow_ups": [
+        "A18.04 natural scheduled observations",
+        "A18.06/A18.07 isolated Conductor controller runtime and synthetic canary",
+        "A22.04/A22.05/A22.07-A22.10 14-day window, restore/rollback, and effectiveness tracking",
+        "Pre-existing actionlint cache-mode warning in .github/workflows/merge-conflict-reconcile.yml"
+      ]
+    }
+  },
+  "held_in_A22": [
+    "A22.04",
+    "A22.05",
+    "A22.07",
+    "A22.08",
+    "A22.09",
+    "A22.10"
+  ],
+  "claims_not_made": [
+    "One resolved scoped incident does not establish production incident frequency.",
+    "One push-cycle CI baseline does not establish multi-week trend or scheduled-run runner usage.",
+    "No claim that A22 is complete or that the 14-day post-commissioning observation window has elapsed."
+  ]
+}
