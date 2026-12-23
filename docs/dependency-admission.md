@@ -12,7 +12,9 @@ verification receipt.
 | --- | --- | --- |
 | Collections, traversal queue and counts | Rust standard library, including `BTreeMap` and `BTreeSet` | The first slice needs ordinary deterministic structures, not a generic graph/database/runtime framework. Use checked arithmetic and explicit resource bounds. |
 | Versioned JSON contracts | `serde` 1.0.230 with derives and `serde_json` 1.0.157 | Avoid a custom parser. Record resolved transitive versions/features and validate bounds and semantics independently. Do not treat successful deserialization as evidence validity. |
-| Typed errors | Native Rust enums and standard error traits initially | Add `thiserror` only if real callers benefit enough to justify another dependency. |
+| Typed errors | `thiserror` 2.0.21 | Lightweight derive macro adopted for stable typed error codes without custom boilerplate. |
+| Diagnostics | `tracing` 0.1.45 (`default-features = false, features = ["std", "attributes"]`); dev `tracing-subscriber` 0.3.24 | Structured offline diagnostic events; applications own subscribers and no raw source text enters logs. |
+| Directed graph diagnostics | `petgraph` 0.8.3 (`default-features = false, features = ["stable_graph"]`) | Adopted for `tarjan_scc` cycle diagnostics and network topology projections while retaining bounded ordered collections for multi-premise traversal. |
 | Disposition | [`evidence-gate` at `1fea75cea56f0a71a789c62422e32418aff5bcdb`](https://github.com/edithatogo/repository-standards/tree/1fea75cea56f0a71a789c62422e32418aff5bcdb/crates/evidence-gate) | Existing dependency-free shared contract; Align validates its evidence/scope/authority inputs before constructing trusted flags. |
 | Source byte identity | `sha2` 0.11.3 | Use SHA-256 for byte identity only. Do not implement a new digest or treat matching bytes as truth or permission. |
 | Optional process bridge | Standard `Command`/Unix process-group support plus optional `nix` 0.32 signal support | Keep subprocess handling behind `process-bridge`. The initial supported target is Linux/Unix; other platforms return unsupported explicitly. Capture the exact patch/features in the lock and execution receipt. |
@@ -109,7 +111,7 @@ any version bump or before public registry distribution.
 
 ## Deferred additions
 
-`petgraph`, additional search indexes, columnar storage, model runtimes, Rayon,
+Additional search indexes, columnar storage, model runtimes, Rayon,
 Salsa, persistent caches and benchmark frameworks remain conditional. Admit one only
 for a named consumer or measured problem, using the same source/license/native/
 contract/rollback record. Reuse upstream fixes through their existing owner and

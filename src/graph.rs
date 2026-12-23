@@ -404,3 +404,211 @@ pub fn structural_diagnostics(
         cycle_groups,
     })
 }
+
+/// Scope filter for [`network_topology`].
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ProjectionScope {
+    ProposedAndReviewed,
+    ReviewedOnly,
+}
+
+/// Per-requirement degree summary in an evidence-aware network projection.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct NodeTopology {
+    pub requirement_id: String,
+    pub framework_id: String,
+    pub incoming_assertions: usize,
+    pub outgoing_assertions: usize,
+    pub incoming_unique_neighbors: usize,
+    pub outgoing_unique_neighbors: usize,
+    pub undirected_unique_neighbors: usize,
+}
+
+/// Evidence-aware directed/undirected network topology projection backed by `petgraph`.
+///
+/// Structural projection only; establishes no competency equivalence, clinical importance or review authority.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct NetworkTopology {
+    pub scope: ProjectionScope,
+    pub loaded_nodes: usize,
+    pub active_nodes: usize,
+    pub isolated_nodes: Vec<String>,
+    pub assertion_edges: usize,
+    pub unique_directed_dyads: usize,
+    pub self_loop_assertions: usize,
+    pub parallel_edge_surplus: usize,
+    pub weakly_connected_components: Vec<Vec<String>>,
+    pub strongly_connected_components: Vec<Vec<String>>,
+    pub nodes: Vec<NodeTopology>,
+}
+
+/// Compute deterministic degree, parallel-edge, isolate, WCC and SCC diagnostics via `petgraph`.
+pub fn network_topology(
+    document: &AlignmentDocument,
+    reviewed: Option<&ReviewedSelection>,
+    relations: &[Relation],
+    scope: ProjectionScope,
+) -> Result<NetworkTopology, ContractError> {
+    document.validate()?;
+    if relations.is_empty() || relations.len() > 4 {
+        return Err(error("graph_invalid_bounds"));
+    }
+    let reviewed_ids = match (scope, reviewed) {
+        (ProjectionScope::ReviewedOnly, None) => {
+            return Err(error("graph_missing_reviewed_selection"));
+        }
+        (ProjectionScope::ReviewedOnly, Some(selection)) => {
+            Some(selection.checked_ids_for(document)?)
+        }
+        (ProjectionScope::ProposedAndReviewed, Some(selection)) => {
+            Some(selection.checked_ids_for(document)?)
+        }
+        (ProjectionScope::ProposedAndReviewed, None) => None,
+    };
+    let edition_framework: BTreeMap<&str, &str> = document
+        .editions
+        .iter()
+        .map(|e| (e.id.as_str(), e.framework_id.as_str()))
+        .collect();
+    let mut node_frameworks: BTreeMap<&str, &str> = BTreeMap::new();
+    for req in &document.requirements {
+        let fw = edition_framework
+            .get(req.edition_id.as_str())
+            .copied()
+            .unwrap_or("");
+        node_frameworks.insert(req.id.as_str(), fw);
+    }
+    let mut directed_graph = DiGraph::<&str, ()>::with_capacity(node_frameworks.len(), 0);
+    let mut undirected_graph = DiGraph::<&str, ()>::with_capacity(node_frameworks.len(), 0);
+    let mut dir_indices = BTreeMap::new();
+    let mut undir_indices = BTreeMap::new();
+    let mut in_assertions: BTreeMap<&str, usize> = BTreeMap::new();
+    let mut out_assertions: BTreeMap<&str, usize> = BTreeMap::new();
+    let mut in_neighbors: BTreeMap<&str, BTreeSet<&str>> = BTreeMap::new();
+    let mut out_neighbors: BTreeMap<&str, BTreeSet<&str>> = BTreeMap::new();
+    let mut undir_neighbors: BTreeMap<&str, BTreeSet<&str>> = BTreeMap::new();
+    let mut self_loop_nodes: BTreeSet<&str> = BTreeSet::new();
+    for &id in node_frameworks.keys() {
+        dir_indices.insert(id, directed_graph.add_node(id));
+        undir_indices.insert(id, undirected_graph.add_node(id));
+    }
+
+    let limits = TraversalLimits::default();
+    let mut work = 0usize;
+    let mut assertion_edges = 0usize;
+    let mut self_loop_assertions = 0usize;
+    let mut directed_dyads = BTreeSet::new();
+    let mut undirected_dyads = BTreeSet::new();
+    for assertion in document
+        .assertions
+        .iter()
+        .filter(|a| relations.contains(&a.relation))
+    {
+        if scope == ProjectionScope::ReviewedOnly
+            && !reviewed_ids
+                .as_ref()
+                .is_some_and(|set| set.contains(assertion.id.as_str()))
+        {
+            continue;
+        }
+        for src in &assertion.source_ids {
+            for dst in &assertion.target_ids {
+                spend(&mut work, 1, limits.max_work)?;
+                let (u_id, v_id) = (src.as_str(), dst.as_str());
+                assertion_edges += 1;
+                *out_assertions.entry(u_id).or_default() += 1;
+                *in_assertions.entry(v_id).or_default() += 1;
+                if u_id == v_id {
+                    self_loop_assertions += 1;
+                    self_loop_nodes.insert(u_id);
+                    if let Some(&u) = dir_indices.get(u_id) {
+                        directed_graph.add_edge(u, u, ());
+                    }
+                    continue;
+                }
+                out_neighbors.entry(u_id).or_default().insert(v_id);
+                in_neighbors.entry(v_id).or_default().insert(u_id);
+                undir_neighbors.entry(u_id).or_default().insert(v_id);
+                undir_neighbors.entry(v_id).or_default().insert(u_id);
+                if directed_dyads.insert((u_id, v_id))
+                    && let (Some(&u), Some(&v)) = (dir_indices.get(u_id), dir_indices.get(v_id))
+                {
+                    directed_graph.add_edge(u, v, ());
+                }
+                let pair = if u_id < v_id {
+                    (u_id, v_id)
+                } else {
+                    (v_id, u_id)
+                };
+                if undirected_dyads.insert(pair)
+                    && let (Some(&u), Some(&v)) = (undir_indices.get(u_id), undir_indices.get(v_id))
+                {
+                    undirected_graph.add_edge(u, v, ());
+                    undirected_graph.add_edge(v, u, ());
+                }
+            }
+        }
+    }
+    let sort_components = |raw: Vec<Vec<petgraph::graph::NodeIndex>>,
+                           g: &DiGraph<&str, ()>|
+     -> Vec<Vec<String>> {
+        let mut components: Vec<Vec<String>> = raw
+            .into_iter()
+            .map(|comp| {
+                let mut ids: Vec<String> = comp.into_iter().map(|idx| g[idx].to_owned()).collect();
+                ids.sort();
+                ids
+            })
+            .collect();
+        components.sort_by(|a, b| b.len().cmp(&a.len()).then_with(|| a.cmp(b)));
+        components
+    };
+    let weakly_connected_components =
+        sort_components(tarjan_scc(&undirected_graph), &undirected_graph);
+    let strongly_connected_components =
+        sort_components(tarjan_scc(&directed_graph), &directed_graph);
+    let mut isolated_nodes = Vec::new();
+    let mut nodes = Vec::with_capacity(node_frameworks.len());
+    for (id, framework_id) in node_frameworks {
+        let undir_deg = undir_neighbors.get(id).map_or(0, BTreeSet::len);
+        if undir_deg == 0 && !self_loop_nodes.contains(id) {
+            isolated_nodes.push(id.to_owned());
+        }
+        nodes.push(NodeTopology {
+            requirement_id: id.to_owned(),
+            framework_id: framework_id.to_owned(),
+            incoming_assertions: in_assertions.get(id).copied().unwrap_or(0),
+            outgoing_assertions: out_assertions.get(id).copied().unwrap_or(0),
+            incoming_unique_neighbors: in_neighbors.get(id).map_or(0, BTreeSet::len),
+            outgoing_unique_neighbors: out_neighbors.get(id).map_or(0, BTreeSet::len),
+            undirected_unique_neighbors: undir_deg,
+        });
+    }
+    let loaded_nodes = nodes.len();
+    let active_nodes = loaded_nodes - isolated_nodes.len();
+    let non_self_assertion_edges = assertion_edges - self_loop_assertions;
+    let unique_directed_dyads = directed_dyads.len();
+    let parallel_edge_surplus = non_self_assertion_edges - unique_directed_dyads;
+    tracing::debug!(
+        loaded_nodes,
+        active_nodes,
+        assertion_edges,
+        unique_directed_dyads,
+        parallel_edge_surplus,
+        "align.graph.network_topology"
+    );
+    Ok(NetworkTopology {
+        scope,
+        loaded_nodes,
+        active_nodes,
+        isolated_nodes,
+        assertion_edges,
+        unique_directed_dyads,
+        self_loop_assertions,
+        parallel_edge_surplus,
+        weakly_connected_components,
+        strongly_connected_components,
+        nodes,
+    })
+}

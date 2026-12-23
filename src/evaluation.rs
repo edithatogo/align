@@ -529,3 +529,326 @@ impl ExperimentAttempts {
         &self.attempt_ids
     }
 }
+
+const MAX_SAMPLE_CANDIDATES: usize = 10_000;
+const MAX_REVIEWER_RECORDS: usize = 20_000;
+const MAX_STRATUM_BYTES: usize = 256;
+
+fn bounded_nonempty(
+    value: &str,
+    max_bytes: usize,
+    code: &'static str,
+) -> Result<(), ContractError> {
+    if value.trim().is_empty() || value.len() > max_bytes || value.chars().any(char::is_control) {
+        return Err(error(code));
+    }
+    Ok(())
+}
+
+/// Candidate assertion and stratum label for deterministic adjudication sampling.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct SamplingCandidate {
+    pub assertion_id: String,
+    pub stratum: String,
+}
+
+/// Per-stratum frame and sample counts emitted by [`stratified_sample`].
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct StratumCount {
+    pub stratum: String,
+    pub frame_count: usize,
+    pub sample_count: usize,
+}
+
+/// Reproducible, reviewer-neutral stratified sampling frame without replacement.
+///
+/// This is a sampling frame only; it allocates no human reviewers and captures no judgements.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct SamplingFrame {
+    pub seed: String,
+    pub per_stratum_quota: usize,
+    pub frame_candidates: usize,
+    pub selected_ids: Vec<String>,
+    pub strata: Vec<StratumCount>,
+    pub human_reviewers_allocated: bool,
+    pub human_judgements_captured: usize,
+}
+
+/// Select a deterministic stratified sample without replacement ranked by SHA-256(`seed\0assertion_id`).
+pub fn stratified_sample(
+    candidates: &[SamplingCandidate],
+    per_stratum_quota: usize,
+    seed: &str,
+) -> Result<SamplingFrame, ContractError> {
+    if per_stratum_quota == 0
+        || per_stratum_quota > MAX_SAMPLE_CANDIDATES
+        || candidates.len() > MAX_SAMPLE_CANDIDATES
+    {
+        return Err(error("sampling_invalid_bounds"));
+    }
+    bounded_nonempty(seed, MAX_STRATUM_BYTES, "sampling_invalid_seed")?;
+    let mut seen_ids = BTreeSet::new();
+    let mut by_stratum: BTreeMap<&str, Vec<&str>> = BTreeMap::new();
+    for candidate in candidates {
+        bounded_nonempty(
+            &candidate.assertion_id,
+            MAX_STRATUM_BYTES,
+            "sampling_invalid_candidate",
+        )?;
+        bounded_nonempty(
+            &candidate.stratum,
+            MAX_STRATUM_BYTES,
+            "sampling_invalid_stratum",
+        )?;
+        if !seen_ids.insert(candidate.assertion_id.as_str()) {
+            return Err(error("sampling_duplicate_candidate"));
+        }
+        by_stratum
+            .entry(candidate.stratum.as_str())
+            .or_default()
+            .push(candidate.assertion_id.as_str());
+    }
+    let mut selected_pairs: Vec<(&str, &str)> = Vec::new();
+    let mut strata = Vec::with_capacity(by_stratum.len());
+    for (stratum, ids) in by_stratum {
+        let frame_count = ids.len();
+        let mut ranked: Vec<(String, &str)> = ids
+            .into_iter()
+            .map(|id| {
+                let mut key = String::with_capacity(seed.len() + 1 + id.len());
+                key.push_str(seed);
+                key.push('\0');
+                key.push_str(id);
+                (source_digest(key.as_bytes()), id)
+            })
+            .collect();
+        ranked.sort_by(|a, b| a.0.cmp(&b.0).then_with(|| a.1.cmp(b.1)));
+        let sample_count = ranked.len().min(per_stratum_quota);
+        for (_, id) in ranked.into_iter().take(sample_count) {
+            selected_pairs.push((stratum, id));
+        }
+        strata.push(StratumCount {
+            stratum: stratum.to_owned(),
+            frame_count,
+            sample_count,
+        });
+    }
+    selected_pairs.sort();
+    let selected_ids = selected_pairs
+        .into_iter()
+        .map(|(_, id)| id.to_owned())
+        .collect();
+    tracing::debug!(
+        frame_candidates = candidates.len(),
+        strata = strata.len(),
+        per_stratum_quota,
+        "align.evaluation.stratified_sample"
+    );
+    Ok(SamplingFrame {
+        seed: seed.to_owned(),
+        per_stratum_quota,
+        frame_candidates: candidates.len(),
+        selected_ids,
+        strata,
+        human_reviewers_allocated: false,
+        human_judgements_captured: 0,
+    })
+}
+
+/// Decision value recorded by a reviewer for agreement analysis.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ReviewerDecision {
+    Accept,
+    Reject,
+    Uncertain,
+}
+
+/// Declared origin of a reviewer record; automated origins are always excluded from human pairing.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ReviewOrigin {
+    ClaimedHuman,
+    Automated,
+}
+
+/// Single declared reviewer decision bound to a source locator.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ReviewerRecord {
+    pub assertion_id: String,
+    pub reviewer_id: String,
+    pub source_locator: String,
+    pub decision: ReviewerDecision,
+    pub origin: ReviewOrigin,
+}
+
+/// Conservative status of a reviewer-agreement summary.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum AgreementStatus {
+    BlockedNoIndependentPairs,
+    InsufficientPairsForReliability,
+    KappaUndefinedDegenerateMarginals,
+    ProvisionalAgreementEstimateNotAdjudication,
+}
+
+/// Conservative reviewer disagreement and nominal Cohen's kappa summary.
+///
+/// Never validates assertions, authenticates reviewer identities or resolves disagreements.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct ReviewerAgreementReport {
+    pub status: AgreementStatus,
+    pub reviewer_identity_cryptographically_verified: bool,
+    pub independent_authorisation_verified: bool,
+    pub validated_count: usize,
+    pub candidate_count: usize,
+    pub paired_count: usize,
+    pub reviewed_unique_count: usize,
+    pub unreviewed_count: usize,
+    pub incomplete_ids: Vec<String>,
+    pub excluded_automated_ids: Vec<String>,
+    pub disagreement_ids: Vec<String>,
+    pub observed_agreement: Option<Ratio>,
+    pub expected_chance_agreement: Option<Ratio>,
+    pub cohens_kappa: Option<f64>,
+}
+
+/// Summarize claimed human reviewer pairs conservatively, excluding any assertion with automated provenance.
+pub fn reviewer_agreement(
+    records: &[ReviewerRecord],
+    candidate_count: usize,
+) -> Result<ReviewerAgreementReport, ContractError> {
+    if records.len() > MAX_REVIEWER_RECORDS {
+        return Err(error("agreement_invalid_bounds"));
+    }
+    let mut by_assertion: BTreeMap<&str, Vec<&ReviewerRecord>> = BTreeMap::new();
+    for record in records {
+        bounded_nonempty(
+            &record.assertion_id,
+            MAX_STRATUM_BYTES,
+            "agreement_invalid_record",
+        )?;
+        bounded_nonempty(
+            &record.reviewer_id,
+            MAX_STRATUM_BYTES,
+            "agreement_invalid_record",
+        )?;
+        bounded_nonempty(
+            &record.source_locator,
+            MAX_STRATUM_BYTES,
+            "agreement_invalid_record",
+        )?;
+        by_assertion
+            .entry(record.assertion_id.as_str())
+            .or_default()
+            .push(record);
+    }
+    let reviewed_unique_count = by_assertion.len();
+    if reviewed_unique_count > candidate_count {
+        return Err(error("agreement_denominator_exceeded"));
+    }
+    let mut pairs: Vec<(&str, ReviewerDecision, ReviewerDecision)> = Vec::new();
+    let mut excluded_automated_ids = Vec::new();
+    let mut incomplete_ids = Vec::new();
+    for (assertion_id, mut rows) in by_assertion {
+        let mut reviewers = BTreeSet::new();
+        for row in &rows {
+            if !reviewers.insert(row.reviewer_id.as_str()) {
+                return Err(error("agreement_duplicate_reviewer"));
+            }
+        }
+        if rows.len() > 2 {
+            return Err(error("agreement_too_many_reviewers"));
+        }
+        if rows.iter().any(|row| row.origin == ReviewOrigin::Automated) {
+            excluded_automated_ids.push(assertion_id.to_owned());
+            continue;
+        }
+        if rows.len() != 2 {
+            incomplete_ids.push(assertion_id.to_owned());
+            continue;
+        }
+        rows.sort_by(|a, b| a.reviewer_id.cmp(&b.reviewer_id));
+        pairs.push((assertion_id, rows[0].decision, rows[1].decision));
+    }
+    let paired_count = pairs.len();
+    let mut disagreement_ids = Vec::new();
+    let mut agreed = 0usize;
+    for &(assertion_id, a, b) in &pairs {
+        if a == b {
+            agreed += 1;
+        } else {
+            disagreement_ids.push(assertion_id.to_owned());
+        }
+    }
+    let observed_agreement = fraction(agreed, paired_count);
+    let (expected_chance_agreement, cohens_kappa) = if paired_count >= 2 {
+        let mut first = [0usize; 3];
+        let mut second = [0usize; 3];
+        let slot = |decision: ReviewerDecision| match decision {
+            ReviewerDecision::Accept => 0,
+            ReviewerDecision::Reject => 1,
+            ReviewerDecision::Uncertain => 2,
+        };
+        for &(_, a, b) in &pairs {
+            first[slot(a)] += 1;
+            second[slot(b)] += 1;
+        }
+        let exp_num = first[0]
+            .checked_mul(second[0])
+            .and_then(|v| v.checked_add(first[1].checked_mul(second[1])?))
+            .and_then(|v| v.checked_add(first[2].checked_mul(second[2])?))
+            .ok_or(error("agreement_counter_overflow"))?;
+        let exp_den = paired_count
+            .checked_mul(paired_count)
+            .ok_or(error("agreement_counter_overflow"))?;
+        let expected_ratio = Some(Ratio {
+            numerator: exp_num,
+            denominator: exp_den,
+        });
+        let kappa = if exp_num < exp_den {
+            let obs = agreed as f64 / paired_count as f64;
+            let exp = exp_num as f64 / exp_den as f64;
+            Some((((obs - exp) / (1.0 - exp)) * 1_000_000.0).round() / 1_000_000.0)
+        } else {
+            None
+        };
+        (expected_ratio, kappa)
+    } else {
+        (None, None)
+    };
+    let status = if paired_count == 0 {
+        AgreementStatus::BlockedNoIndependentPairs
+    } else if paired_count == 1 {
+        AgreementStatus::InsufficientPairsForReliability
+    } else if cohens_kappa.is_none() {
+        AgreementStatus::KappaUndefinedDegenerateMarginals
+    } else {
+        AgreementStatus::ProvisionalAgreementEstimateNotAdjudication
+    };
+    tracing::debug!(
+        candidate_count,
+        paired_count,
+        excluded_automated = excluded_automated_ids.len(),
+        incomplete = incomplete_ids.len(),
+        "align.evaluation.reviewer_agreement"
+    );
+    Ok(ReviewerAgreementReport {
+        status,
+        reviewer_identity_cryptographically_verified: false,
+        independent_authorisation_verified: false,
+        validated_count: 0,
+        candidate_count,
+        paired_count,
+        reviewed_unique_count,
+        unreviewed_count: candidate_count - reviewed_unique_count,
+        incomplete_ids,
+        excluded_automated_ids,
+        disagreement_ids,
+        observed_agreement,
+        expected_chance_agreement,
+        cohens_kappa,
+    })
+}
