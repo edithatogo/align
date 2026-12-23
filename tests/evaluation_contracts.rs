@@ -634,4 +634,38 @@ fn reviewer_agreement_excludes_automated_handles_degenerate_marginals_and_never_
         .code(),
         "agreement_too_many_reviewers"
     );
+    assert_eq!(
+        reviewer_agreement(
+            &[
+                rec(
+                    "a",
+                    "r1",
+                    ReviewerDecision::Accept,
+                    ReviewOrigin::ClaimedHuman
+                ),
+                rec(
+                    "a",
+                    "r2",
+                    ReviewerDecision::Reject,
+                    ReviewOrigin::ClaimedHuman
+                ),
+                rec(
+                    "b",
+                    "r2",
+                    ReviewerDecision::Reject,
+                    ReviewOrigin::ClaimedHuman
+                ),
+                rec(
+                    "b",
+                    "r3",
+                    ReviewerDecision::Accept,
+                    ReviewOrigin::ClaimedHuman
+                ),
+            ],
+            2
+        )
+        .unwrap_err()
+        .code(),
+        "agreement_inconsistent_reviewer_pair"
+    );
 }

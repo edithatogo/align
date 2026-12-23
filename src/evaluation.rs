@@ -750,6 +750,7 @@ pub fn reviewer_agreement(
         return Err(error("agreement_denominator_exceeded"));
     }
     let mut pairs: Vec<(&str, ReviewerDecision, ReviewerDecision)> = Vec::new();
+    let mut canonical_pair: Option<(&str, &str)> = None;
     let mut excluded_automated_ids = Vec::new();
     let mut incomplete_ids = Vec::new();
     for (assertion_id, mut rows) in by_assertion {
@@ -771,6 +772,14 @@ pub fn reviewer_agreement(
             continue;
         }
         rows.sort_by(|a, b| a.reviewer_id.cmp(&b.reviewer_id));
+        let pair_ids = (rows[0].reviewer_id.as_str(), rows[1].reviewer_id.as_str());
+        if let Some(expected) = canonical_pair {
+            if pair_ids != expected {
+                return Err(error("agreement_inconsistent_reviewer_pair"));
+            }
+        } else {
+            canonical_pair = Some(pair_ids);
+        }
         pairs.push((assertion_id, rows[0].decision, rows[1].decision));
     }
     let paired_count = pairs.len();
