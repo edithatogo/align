@@ -2,6 +2,9 @@
 
 ## Unreleased — 0.1.0 engineering candidate
 
+- Added `make maintenance-check` for local repair proposals. The integrator
+  retains control of workflow changes, acceptance and merging.
+
 - Owner-selected Cargo package name `align-frame` and Apache-2.0 for authored
   code; repository and Rust import name stay `align`. Publication remains disabled.
 

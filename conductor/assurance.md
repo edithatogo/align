@@ -40,7 +40,7 @@ subject to the unchanged canonical exact-finding review process.
 | Fuzz Rust | nightly-2026-12-19, explicit GNU target | Sanitized bounded parser round trips; no stable fallback |
 | coverage | 7.18.0, canonical hash lock | Actual Python source measurement |
 | fastjsonschema | 2.22.3, canonical hash lock | Existing receipt validator |
-| uv / Gitleaks | 0.13.10 / 8.30.1 | Canonical privacy provisioning |
+| uv / Gitleaks | 0.14.0 / 8.30.1 | Canonical privacy provisioning |
 
 The verification tooling adds no runtime dependency to the library. Its deliberately selected Rust dependencies are recorded in [dependency admission](../docs/dependency-admission.md). Reusable collector
 improvements should eventually move to the existing standards owner; that
@@ -65,7 +65,7 @@ unset LD_LIBRARY_PATH
 ~~~
 
 Provision the pinned Rust toolchain with llvm-tools-preview, cargo-llvm-cov 0.8.7 and cargo-deny 0.22.2. Fetch the locked Cargo dependencies before the offline native lane. The canonical privacy
-installer needs Python 3.15.1 and uv 0.13.10:
+installer uses Python 3.15.1 and uv 0.14.0 in CI.
 
 ~~~sh
 bash "$STANDARDS_ROOT/privacy/install.sh" "$PRIVACY_PYTHON" "$ALIGN_PRIVACY_ROOT"
@@ -88,7 +88,7 @@ All environment and output locations must be outside the Align checkout. The
 evidence directory must be new; an existing directory or symlink is rejected.
 
 ~~~sh
-make verify \
+make verify-deep \
   PYTHON="$ALIGN_TOOLS/bin/python" \
   STANDARDS_ROOT="$STANDARDS_ROOT" \
   DONOR_ROOT="$DONOR_ROOT" \

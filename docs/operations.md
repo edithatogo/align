@@ -34,6 +34,37 @@ Record actual runner minutes, concurrency, artifact sizes, failures, review rewo
 and acceptance denominators rather than claiming these initial limits have been
 met. New spending, credentials and paid runners are outside this operating scope.
 
+## Local repair proposals
+
+The integrator assigns one writer, a task and a list of paths on a fresh
+branch from the current public default branch. An assigned agent can edit
+source, tests and documentation to address a public issue, resolve a
+conflict, prepare a merge, fix quality, safety or privacy problems, or
+implement a ready Conductor task. Keep review and acceptance records,
+workflow changes, PR actions and merging with the integrator.
+
+Use the [assurance environments](../conductor/assurance.md). Keep
+`STANDARDS_ROOT` at the plan lock. For the proposal check only, point
+`REPOSITORY_STANDARDS` at a separate clean checkout of
+`edithatogo/repository-standards` at
+`06cbb4d763719f0ef00ea22b519c9f496482b8de`.
+
+```sh
+export REPOSITORY_STANDARDS ALIGN_PRIVACY_PYTHON STANDARDS_ROOT
+make maintenance-check PYTHON="$ALIGN_TOOLS/bin/python"
+```
+
+Run this before committing. It uses the existing privacy environment for
+the YAML reader and the assurance environment for planning tests. Compare
+every reported path with the assignment. Stop on any mismatch or failed
+check. Run the affected tests, commit the reviewed changes on the task
+branch, then run `make verify-deep` on that clean commit with fresh
+external evidence. Follow the [review and receiving steps](../conductor/workflow.md).
+
+This path uses public or synthetic inputs and requires no paid review,
+model API or hosted write token. The disabled Conductor cycle and its
+commissioning requirements are unchanged.
+
 ## Recovery procedure
 
 Preserve the immutable source/lock/toolchain and cleared input/result identities

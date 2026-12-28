@@ -1,0 +1,9 @@
+# The integrator owns policy, orchestration and acceptance records.
+guardrails:
+  protected_paths:
+    - .github/**
+    - AGENTS.md
+    - Makefile
+    - conductor/**
+    - scripts/verify.py
+    - scripts/check_plan.py
