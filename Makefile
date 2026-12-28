@@ -1,4 +1,4 @@
-.PHONY: verify verify-deep verify-control verify-a16 verify-plan verify-native assurance-inputs
+.PHONY: verify verify-deep verify-control verify-a16 verify-plan verify-native assurance-inputs maintenance-check
 
 PYTHON ?= python3
 STANDARDS_ROOT ?=
@@ -21,6 +21,16 @@ verify-control: assurance-inputs
 
 verify-a16: assurance-inputs
 	$(ASSURANCE) --lane deep --require-a16
+
+maintenance-check:
+	@git symbolic-ref --short HEAD | grep -vx main
+	@test "$$(git -C "$${REPOSITORY_STANDARDS:?}" rev-parse HEAD)" = 06cbb4d763719f0ef00ea22b519c9f496482b8de
+	git -C "$$REPOSITORY_STANDARDS" diff --quiet HEAD -- scripts/local_agent_maintenance.py
+	git diff --check HEAD
+	git diff --quiet HEAD -- Makefile conductor/maintenance-guard.yml
+	@test -s conductor/maintenance-guard.yml
+	"$${ALIGN_PRIVACY_PYTHON:?}" -IB "$$REPOSITORY_STANDARDS/scripts/local_agent_maintenance.py" check-diff --repo-dir . --config conductor/maintenance-guard.yml
+	$(MAKE) verify-plan
 
 verify-plan:
 	@test -n "$(STANDARDS_ROOT)" || (echo "Set STANDARDS_ROOT to the reviewed repository-standards source" >&2; exit 1)
